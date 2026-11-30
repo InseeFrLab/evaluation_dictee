@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -28,6 +28,44 @@ class Secrets(BaseSettings):
     llm_api_key: str = "dummy"
 
 
+class ImageConfig(BaseModel):
+    """Préparation de l'image envoyée au lecteur (passe 1). Défaut : page telle quelle.
+
+    Voir `data/pretraitement.py` pour les mesures qui motivent chaque option.
+    """
+
+    # Recadre sur la zone d'écriture (intérieur du cadre pré-imprimé).
+    recadrage: bool = False
+    # Découpe en bandes horizontales (coupes au creux des interlignes), envoyées comme
+    # images successives d'un même appel. Utile aux modèles à budget d'image fixe (gemma).
+    n_bandes: int = Field(default=1, ge=1, le=8)
+    # Décalage des coupes, en fraction de hauteur de bande (0,5 = coupes au milieu des
+    # bandes non décalées, une bande de plus). Sert à une deuxième lecture du même
+    # modèle dont les coupes, donc les erreurs, diffèrent de la première.
+    decalage_bandes: float = Field(default=0.0, ge=0.0, lt=1.0)
+    # Épaississement du trait, en pixels (dilatation de l'encre) : un trait fin du scan
+    # 1 bit (points, virgules, accents) devient un gris pâle quand le modèle réduit
+    # l'image ; épaissi, il résiste mieux à la réduction.
+    epaississement: int = Field(default=0, ge=0, le=3)
+    # Facteur d'agrandissement (Lanczos). Utile aux modèles en pleine résolution (qwen).
+    agrandissement: float = Field(default=1.0, ge=1.0, le=3.0)
+
+    def slug(self) -> str:
+        """Suffixe de nom de run ("" pour les options par défaut)."""
+        parts = []
+        if self.recadrage:
+            parts.append("crop")
+        if self.n_bandes > 1:
+            parts.append(f"b{self.n_bandes}")
+        if self.decalage_bandes:
+            parts.append(f"d{self.decalage_bandes:g}".replace(".", "p"))
+        if self.epaississement:
+            parts.append(f"e{self.epaississement}")
+        if self.agrandissement != 1.0:
+            parts.append(f"x{self.agrandissement:g}".replace(".", "p"))
+        return "-".join(parts)
+
+
 class ModelConfig(BaseModel):
     """Paramètres du modèle à interroger."""
 
@@ -45,6 +83,8 @@ class ModelConfig(BaseModel):
     # Force une sortie JSON conforme au schéma (décodage contraint vLLM), supprimant les
     # copies non parsables. Mettre à False si l'endpoint ne supporte pas json_schema.
     structured_output: bool = True
+    # Préparation de l'image (lecteurs de la passe 1 seulement ; ignoré en étape 2).
+    image: ImageConfig = Field(default_factory=ImageConfig)
 
 
 class DataConfig(BaseModel):
@@ -57,6 +97,8 @@ class DataConfig(BaseModel):
     # Grille JSON (versionnée dans configs/) : mot attendu + fautes connues par item.
     grid_path: str = "configs/grille_dictee_2015.json"
     limit: int | None = None  # limiter le nombre de copies (tests rapides)
+    # Avec `limit` : tirer les copies au hasard (graine fixe) plutôt que les premières.
+    sample_seed: int | None = None
     # Seuil de densité d'encre en dessous duquel une copie est jugée VIERGE (l'élève
     # n'a rien écrit : seul le pré-imprimé marque ~2%). Ces copies sont codées "0"
     # (absent) sur tous les items, sans appel modèle, identiquement pour toutes les
@@ -112,6 +154,17 @@ class PromptConfig(BaseModel):
     # Expérimentation 4 : présente le mot ATTENDU en contraste des fautes connues,
     # plutôt que les fautes seules. Sans effet si show_error_examples est faux.
     contrastive_examples: bool = False
+    # two_stage uniquement : l'étape 1 (transcription) se fait en DEUX passes.
+    # Passe 1 : transcription à l'aveugle (sans référence) avec liste des mots incertains.
+    # Passe 2 : le modèle revoit l'image AVEC la référence et la passe 1, et vérifie mot
+    # à mot. Vise les deux erreurs de la passe 1 : faute de l'élève corrigée par erreur
+    # (sur-correction) et erreur de lecture prise pour une faute. La transcription de la
+    # passe 2 alimente l'étape de codage. Sans effet en end_to_end.
+    transcription_verification: bool = False
+    # two_stage, passe 1 : règles de lecture des élisions (n' / m', lettre élidée en
+    # début de phrase). Expérimentation du 15/11/2026, voir
+    # docs/rapport_vote_et_diagnostic_items.md, section 7.
+    regles_elisions: bool = False
 
 
 class ExperimentConfig(BaseModel):
@@ -129,9 +182,30 @@ class ExperimentConfig(BaseModel):
     model: ModelConfig
     # Modèle de l'étape 2 (codage textuel) en two_stage ; si absent, on réutilise `model`.
     model_stage2: ModelConfig | None = None
+    # Lecteurs SUPPLÉMENTAIRES (two_stage + transcription_verification) : chacun relit
+    # la copie (passe 1), son texte est aligné puis codé par `model_stage2`, et le code
+    # retenu par item est le code majoritaire (`model` ne tranche que sans majorité :
+    # trois codes différents, ou un lecteur en échec et les deux autres en désaccord). La
+    # confiance d'un item = part des lecteurs qui donnent ce code : la discordance
+    # entre lecteurs sert de score de renvoi humain. Mesuré le 13/11/2026 sur 50 copies
+    # (qwen3-8-27b, gemma4-26b-moe, qwen3-6-35b-moe) : kappa 0,728 contre 0,687 pour
+    # le meilleur lecteur seul. Coût : un appel de lecture et un de codage par lecteur.
+    extra_readers: list[ModelConfig] = Field(default_factory=list)
     data: DataConfig
     grid: GridConfig = GridConfig()
     prompt: PromptConfig = PromptConfig()
+
+    @model_validator(mode="after")
+    def _lecteurs_supplementaires_valides(self) -> ExperimentConfig:
+        """Le vote entre lecteurs suppose l'alignement local (two_stage + vérification)."""
+        if self.extra_readers and not (
+            self.approach == "two_stage" and self.prompt.transcription_verification
+        ):
+            raise ValueError(
+                "`extra_readers` exige approach: two_stage et "
+                "prompt.transcription_verification: true (alignement par item)."
+            )
+        return self
 
 
 def load_config(path: str | Path) -> ExperimentConfig:
@@ -180,11 +254,23 @@ def run_output_name(config: ExperimentConfig) -> str:
     Returns:
         Le préfixe des fichiers de sortie du run.
     """
-    parts = [_slugify_model_name(config.model.name)]
+
+    def _avec_image(m: ModelConfig) -> str:
+        slug_image = m.image.slug()
+        base = _slugify_model_name(m.name)
+        return f"{base}-{slug_image}" if slug_image else base
+
+    parts = [_avec_image(config.model)]
     if config.model_stage2 is not None:
         slug_stage2 = _slugify_model_name(config.model_stage2.name)
         if slug_stage2 not in parts:
             parts.append(slug_stage2)
+    # Lecteurs supplémentaires : un vote change les prédictions, il ne doit jamais
+    # partager le checkpoint du run à lecteur unique.
+    for lecteur in config.extra_readers:
+        slug = _avec_image(lecteur)
+        if slug not in parts:
+            parts.append(slug)
     suffix = "_".join(parts)
 
     if config.name == suffix or config.name.endswith(f"_{suffix}"):

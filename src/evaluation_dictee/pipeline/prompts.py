@@ -20,6 +20,9 @@ from evaluation_dictee.data.grid import GridItem
 PROMPT_DICTATION = "Dictation"
 PROMPT_TRANSCRIPTION = "Transcription"
 PROMPT_TEXT_CODING = "Text coding"
+# Transcription en deux passes (option `transcription_verification`).
+PROMPT_TRANSCRIPTION_PASSE1 = "Transcription pass 1"
+PROMPT_TEXT_CODING_ALIGNE = "Text coding aligned"
 
 _GRILLE_SIMPLIFIEE = (
     "Pour chaque item, attribue un code :\n"
@@ -308,11 +311,105 @@ _TEMPLATE_TEXT_CODING: list[ChatMessageDict] = [
     },
 ]
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Transcription + alignement (option `transcription_verification`).
+# Passe 1 : transcription à l'aveugle, mots incertains signalés (prompt d'origine).
+# Puis alignement LOCAL (`pipeline/alignement_local.py`, Needleman-Wunsch, sans LLM)
+# des mots lus sur les items, et codage des paires (attendu, écrit) déjà alignées.
+# ─────────────────────────────────────────────────────────────────────────────
+
+_TEMPLATE_TRANSCRIPTION_PASSE1: list[ChatMessageDict] = [
+    {
+        "role": "system",
+        "content": (
+            "Tu es un expert en lecture d'écriture manuscrite d'enfants.\n"
+            "On te montre l'image manuscrite de la dictée d'un élève de primaire.\n\n"
+            "Règles à respecter impérativement :\n"
+            "1 - Transcris EXACTEMENT le texte écrit par l'élève, FAUTES D'ORTHOGRAPHE "
+            "COMPRISES.\n"
+            "2 - Ne corrige rien, ne complète rien, ne réordonne rien. Ne devine pas le "
+            "texte attendu : si un mot est mal écrit, recopie-le mal écrit.\n"
+            "3 - Reproduis fidèlement les erreurs, y compris les accents manquants ou en "
+            "trop, les lettres manquantes ou en trop, les majuscules et la ponctuation.\n"
+            "4 - Respecte l'ordre exact des éléments écrits sur la copie (mots, "
+            "ponctuation, chiffres, tirets de dialogue...).\n"
+            "5 - Lis lettre par lettre, pas mot par mot. Regarde en particulier la fin de "
+            "chaque mot (s, x, e, es, é, er, ez, ait, aient, nt), les accents, les "
+            "cédilles et les apostrophes.\n"
+            "6 - Respecte les retours à la ligne de la copie, en les écrivant \\n dans "
+            "le JSON.\n"
+            "7 - Si tu hésites sur un mot, écris dans la transcription la lecture la plus "
+            'probable suivie de [?], et décris ton hésitation dans "incertains".\n'
+            "8 - Les enfants dessinent souvent un petit rond au lieu du point sur le i. "
+            "Un i surmonté d'un rond est un i normal : transcris « i ». Ce n'est ni un "
+            "« î », ni un « ï », ni un « o », ni un signe « ° ».\n"
+            "9 - Après chaque point, regarde attentivement la première lettre qui suit. "
+            "Vérifie à sa forme et à sa hauteur si c'est une majuscule. Transcris-la "
+            "comme elle est tracée : majuscule si l'élève a écrit une majuscule, "
+            "minuscule s'il a écrit une minuscule. Ne mets pas de majuscule au seul motif "
+            "qu'un point précède, et ne l'oublie pas si elle est tracée.\n"
+            "{{regles_elisions}}"
+            "{{consigne_ratures}}"
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            "Réponds UNIQUEMENT par un objet JSON, sans texte autour, de la forme :\n"
+            "{\n"
+            '  "incertains": [\n'
+            '    {"mot": "lecture retenue", "lettres_vues": "description lettre par '
+            'lettre de ce qui est écrit", "variantes": ["autre lecture possible"]}\n'
+            "  ],\n"
+            '  "transcription": "le texte exact écrit par l\'élève"\n'
+            "}\n"
+            'Si aucun mot n\'est incertain, "incertains" est une liste vide.'
+        ),
+    },
+]
+
+# Codage textuel à partir de l'alignement local : le modèle n'a plus à aligner,
+# seulement à comparer chaque paire (mot attendu, mot écrit).
+_TEMPLATE_TEXT_CODING_ALIGNE: list[ChatMessageDict] = [
+    {
+        "role": "system",
+        "content": (
+            "Tu fais partie d'un groupe d'expert, composé de professeur et de formateurs "
+            "pour une évaluation nationale de dictée.\n"
+            "Ta tâche : Tu ne vois PAS l'image. Pour chaque item de la dictée, on te donne "
+            "le mot attendu et ce que l'élève a écrit à cet endroit, déjà alignés. Tu n'as "
+            "rien à réaligner : juge chaque paire indépendamment.\n\n"
+            "Règles à respecter impérativement :\n"
+            "1 - Tu dois noter chaque item de la dictée avec la grille de notation "
+            "disponible ci-dessous : "
+            "{{grille}}\n\n"
+            "2 - Si rien n'est écrit pour un item (« écrit : (rien) »), l'item est absent : "
+            "code 0.\n\n"
+            "3 - Les majuscules comptent : « les » écrit pour « Les » est une erreur.\n\n"
+            + _CONSIGNE_COMPARAISON
+        ),
+    },
+    {
+        "role": "user",
+        "content": (
+            "Items à coder, dans l'ordre. Chaque ligne = "
+            "« identifiant → mot attendu | écrit par l'élève » :\n"
+            "{{items_alignes}}\n\n"
+            "Tu dois rendre EXACTEMENT {{n_items}} items, dans cet ordre.\n"
+            "Réponds UNIQUEMENT par un objet JSON, sans texte autour, de la forme :\n"
+            '{"items": [{"item_id": "...", "transcription": "mot écrit par l\'élève", '
+            '"code": "1"}, ...]}'
+        ),
+    },
+]
+
 # Registre exposé pour l'initialisation Langfuse (utils/add_langfuse_prompt.py).
 PROMPT_TEMPLATES: dict[str, list[ChatMessageDict]] = {
     PROMPT_DICTATION: _TEMPLATE_DICTATION,
     PROMPT_TRANSCRIPTION: _TEMPLATE_TRANSCRIPTION,
     PROMPT_TEXT_CODING: _TEMPLATE_TEXT_CODING,
+    PROMPT_TRANSCRIPTION_PASSE1: _TEMPLATE_TRANSCRIPTION_PASSE1,
+    PROMPT_TEXT_CODING_ALIGNE: _TEMPLATE_TEXT_CODING_ALIGNE,
 }
 
 
@@ -489,16 +586,19 @@ def _compile_prompt(
     return compiled
 
 
-def attach_image(messages: list[ChatMessageDict], image_data_url: str) -> list[dict[str, object]]:
-    """Attache une image au dernier message user, en contenu structuré (format multimodal vLLM).
+def attach_image(
+    messages: list[ChatMessageDict], image_data_url: str | list[str]
+) -> list[dict[str, object]]:
+    """Attache une ou plusieurs images au dernier message user (format multimodal vLLM).
 
     Args:
         messages: messages du prompt ; le dernier doit être le message user.
-        image_data_url: image encodée en data URL à joindre.
+        image_data_url: image(s) encodée(s) en data URL à joindre, dans l'ordre.
 
     Returns:
         Les messages avec l'image ajoutée au contenu du dernier message user.
     """
+    urls = [image_data_url] if isinstance(image_data_url, str) else image_data_url
     *head, user = messages
     out: list[dict[str, object]] = [dict(message) for message in head]
     out.append(
@@ -506,7 +606,7 @@ def attach_image(messages: list[ChatMessageDict], image_data_url: str) -> list[d
             "role": user["role"],
             "content": [
                 {"type": "text", "text": user["content"]},
-                {"type": "image_url", "image_url": {"url": image_data_url}},
+                *({"type": "image_url", "image_url": {"url": u}} for u in urls),
             ],
         }
     )
@@ -609,6 +709,84 @@ def build_transcription_prompt(read_final_state: bool = True) -> list[ChatMessag
         PROMPT_TRANSCRIPTION,
         fallback=_TEMPLATE_TRANSCRIPTION,
         variables={"consigne_ratures": consigne_ratures},
+    )
+
+
+# Règles de lecture des élisions (expérimentation du 15/11/2026). Diagnostic sur le
+# corpus 2015 (3 lecteurs) : « n' » lu « m' » dans 80 à 85 % des écarts sur ces items,
+# et la lettre élidée en début de phrase oubliée (« S'ils » lu « Ils »). Les règles
+# restent générales : la passe 1 se fait sans le texte de la dictée.
+_REGLES_ELISIONS = (
+    "10 - Devant une apostrophe, distingue n' et m' en comptant les jambages : deux "
+    "pour un n, trois pour un m. Un jambage de plus ou de moins suffit à changer la "
+    "lettre : regarde-les un par un. Devant un verbe, n' (négation) est bien plus "
+    "fréquent que m'.\n"
+    "11 - Une lettre suivie d'une apostrophe (S', L', D', J', C', N', Qu') forme un mot "
+    "à part entière, souvent collé au mot suivant, en particulier en début de phrase. "
+    "Ne l'oublie pas : transcris-la avec son apostrophe. Le mot qui suit garde la "
+    "casse avec laquelle il est tracé, en général une minuscule.\n"
+)
+
+
+def _consigne_ratures_passe1(read_final_state: bool) -> str:
+    """Consigne « ratures » de la passe 1 (décision DEPP : état final).
+
+    Args:
+        read_final_state: si True, consigne de ne lire que l'état final.
+
+    Returns:
+        Le bloc à injecter dans `{{consigne_ratures}}`, vide si l'option est inactive.
+    """
+    return ("Ratures : " + _CONSIGNE_RATURES_TRANSCRIPTION) if read_final_state else ""
+
+
+def build_transcription_passe1_prompt(
+    read_final_state: bool = True, regles_elisions: bool = False
+) -> list[ChatMessageDict]:
+    """Prompt PASSE 1 : transcription à l'aveugle (sans référence), mots incertains signalés.
+
+    Args:
+        read_final_state: si True, ajoute la consigne de ne lire que l'état final (ratures).
+        regles_elisions: si True, ajoute les règles de lecture n' / m' et de la lettre
+            élidée (expérimentation).
+
+    Returns:
+        Les messages du prompt compilés, prêts à recevoir l'image.
+    """
+    return _compile_prompt(
+        PROMPT_TRANSCRIPTION_PASSE1,
+        fallback=_TEMPLATE_TRANSCRIPTION_PASSE1,
+        variables={
+            "consigne_ratures": _consigne_ratures_passe1(read_final_state),
+            "regles_elisions": _REGLES_ELISIONS if regles_elisions else "",
+        },
+    )
+
+
+def build_text_coding_aligned_prompt(
+    items: list[GridItem], ecrits: dict[str, str], scheme: str = "simplifiee"
+) -> list[ChatMessageDict]:
+    """Prompt de codage à partir des paires (attendu, écrit) issues de l'alignement.
+
+    Args:
+        items: items de la grille à coder, dans l'ordre.
+        ecrits: mot écrit par l'élève pour chaque item ("" si absent).
+        scheme: schéma de grille, "complete" ou "simplifiee" (défaut).
+
+    Returns:
+        Les messages du prompt compilés.
+    """
+    grille = _GRILLE_COMPLETE if scheme == "complete" else _GRILLE_SIMPLIFIEE
+    lignes = []
+    for idx, it in enumerate(items, 1):
+        ecrit = ecrits.get(it.item_id, "")
+        nature = "ponctuation" if it.type == "ponctuation" else "mot"
+        affiche = f"« {ecrit} »" if ecrit else "(rien)"
+        lignes.append(f"  {idx:>2}. {it.item_id} → « {it.attendu} » ({nature}) | écrit : {affiche}")
+    return _compile_prompt(
+        PROMPT_TEXT_CODING_ALIGNE,
+        fallback=_TEMPLATE_TEXT_CODING_ALIGNE,
+        variables={"grille": grille, "items_alignes": "\n".join(lignes), "n_items": len(items)},
     )
 
 
