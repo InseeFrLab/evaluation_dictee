@@ -11,12 +11,16 @@ d'autres variables :
   distance à l'attendu, accord des lecteurs sur la forme, et formes les plus
   fréquentes de l'item (« m' » pour « n' »).
 
-Deux modes :
+Quatre modes :
 
 - **validation croisée** (défaut) : par copie, sur un seul corpus ;
 - **transposition** (`--cible`) : apprendre sur le corpus source et/ou sur quelques
   copies corrigées du corpus cible, évaluer sur le reste de la cible, et comparer
-  l'évolution du taux de faute (réelle et estimée).
+  l'évolution du taux de faute (réelle et estimée) ;
+- **enregistrement** (`--sauver`) : apprendre tous les modèles sur tout le corpus
+  source et les enregistrer (pickle, à garder dans `data/`) ;
+- **application** (`--appliquer`) : prédire un autre corpus, corrigé ou non, avec les
+  modèles enregistrés ; indicateurs si le code expert existe, export avec `--export`.
 
 N'imprime que des agrégats : aucune transcription ni code d'élève n'est écrit.
 
@@ -24,6 +28,10 @@ Usage :
     python scripts/agregation_apprise.py --predictions <JSONL vote 2015> [--formes]
     python scripts/agregation_apprise.py --predictions <JSONL 2015> \
         --cible <JSONL vote 2021> --formes
+    python scripts/agregation_apprise.py --predictions <JSONL 2015> --formes \
+        --sauver data/models/agregation_apprise_2015.pkl
+    python scripts/agregation_apprise.py --predictions <JSONL vote 2021> \
+        --appliquer data/models/agregation_apprise_2015.pkl [--export data/processed]
 """
 
 from __future__ import annotations
@@ -33,6 +41,7 @@ import difflib
 import json
 import os
 import pickle
+import re
 import unicodedata
 from collections import Counter
 from multiprocessing import Pool
@@ -40,6 +49,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import cohen_kappa_score
@@ -94,8 +104,12 @@ def _aligner(tache: tuple) -> tuple[tuple[str, int], dict[str, str]]:
     return (cid, j), aligner(tokeniser(t), its).ecrits()
 
 
-def charger(path: str, grid_path: str, formes: bool) -> pd.DataFrame:
-    """Une ligne par item évaluable : codes des lecteurs, vote, code expert, formes lues."""
+def charger(path: str, grid_path: str, formes: bool, sans_expert: bool = False) -> pd.DataFrame:
+    """Une ligne par item évaluable : codes des lecteurs, vote, code expert, formes lues.
+
+    `sans_expert` garde aussi les items sans code expert (corpus non corrigé, pour
+    appliquer un modèle enregistré) : leur `y` vaut "".
+    """
     grid = load_grid(grid_path)
     par_id = {it.item_id: it for it in grid.items}
     pos = {it.item_id: i for i, it in enumerate(grid.items)}
@@ -148,8 +162,8 @@ def charger(path: str, grid_path: str, formes: bool) -> pd.DataFrame:
     for (cid, iid), r in par_cle.items():
         if r.get("exclusion") is not None or r.get("blank"):
             continue
-        y = str(r["y_true"]).strip()
-        if y not in CODES or iid not in pos:
+        y = "" if r.get("y_true") is None else str(r["y_true"]).strip()
+        if iid not in pos or not (y in CODES or (sans_expert and y == "")):
             continue
         cl = r.get("codes_lecteurs") or [None, None, None]
         cl = [c if c in CODES else "NA" for c in cl]
@@ -245,16 +259,30 @@ def proba_pleine(clf, X: np.ndarray) -> np.ndarray:
     return p_full
 
 
-def m_table(tr: pd.DataFrame, te: pd.DataFrame, alpha: float = 2.0) -> np.ndarray:
+#: Chaque modèle se sépare en deux temps : `ajuster(tr)` renvoie un objet picklable
+#: (ce qui est enregistré par `--sauver`), `predire(modele, te)` les probabilités
+#: (1, 9, 0). Les variables de `te` ne dépendent jamais du code expert.
+
+
+def ajuster_table(tr: pd.DataFrame, alpha: float = 2.0) -> dict:
     """Par item : fréquence du code expert pour chaque combinaison des trois codes,
     lissée vers la même combinaison tous items du même type confondus."""
     cle = [f"c_{lec}" for lec in LECTEURS]
     y1 = pd.get_dummies(tr["y"]).reindex(columns=CODES, fill_value=0).astype(float)
     t = pd.concat([tr[["item", "type", *cle]], y1], axis=1)
-    glob = t.groupby(["type", *cle])[CODES].sum()
-    loc = t.groupby(["item", *cle])[CODES].sum()
     prior_item = t.groupby("item")[CODES].sum()
-    prior_item = prior_item.div(prior_item.sum(axis=1), axis=0)
+    return {
+        "alpha": alpha,
+        "glob": t.groupby(["type", *cle])[CODES].sum(),
+        "loc": t.groupby(["item", *cle])[CODES].sum(),
+        "prior_item": prior_item.div(prior_item.sum(axis=1), axis=0),
+    }
+
+
+def predire_table(m: dict, te: pd.DataFrame) -> np.ndarray:
+    """Probabilités (1, 9, 0) lues dans les tables lissées de `ajuster_table`."""
+    alpha, glob, loc, prior_item = m["alpha"], m["glob"], m["loc"], m["prior_item"]
+    cle = [f"c_{lec}" for lec in LECTEURS]
     out = np.zeros((len(te), 3))
     for i, r in enumerate(te[["item", "type", *cle]].itertuples(index=False)):
         prior = prior_item.loc[r.item].to_numpy() if r.item in prior_item.index else np.ones(3) / 3
@@ -268,39 +296,55 @@ def m_table(tr: pd.DataFrame, te: pd.DataFrame, alpha: float = 2.0) -> np.ndarra
     return out
 
 
-def m_logit_item(
-    tr: pd.DataFrame, te: pd.DataFrame, contexte: bool, formes: bool, c_reg: float = 1.0
-) -> np.ndarray:
-    """Une régression logistique multinomiale par item (régularisation L2)."""
-    out = np.zeros((len(te), 3))
-    x_tr, x_te = matrice(tr, contexte, formes), matrice(te, contexte, formes)
+def ajuster_logit_item(tr: pd.DataFrame, contexte: bool, formes: bool, c_reg: float = 1.0) -> dict:
+    """Une régression logistique multinomiale par item (régularisation L2).
+
+    Par item : soit le code constant vu à l'apprentissage (une seule classe), soit
+    le classifieur, la standardisation (moyenne, écart type) et la liste des formes
+    fréquentes de l'item.
+    """
+    x_tr = matrice(tr, contexte, formes)
     freq = formes_frequentes(tr) if formes else {}
     ytr_all = tr["y"].to_numpy()
-    g_tr = tr.groupby("item").indices
-    for item, idx_te in te.groupby("item").indices.items():
-        idx_tr = g_tr.get(item, np.array([], dtype=int))
+    par_item: dict = {}
+    for item, idx_tr in tr.groupby("item").indices.items():
         ytr = ytr_all[idx_tr]
         if len(set(ytr)) < 2:
-            out[idx_te, CODES.index(ytr[0]) if len(ytr) else 0] = 1.0
+            par_item[item] = {"constante": ytr[0]}
             continue
-        a, b = x_tr[idx_tr], x_te[idx_te]
+        liste = freq.get(item, []) if formes else []
+        a = x_tr[idx_tr]
         if formes:
-            liste = freq.get(item, [])
             a = np.column_stack([a, matrice_formes_item(tr.iloc[idx_tr], liste)])
-            b = np.column_stack([b, matrice_formes_item(te.iloc[idx_te], liste)])
         mu, sd = a.mean(0), a.std(0) + 1e-9
         clf = LogisticRegression(C=c_reg, max_iter=3000)
         clf.fit((a - mu) / sd, ytr)
-        out[idx_te] = proba_pleine(clf, (b - mu) / sd)
+        par_item[item] = {"clf": clf, "mu": mu, "sd": sd, "formes_freq": liste}
+    return {"contexte": contexte, "formes": formes, "par_item": par_item}
+
+
+def predire_logit_item(m: dict, te: pd.DataFrame) -> np.ndarray:
+    """Item absent de l'apprentissage : code 1 avec probabilité 1 (comme avant)."""
+    out = np.zeros((len(te), 3))
+    x_te = matrice(te, m["contexte"], m["formes"])
+    for item, idx_te in te.groupby("item").indices.items():
+        mi = m["par_item"].get(item)
+        if mi is None or "constante" in mi:
+            out[idx_te, CODES.index(mi["constante"]) if mi else 0] = 1.0
+            continue
+        b = x_te[idx_te]
+        if m["formes"]:
+            b = np.column_stack([b, matrice_formes_item(te.iloc[idx_te], mi["formes_freq"])])
+        out[idx_te] = proba_pleine(mi["clf"], (b - mi["mu"]) / mi["sd"])
     return out
 
 
-def m_boosting(tr: pd.DataFrame, te: pd.DataFrame, formes: bool) -> np.ndarray:
+def _x_boosting(d: pd.DataFrame, formes: bool) -> np.ndarray:
+    return np.column_stack([d["pos"].to_numpy(float), matrice(d, True, formes)])
+
+
+def ajuster_boosting(tr: pd.DataFrame, formes: bool) -> dict:
     """Un seul modèle commun (gradient boosting), l'item en variable catégorielle."""
-
-    def x(d: pd.DataFrame) -> np.ndarray:
-        return np.column_stack([d["pos"].to_numpy(float), matrice(d, True, formes)])
-
     clf = HistGradientBoostingClassifier(
         categorical_features=[0],
         max_iter=300,
@@ -309,8 +353,28 @@ def m_boosting(tr: pd.DataFrame, te: pd.DataFrame, formes: bool) -> np.ndarray:
         l2_regularization=1.0,
         random_state=0,
     )
-    clf.fit(x(tr), tr["y"].to_numpy())
-    return proba_pleine(clf, x(te))
+    clf.fit(_x_boosting(tr, formes), tr["y"].to_numpy())
+    return {"formes": formes, "clf": clf}
+
+
+def predire_boosting(m: dict, te: pd.DataFrame) -> np.ndarray:
+    """Probabilités (1, 9, 0) du gradient boosting enregistré."""
+    return proba_pleine(m["clf"], _x_boosting(te, m["formes"]))
+
+
+def m_table(tr: pd.DataFrame, te: pd.DataFrame) -> np.ndarray:
+    """Apprend la table sur `tr` et prédit `te`."""
+    return predire_table(ajuster_table(tr), te)
+
+
+def m_logit_item(tr: pd.DataFrame, te: pd.DataFrame, contexte: bool, formes: bool) -> np.ndarray:
+    """Apprend les logits par item sur `tr` et prédit `te`."""
+    return predire_logit_item(ajuster_logit_item(tr, contexte, formes), te)
+
+
+def m_boosting(tr: pd.DataFrame, te: pd.DataFrame, formes: bool) -> np.ndarray:
+    """Apprend le boosting sur `tr` et prédit `te`."""
+    return predire_boosting(ajuster_boosting(tr, formes), te)
 
 
 #: Identifiant de chaque modèle dans le nom de run exporté (segment « prompt » de la
@@ -343,16 +407,37 @@ CHAMPS_GARDES = (
 )
 
 
-def modeles(formes: bool) -> dict:
+def ajusteurs(formes: bool) -> dict:
+    """Nom → (ajuster(tr), predire(modele, te))."""
     m = {
-        "table (3 codes × item)": lambda tr, te: m_table(tr, te),
-        "logit/item, + copie + voisins": lambda tr, te: m_logit_item(tr, te, True, False),
-        "boosting, + copie + voisins": lambda tr, te: m_boosting(tr, te, False),
+        "table (3 codes × item)": (ajuster_table, predire_table),
+        "logit/item, + copie + voisins": (
+            lambda tr: ajuster_logit_item(tr, True, False),
+            predire_logit_item,
+        ),
+        "boosting, + copie + voisins": (lambda tr: ajuster_boosting(tr, False), predire_boosting),
     }
     if formes:
-        m["logit/item, + formes lues"] = lambda tr, te: m_logit_item(tr, te, True, True)
-        m["boosting, + formes lues"] = lambda tr, te: m_boosting(tr, te, True)
+        m["logit/item, + formes lues"] = (
+            lambda tr: ajuster_logit_item(tr, True, True),
+            predire_logit_item,
+        )
+        m["boosting, + formes lues"] = (lambda tr: ajuster_boosting(tr, True), predire_boosting)
     return m
+
+
+#: Fonction de prédiction de chaque modèle enregistré (les lambdas ne se picklent pas).
+PREDIRE = {
+    "table (3 codes × item)": predire_table,
+    "logit/item, + copie + voisins": predire_logit_item,
+    "boosting, + copie + voisins": predire_boosting,
+    "logit/item, + formes lues": predire_logit_item,
+    "boosting, + formes lues": predire_boosting,
+}
+
+
+def modeles(formes: bool) -> dict:
+    return {k: (lambda tr, te, a=a, p=p: p(a(tr), te)) for k, (a, p) in ajusteurs(formes).items()}
 
 
 # ─── Décision et indicateurs ─────────────────────────────────────────────────
@@ -441,8 +526,8 @@ def ece(df: pd.DataFrame, p: np.ndarray, nbins: int = 10) -> float:
     )
 
 
-def preparer(path: str, grid_path: str, formes: bool) -> pd.DataFrame:
-    df = charger(path, grid_path, formes)
+def preparer(path: str, grid_path: str, formes: bool, sans_expert: bool = False) -> pd.DataFrame:
+    df = charger(path, grid_path, formes, sans_expert)
     grid = load_grid(grid_path)
     att = {it.item_id: it.attendu for it in grid.items}
     df["attendu"] = df["item"].map(att)
@@ -461,21 +546,27 @@ ITEMS_DIAG = [17, 22, 33, 34, 35, 59, 67, 73, 74]
 
 
 def exporter(
-    df: pd.DataFrame, oof: dict[str, np.ndarray], source: str, dossier: str, annee: int
+    df: pd.DataFrame,
+    oof: dict[str, np.ndarray],
+    source: str,
+    dossier: str,
+    annee: int,
+    suffixe: str = "",
 ) -> None:
     """Écrit un JSONL par modèle et par décision, au format et au nom lus par le site.
 
     Chaque fichier reprend le JSONL du vote ligne à ligne ; sur les items évaluables,
-    `y_pred` devient la décision du modèle (prédiction hors pli) et `confidence` la
-    probabilité du code retenu. Les items écartés gardent le code du vote : ils sortent
-    des métriques de toute façon.
+    `y_pred` devient la décision du modèle (prédiction hors pli, ou d'un modèle
+    enregistré) et `confidence` la probabilité du code retenu. Les items écartés gardent
+    le code du vote : ils sortent des métriques de toute façon.
 
     Args:
         df: items évaluables (sortie de `preparer`), dans l'ordre des lignes de `oof`.
-        oof: probabilités hors pli (1, 9, 0) par modèle.
+        oof: probabilités (1, 9, 0) par modèle.
         source: JSONL du vote dont les fichiers sont dérivés.
         dossier: dossier de sortie.
         annee: année de la dictée, pour le nom de run.
+        suffixe: ajouté au segment du modèle (ex. « -appris2015 »).
     """
     nom_src = Path(source).name.removesuffix("_predictions.jsonl")
     prefixe = f"dictee{annee}_two_stage_vote_"
@@ -492,7 +583,7 @@ def exporter(
                 c: (y, float(v), [round(float(x), 4) for x in pr])
                 for c, y, v, pr in zip(cles, pred, conf, p, strict=True)
             }
-            slug = "vote-" + SLUGS[k] + ("-sansbiais" if sb else "")
+            slug = "vote-" + SLUGS[k] + suffixe + ("-sansbiais" if sb else "")
             nom = f"dictee{annee}_two_stage_{slug}_{modeles_run}_predictions.jsonl"
             sortie = Path(dossier) / nom
             with open(source, encoding="utf-8") as fi, open(sortie, "w", encoding="utf-8") as fo:
@@ -656,6 +747,112 @@ def transposition(
                 )
 
 
+# ─── Mode 3 : enregistrer un modèle, l'appliquer à un autre corpus ───────────
+VERSION_MODELE = 1
+
+
+def sauver(df: pd.DataFrame, formes: bool, chemin: str, source: str, grid_path: str) -> None:
+    """Apprend tous les modèles sur l'ensemble du corpus et les enregistre (pickle).
+
+    Le fichier contient les formes lues les plus fréquentes par item (des écritures
+    d'élèves) et les identifiants de copies : il reste dans `data/`, jamais versionné.
+    """
+    mods = {}
+    for k, (ajuster, _) in ajusteurs(formes).items():
+        mods[k] = ajuster(df)
+        print(f"  appris : {k}", flush=True)
+    paquet = {
+        "version": VERSION_MODELE,
+        "formes": formes,
+        "grid": grid_path,
+        "source": Path(source).name,
+        "copies": sorted(df["copy"].unique()),
+        "n_items": len(df),
+        "taux_9_expert": float((df["y"] == "9").mean()),
+        "sklearn": sklearn.__version__,
+        "modeles": mods,
+    }
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
+    with open(chemin, "wb") as f:
+        pickle.dump(paquet, f)
+    print(f"Modèles enregistrés : {chemin} ({len(mods)} modèles, {df['copy'].nunique()} copies)")
+
+
+def charger_paquet(chemin: str) -> dict:
+    """Relit un fichier de `--sauver` et vérifie ses versions."""
+    with open(chemin, "rb") as f:
+        paquet = pickle.load(f)
+    if paquet.get("version") != VERSION_MODELE:
+        raise SystemExit(f"Version de modèle {paquet.get('version')} ≠ {VERSION_MODELE}")
+    if paquet["sklearn"] != sklearn.__version__:
+        print(
+            f"Attention : modèle appris avec scikit-learn {paquet['sklearn']}, "
+            f"version courante {sklearn.__version__}"
+        )
+    return paquet
+
+
+def appliquer(paquet: dict, df: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Probabilités de chaque modèle enregistré ; indicateurs si le code expert existe."""
+    probas = {k: PREDIRE[k](m, df) for k, m in paquet["modeles"].items()}
+    print(f"Modèles appris sur {paquet['source']} ({len(paquet['copies'])} copies)")
+
+    corrige = df["y"].isin(CODES).to_numpy()
+    commun = df["copy"].isin(set(paquet["copies"])).to_numpy()
+    if commun.any():
+        print(
+            f"  {df.loc[commun, 'copy'].nunique()} copies vues à l'apprentissage : "
+            "écartées des indicateurs"
+        )
+    ev = corrige & ~commun
+    print(f"Items avec code expert (hors copies d'apprentissage) : {ev.sum()} / {len(df)}")
+
+    print("\n== Taux de faute (part des items codés 9), tous items ==")
+    print(f"  vote {(df['vote'] == '9').mean():.2%}")
+    for k, p in probas.items():
+        print(
+            f"  {k:40s} Σ P(9)/n {p[:, 1].mean():.2%} | argmax "
+            f"{(decision(p, False) == '9').mean():.2%}"
+        )
+    if not ev.any():
+        return probas
+
+    d = df[ev].reset_index(drop=True)
+    vote = d["vote"].to_numpy()
+    taux_vote = 1 - d["unanime"].mean()
+    lignes = [
+        {
+            "approche": "vote majoritaire",
+            **indicateurs(d, vote),
+            "resid": residuelle(d, vote, 1 - d["conf"].to_numpy(), taux_vote),
+        }
+    ]
+    for k, p_all in probas.items():
+        p = p_all[ev]
+        for sb in (False, True):
+            pred = decision(p, sb)
+            lignes.append(
+                {
+                    "approche": k + (" [sans biais]" if sb else ""),
+                    **indicateurs(d, pred),
+                    "ECE": ece(d, p),
+                    "resid": residuelle(d, pred, 1 - p.max(1), taux_vote),
+                }
+            )
+    pd.set_option("display.width", 250, "display.max_columns", 30)
+    print(
+        f"\n== Indicateurs sur la cible (resid : erreur résiduelle à {taux_vote:.1%} de renvoi) =="
+    )
+    print(pd.DataFrame(lignes).set_index("approche").round(4).to_string())
+    t_src = paquet["taux_9_expert"]
+    t_cib = (d["y"] == "9").mean()
+    print(
+        f"\nTaux de faute expert : source {t_src:.2%} → cible {t_cib:.2%} "
+        f"(Δ {(t_cib - t_src) * 100:+.2f} pt)"
+    )
+    return probas
+
+
 # ─── Main ────────────────────────────────────────────────────────────────────
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -671,10 +868,41 @@ def main() -> None:
         metavar="DOSSIER",
         help="validation croisée : écrire un JSONL par modèle et par décision (format du site)",
     )
-    ap.add_argument("--annee", type=int, default=2015, help="année du corpus, pour --export")
+    ap.add_argument(
+        "--annee",
+        type=int,
+        help="année du corpus, pour --export "
+        "(défaut : lue dans le nom « dictee<année>_ », sinon 2015)",
+    )
+    ap.add_argument(
+        "--sauver",
+        metavar="PKL",
+        help="apprendre sur tout --predictions et enregistrer les modèles",
+    )
+    ap.add_argument(
+        "--appliquer",
+        metavar="PKL",
+        help="appliquer des modèles enregistrés à --predictions (corrigé ou non)",
+    )
     args = ap.parse_args()
-    if args.export and args.cible:
-        ap.error("--export ne s'applique qu'à la validation croisée (sans --cible).")
+    if sum(map(bool, (args.cible, args.sauver, args.appliquer))) > 1:
+        ap.error("--cible, --sauver et --appliquer s'excluent.")
+    if args.export and (args.cible or args.sauver):
+        ap.error("--export s'applique à la validation croisée ou à --appliquer.")
+    if args.annee is None:
+        m = re.match(r"dictee(\d{4})_", Path(args.predictions).name)
+        args.annee = int(m.group(1)) if m else 2015
+
+    if args.appliquer:
+        paquet = charger_paquet(args.appliquer)
+        df = preparer(args.predictions, paquet["grid"], paquet["formes"], sans_expert=True)
+        print(f"{df['copy'].nunique()} copies, {len(df)} items évaluables (cible)")
+        probas = appliquer(paquet, df)
+        if args.export:
+            annee_src = re.search(r"dictee(\d{4})_", paquet["source"])
+            suffixe = f"-appris{annee_src.group(1) if annee_src else 2015}"
+            exporter(df, probas, args.predictions, args.export, args.annee, suffixe)
+        return
 
     src = preparer(args.predictions, args.grid, args.formes)
     print(f"{src['copy'].nunique()} copies, {len(src)} items évaluables (source)")
@@ -682,7 +910,9 @@ def main() -> None:
     if args.formes:
         for lec in LECTEURS:
             print(f"  classes lues {lec} :", dict(Counter(src[f"cl_{lec}"]).most_common()))
-    if args.cible:
+    if args.sauver:
+        sauver(src, args.formes, args.sauver, args.predictions, args.grid)
+    elif args.cible:
         cib = preparer(args.cible, args.grid, args.formes)
         transposition(
             src, cib, args.formes, [int(x) for x in args.n_train.split(",")], args.repetitions
