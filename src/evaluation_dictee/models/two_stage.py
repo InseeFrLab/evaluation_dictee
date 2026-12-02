@@ -270,7 +270,10 @@ class TwoStageScorer(Scorer):
             attach_image(
                 _avec_consigne_bandes(
                     build_transcription_prompt(
-                        read_final_state=self.prompt_config.read_final_state
+                        read_final_state=self.prompt_config.read_final_state,
+                        case_rules=self.prompt_config.case_rules,
+                        lenient_punctuation=self.prompt_config.lenient_punctuation,
+                        doubt_word_is_error=self.prompt_config.doubt_word_is_error,
                     ),
                     len(urls),
                 ),
@@ -476,6 +479,9 @@ class TwoStageScorer(Scorer):
                 transcription=transcription,
                 items=items_a_coder,
                 scheme=self.scheme,
+                case_rules=self.prompt_config.case_rules,
+                lenient_punctuation=self.prompt_config.lenient_punctuation,
+                doubt_word_is_error=self.prompt_config.doubt_word_is_error,
             )
         messages = cast("list[ChatCompletionMessageParam]", prompt)
         # chain_of_thought=False : le prompt de l'étape 2 ne demande pas de champ

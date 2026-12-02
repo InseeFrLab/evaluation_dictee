@@ -1,7 +1,8 @@
 """Chargement des imagettes et des labels experts (local ou S3).
 
-Les fichiers DEPP sont des TIFF 1 bit à extension trompeuse ".png" : on les
-normalise systématiquement en niveaux de gris.
+Les fichiers DEPP 2015 sont des TIFF 1 bit à extension trompeuse ".png" ; ceux de 2021
+sont de vrais PNG à palette, noir et blanc eux aussi. On les normalise systématiquement
+en niveaux de gris, sans perte ni redimensionnement.
 """
 
 from __future__ import annotations
@@ -9,6 +10,7 @@ from __future__ import annotations
 import csv
 import io
 import random
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 import fsspec
@@ -87,13 +89,9 @@ def load_labels(csv_path: str) -> dict[str, dict[str, str]]:
     labels: dict[str, dict[str, str]] = {}
     with fsspec.open(csv_path, "rt", encoding="utf-8") as f:
         reader = csv.reader(f, delimiter=";")
-        header = [h.strip().strip('"') for h in next(reader)]
-        if header[:3] == ["dictee", "num_item", "corrige"]:
-            for row in reader:
-                if len(row) < 3:
-                    continue
-                labels.setdefault(row[0].strip(), {})[row[1].strip()] = row[2].strip()
-            return {c: dict(sorted(items.items())) for c, items in labels.items()}
+        header = [col.strip().strip('"') for col in next(reader)]
+        if "num_item" in header:
+            return _load_labels_long(reader, header)
         item_ids = header[2:]
         for row in reader:
             if not row:
@@ -101,6 +99,33 @@ def load_labels(csv_path: str) -> dict[str, dict[str, str]]:
             copy_id = row[1].strip()
             labels[copy_id] = {item: row[i + 2].strip() for i, item in enumerate(item_ids)}
     return labels
+
+
+def _load_labels_long(reader: Iterator[list[str]], header: list[str]) -> dict[str, dict[str, str]]:
+    """Pivote un CSV de correction au format long (une ligne par copie x item).
+
+    Dans le fichier 2021, les lignes d'une copie ne suivent pas l'ordre de la dictée.
+    Or cet ordre compte : il fixe celui des items dans le prompt et sert au
+    ré-alignement. Les items sont donc triés par identifiant, de largeur fixe
+    (`E5FFO1540101` + numéro sur deux chiffres), ce qui redonne l'ordre de la grille.
+
+    Args:
+        reader: Lecteur CSV positionné après l'en-tête.
+        header: En-tête du fichier (doit contenir `dictee`, `num_item` et `corrige`).
+
+    Returns:
+        Un dictionnaire `copy_id -> {item_id: code}`, items dans l'ordre de la dictée.
+    """
+    i_copie, i_item, i_code = (header.index(col) for col in ("dictee", "num_item", "corrige"))
+    par_copie: dict[str, dict[str, str]] = {}
+    for row in reader:
+        if not row:
+            continue
+        par_copie.setdefault(row[i_copie].strip(), {})[row[i_item].strip()] = row[i_code].strip()
+    return {
+        copy_id: {item: codes[item] for item in sorted(codes)}
+        for copy_id, codes in par_copie.items()
+    }
 
 
 def _exists(path: str) -> bool:
