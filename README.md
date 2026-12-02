@@ -205,6 +205,7 @@ scripts/
 ├── run_benchmark.py            ← scoring dictée (les deux approches)
 ├── run_htr_benchmark.py        ← évaluation HTR Scoledit
 ├── export_predictions.py       ← export d'un run terminé vers S3
+├── agregation_apprise.py       ← agrégation apprise des trois lecteurs (remplace le vote)
 └── finetune_htr_scoledit.py    ← fine-tuning QLoRA (GPU H100)
 
 launchers/
@@ -264,6 +265,60 @@ exemple : `docs/decisions.md` (D10) et le docstring de `MODELES_PROMUS`.
 
 > **Ce qui doit survivre**, ce sont les chiffres, pas le HTML : ils sont enregistrés à
 > chaque run dans Langfuse. Le rapport, lui, se régénère en une commande.
+
+### Agréger les trois lecteurs par apprentissage : `scripts/agregation_apprise.py`
+
+Le run `two_stage_vote` fait lire chaque copie par trois lecteurs, puis retient le code
+par vote majoritaire. Ce script remplace le vote par un modèle qui donne, pour chaque
+item, la probabilité qu'il soit correct (1), fautif (9) ou absent (0). Il s'appuie sur
+les codes des trois lecteurs, le contexte (la copie, les items voisins) et, avec
+`--formes`, la forme lue par chaque lecteur. Cinq modèles sont comparés : table par
+item, régression logistique par item et gradient boosting, avec ou sans formes lues.
+Le script ne fait aucun nouvel appel aux lecteurs : il relit le JSONL d'un run de vote
+déjà terminé. Résultats et démarche : `docs/rapport_vote_et_diagnostic_items.md`, § 9.
+
+| Mode | Option | Ce qu'il fait |
+|---|---|---|
+| Validation croisée | *(défaut)* | évalue les modèles sur un seul corpus, par copie ; `--export` écrit les prédictions hors pli au format du site |
+| Transposition | `--cible` | apprend sur la source et/ou sur 100 à 200 copies corrigées de la cible, évalue sur le reste de la cible |
+| Enregistrement | `--sauver` | apprend les cinq modèles sur tout le corpus source et les enregistre dans un fichier |
+| Application | `--appliquer` | prédit un autre corpus avec les modèles enregistrés, qu'il soit corrigé ou non ; indicateurs si le code expert existe, export avec `--export` |
+
+**Apprendre sur 2015, appliquer à 2021 (ou à 2025) :**
+
+```bash
+VOTE_2015=data/processed/dictee_two_stage_vote_qwen3-8-27b_qwen3-6-35b-moe_gemma4-26b-moe-crop-b4_predictions.jsonl
+VOTE_2021=data/processed/dictee2021_two_stage_vote_qwen3-8-27b_qwen3-6-35b-moe_gemma4-26b-moe-crop-b4_predictions.jsonl
+
+# 1. apprendre sur tout 2015 et enregistrer (~2 min)
+uv run scripts/agregation_apprise.py --predictions $VOTE_2015 --formes \
+    --sauver data/models/agregation_apprise_2015.pkl
+
+# 2. appliquer à 2021, sans rien réapprendre (~2 min)
+uv run scripts/agregation_apprise.py --predictions $VOTE_2021 \
+    --appliquer data/models/agregation_apprise_2015.pkl --export data/processed/agregation_2021
+```
+
+L'export écrit deux JSONL par modèle : la décision au maximum de probabilité, et la
+décision « sans biais » (suffixe `-sansbiais`). Leur nom suit la convention du site :
+`dictee2021_two_stage_vote-<modèle>-appris2015[-sansbiais]_<lecteurs>_predictions.jsonl`.
+Un corpus non corrigé est accepté : le script donne alors les taux de faute estimés,
+sans indicateurs face à l'expert.
+
+Sur les 999 copies évaluables de 2021, avec le modèle appris sur 2015 seul :
+
+| | Kappa | Fautes ratées | Fautes inventées | Erreur résiduelle à 19 % de renvoi |
+|---|---|---|---|---|
+| Vote majoritaire | 0,745 | 18,4 % | 5,5 % | 3,7 % |
+| Logit par item + formes lues | 0,825 | 15,4 % | 2,6 % | 1,7 % |
+| Idem, décision sans biais | 0,826 | 12,8 % | 3,6 % | 1,7 % |
+
+> **Le fichier du modèle contient des données d'élèves** : les formes les plus souvent
+> lues pour chaque item, et les identifiants des copies d'apprentissage. Il reste dans
+> `data/`, jamais dans Git. C'est un pickle : il faut la même version de scikit-learn
+> pour le relire, et le script prévient si elle diffère. Réutiliser un modèle n'a de
+> sens que si le texte de la dictée, les lecteurs et leurs consignes restent les mêmes.
+> Le contrôler sur un petit échantillon corrigé à la main.
 
 ---
 
@@ -511,6 +566,13 @@ uv run scripts/export_predictions.py --config configs/htr/htr_REFERENCE.yaml --h
 eval-ecrit export configs/scoring/dictee_REFERENCE.yaml     # équivalent via la CLI installée
 # Destination : $S3_PREDICTIONS_PREFIX/<name>_<modele>_predictions.jsonl
 # (défaut s3://projet-production-ecrits-depp/predictions, surchargeable par --dest-prefix)
+
+# ─────────── Agrégation apprise des trois lecteurs ───────────
+uv run scripts/agregation_apprise.py --predictions <vote 2015>.jsonl --formes   # validation croisée
+uv run scripts/agregation_apprise.py --predictions <vote 2015>.jsonl --formes \
+    --sauver data/models/agregation_apprise_2015.pkl                            # apprendre + enregistrer
+uv run scripts/agregation_apprise.py --predictions <vote 2021>.jsonl \
+    --appliquer data/models/agregation_apprise_2015.pkl --export data/processed/agregation_2021
 
 # ─────────── Analyse & documentation ───────────
 uv sync --extra notebooks && uv run jupyter lab  # notebooks 03 / 04 / 05
