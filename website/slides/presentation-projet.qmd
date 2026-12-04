@@ -72,7 +72,7 @@ Introduction
 
 # Le contexte {#chapitre_contexte .backgroundTitre_bleu}
 
-## Une dictée qui mesure l'orthographe depuis 1987 {#contexte_dictee .backgroundStandard_bleu}
+## L'exercice : une même dictée depuis 1987 {#contexte_dictee .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
 Le contexte
@@ -80,38 +80,204 @@ Le contexte
 
 ::::{.rehausserContenuAvecTitre}
 
-:::: {.columns}
-
-::: {.column width="45%"}
-**L'exercice** : un texte de 83 « items » (mots et signes de ponctuation), dicté à
-l'identique en 1987, 2007, 2015 et 2021.
-
-**La finalité** : suivre dans le temps les performances en orthographe des élèves
-de fin d'école primaire.
-
-**Le résultat** : d'une édition à l'autre, le nombre d'erreurs augmente nettement.
-
-[**27,5 %** des élèves font 25 erreurs ou plus en 2021, contre **6,9 %** en 1987.]{style="color:#E1000F"}
-:::
-
-::: {.column width="55%"}
-| Année | Erreurs (moyenne) | ≥ 15 erreurs | ≥ 25 erreurs |
-|:--:|--:|--:|--:|
-| 1987 | 10,7 | 26,2 % | 6,9 % |
-| 2007 | 14,7 | 45,7 % | 13,2 % |
-| **2015** | **18,0** | **59,4 %** | **22,7 %** |
-| 2021 | 19,4 | 63,0 % | 27,5 % |
-
-: Nombre d'erreurs à la dictée, sur 83 items {.striped}
-
-2015 : l'année des copies étudiées par le projet.
-:::
+```{=html}
+<style>
+  .ex-grille { display: grid; grid-template-columns: 60% 37%; gap: 3%; margin-top: 10px; }
+  .ex-texte { background: #fff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,145,.12); padding: 26px 38px;
+              font-size: 34px; line-height: 1.55; color: #161616;
+              background-image: repeating-linear-gradient(#fff 0 51px, #dde3fb 51px 52px); }
+  .ex-texte p { margin: 0 0 0.35em; }
+  .ex-texte .t { font-size: 22px; font-weight: 800; color: #000091; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+  .ex-cote { display: flex; flex-direction: column; gap: 16px; font-size: 25px; line-height: 1.35; }
+  .ex-cote > div { background: #ECECFE; border-radius: 12px; padding: 14px 20px; }
+  .ex-cote b { color: #000091; }
+  .ex-chiffres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; text-align: center; }
+  .ex-chiffres > div { background: #000091; color: #fff; border-radius: 12px; padding: 10px 6px; font-size: 19px; }
+  .ex-chiffres b { display: block; font-size: 46px; color: #fff; line-height: 1.1; }
+</style>
+<div class="ex-grille">
+  <div class="ex-texte">
+    <div class="t">Le texte dicté</div>
+    <p>Le soir tombait. Papa et maman, inquiets, se demandaient pourquoi leurs quatre garçons n'étaient pas rentrés.</p>
+    <p>— Les gamins se sont certainement perdus, dit maman. S'ils n'ont pas encore retrouvé leur chemin, nous les verrons arriver très fatigués à la maison.</p>
+    <p>— Pourquoi ne pas téléphoner à Martine ? Elle les a peut-être vus !</p>
+    <p>Aussitôt dit, aussitôt fait ! À ce moment, le chien se mit à aboyer.</p>
+  </div>
+  <div class="ex-cote">
+    <div class="ex-chiffres">
+      <div><b>67</b>mots</div><div><b>16</b>signes de ponctuation</div><div><b>83</b>items codés</div>
+    </div>
+    <div class="fragment fade-up"><b>Le même texte</b>, dicté à l'identique à des élèves de CM2 en <b>1987, 2007, 2015 et 2021</b>.</div>
+    <div class="fragment fade-up"><b>Ce qu'il mesure</b> : l'orthographe des mots usuels et surtout les <b>règles d'accord</b> (sujet-verbe, groupe nominal, participe passé). Pas de difficulté de vocabulaire, mais des chaînes d'accords à tenir tout au long du texte.</div>
+    <div class="fragment fade-up"><b>La finalité</b> : suivre dans le temps le niveau en orthographe des élèves en fin d'école primaire.</div>
+  </div>
+</div>
+```
 
 ::::
 
-[Source : DEPP, enquêtes Orthographe 1987-2021, Note d'Information n° 22.37 (décembre 2022). Élèves de CM2 du secteur public, France métropolitaine.]{style="font-size:0.55em"}
+::: {.notes}
+Texte tel que publié dans la Note d'Information 22.37 (figure 3).
+:::
+
+## Toujours plus d'erreurs depuis 1987 {#contexte_resultats .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<style>
+  .di-grille { display: grid; grid-template-columns: 66% 31%; gap: 3%; margin-top: 6px; }
+  .di-carte { background: #fff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,145,.12); padding: 18px 26px 12px; }
+  .di-titre { font-size: 26px; font-weight: 800; color: #161616; }
+  .di-sous { font-size: 19px; color: #555; margin-bottom: 8px; }
+  .di-legende { display: flex; gap: 26px; font-size: 21px; color: #161616; margin-bottom: 6px; }
+  .di-legende span { display: inline-flex; align-items: center; gap: 8px; }
+  .di-legende i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
+  .di-zone { position: relative; height: 470px; margin-left: 56px; border-bottom: 1px solid #929292; }
+  .di-grid { position: absolute; left: 0; right: 0; border-top: 1px solid #E5E5E5; }
+  .di-grid em { position: absolute; left: -56px; top: -13px; width: 46px; text-align: right; font-style: normal; font-size: 17px; color: #666; }
+  .di-groupes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .di-groupe { display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+  .di-barre { width: 30px; border-radius: 4px 4px 0 0; transform-origin: bottom; }
+  .reveal .di-barre.fragment { transform: scaleY(0); opacity: 1; visibility: visible; transition: transform .7s ease-out; }
+  .reveal .di-barre.fragment.visible { transform: scaleY(1); }
+  .di-barre:hover { filter: brightness(1.15); outline: 2px solid #161616; }
+  .di-axe { display: grid; grid-template-columns: repeat(6, 1fr); margin-left: 56px; font-size: 19px; color: #3a3a3a; text-align: center; padding-top: 6px; }
+  .di-axe small { display: block; color: #666; font-size: 16px; }
+  .di-tuiles { display: flex; flex-direction: column; gap: 12px; }
+  .di-tuile { background: #ECECFE; border-radius: 12px; padding: 10px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 20px; color: #3a3a3a; }
+  .di-tuile b { font-size: 44px; color: #000091; min-width: 2.6em; }
+  .di-tuile.proj { box-shadow: inset 5px 0 0 #000091; }
+  .di-choc { background: #000091; color: #fff; border-radius: 12px; padding: 12px 18px; font-size: 20px; }
+  .di-choc b { font-size: 40px; display: block; line-height: 1.1; }
+  .di-source { font-size: 15px; color: #666; margin-top: 8px; }
+</style>
+<div class="di-grille">
+  <div class="di-carte">
+    <div class="di-titre">Répartition des élèves selon le nombre d'erreurs</div>
+    <div class="di-sous">en % des élèves, sur 83 items ; chaque clic ajoute une année</div>
+    <div class="di-legende">
+      <span><i style="background:#C3C3FA"></i>1987</span>
+      <span class="fragment" data-fragment-index="1"><i style="background:#8B8BF3"></i>2007</span>
+      <span class="fragment" data-fragment-index="2"><i style="background:#4848D0"></i>2015</span>
+      <span class="fragment" data-fragment-index="3"><i style="background:#000091"></i>2021</span>
+    </div>
+    <div class="di-zone">
+      <div class="di-grid" style="bottom:0.0%"><em>0 %</em></div>
+      <div class="di-grid" style="bottom:25.0%"><em>10 %</em></div>
+      <div class="di-grid" style="bottom:50.0%"><em>20 %</em></div>
+      <div class="di-grid" style="bottom:75.0%"><em>30 %</em></div>
+      <div class="di-grid" style="bottom:100.0%"><em>40 %</em></div>
+      <div class="di-groupes">
+        <div class="di-groupe"><div class="di-barre" style="height:32.2%;background:#C3C3FA" title="1987, 0 à 2 erreurs : 12,9 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:14.5%;background:#8B8BF3" title="2007, 0 à 2 erreurs : 5,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:5.0%;background:#4848D0" title="2015, 0 à 2 erreurs : 2,0 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:4.8%;background:#000091" title="2021, 0 à 2 erreurs : 1,9 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:44.5%;background:#C3C3FA" title="1987, 3 à 5 erreurs : 17,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:24.5%;background:#8B8BF3" title="2007, 3 à 5 erreurs : 9,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:14.3%;background:#4848D0" title="2015, 3 à 5 erreurs : 5,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:12.8%;background:#000091" title="2021, 3 à 5 erreurs : 5,1 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:68.5%;background:#C3C3FA" title="1987, 6 à 10 erreurs : 27,4 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:52.5%;background:#8B8BF3" title="2007, 6 à 10 erreurs : 21,0 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:41.8%;background:#4848D0" title="2015, 6 à 10 erreurs : 16,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:37.2%;background:#000091" title="2021, 6 à 10 erreurs : 14,9 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:39.2%;background:#C3C3FA" title="1987, 11 à 14 erreurs : 15,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:44.2%;background:#8B8BF3" title="2007, 11 à 14 erreurs : 17,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:40.5%;background:#4848D0" title="2015, 11 à 14 erreurs : 16,2 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:37.7%;background:#000091" title="2021, 11 à 14 erreurs : 15,1 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:48.2%;background:#C3C3FA" title="1987, 15 à 24 erreurs : 19,3 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:81.2%;background:#8B8BF3" title="2007, 15 à 24 erreurs : 32,5 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:91.8%;background:#4848D0" title="2015, 15 à 24 erreurs : 36,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:88.8%;background:#000091" title="2021, 15 à 24 erreurs : 35,5 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:17.2%;background:#C3C3FA" title="1987, 25 et plus erreurs : 6,9 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:33.0%;background:#8B8BF3" title="2007, 25 et plus erreurs : 13,2 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:56.8%;background:#4848D0" title="2015, 25 et plus erreurs : 22,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:68.8%;background:#000091" title="2021, 25 et plus erreurs : 27,5 % des élèves"></div></div>
+      </div>
+    </div>
+    <div class="di-axe"><span>0 à 2<small>erreurs</small></span><span>3 à 5<small>erreurs</small></span><span>6 à 10<small>erreurs</small></span><span>11 à 14<small>erreurs</small></span><span>15 à 24<small>erreurs</small></span><span>25 et plus<small>erreurs</small></span></div>
+  </div>
+  <div class="di-tuiles">
+    <div class="di-tuile"><b>10,7</b>erreurs en moyenne en 1987</div>
+    <div class="di-tuile fragment" data-fragment-index="1"><b>14,7</b>erreurs en moyenne en 2007</div>
+    <div class="di-tuile proj fragment" data-fragment-index="2"><b>18,0</b>erreurs en moyenne en 2015 · nos copies</div>
+    <div class="di-tuile fragment" data-fragment-index="3"><b>19,4</b>erreurs en moyenne en 2021</div>
+    <div class="di-choc fragment fade-up" data-fragment-index="4"><b>27,5 %</b>des élèves font 25 erreurs ou plus en 2021, contre 6,9 % en 1987 : quatre fois plus.</div>
+  </div>
+</div>
+<div class="di-source">Source : DEPP, enquête Orthographe 1987, 2007, 2015, 2021, Note d'Information n° 22.37 (décembre 2022), figures 1 et 4. Tranches déduites de la figure 1. Champ : France métropolitaine, élèves de CM2, secteur public.</div>
+```
 
 ::::
+
+::: {.notes}
+Cinq clics : 1987 est affiché d'emblée, puis 2007, 2015, 2021, puis le chiffre
+choc. L'histogramme est reconstruit à partir de la figure 1 (tranches exactes),
+et non de la figure 2 (densités lissées, qui demanderaient les données
+individuelles). Survoler une barre donne sa valeur. Message : toute la
+distribution glisse vers la droite, et la hausse ralentit entre 2015 et 2021
+(+1,4 erreur, contre +3,3 entre 2007 et 2015).
+:::
+
+## Quels mots posent problème ? {#contexte_items .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<style>
+  .ht { margin-top: 4px; }
+  .ht-barre { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
+  .ht-annee { position: relative; width: 190px; height: 92px; }
+  .ht-annee span { position: absolute; inset: 0; font-size: 84px; font-weight: 800; color: #000091; line-height: 92px;
+                   opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+                     border-radius: 22px; padding: 4px 18px; cursor: pointer; transition: background .3s, color .3s; }
+  .ht-texte { background: #fff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,145,.12); padding: 18px 30px 8px; }
+  .ht-texte p { margin: 0 0 10px; line-height: 1; }
+  .ht .it { display: inline-flex; flex-direction: column; align-items: center; margin: 0 3px 12px 0; vertical-align: top; }
+  .ht .it > span { font-size: 34px; padding: 2px 8px; border-radius: 6px; background: var(--a); color: var(--ta);
+                   transition: background-color .9s, color .9s; }
+  .ht .it::after { content: var(--pa); font-size: 15px; color: #555; margin-top: 2px; }
+  .ht .it.p { margin-left: -2px; }
+  .ht .it.p > span { padding: 2px 6px; font-weight: 800; }
+  .ht .it.e { margin-right: 0; }
+  .ht-legende { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-size: 19px; color: #3a3a3a; }
+  .ht-gradient { width: 520px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #FFFADE 0%, #FFEE9E 6%, #FED266 18%, #FD8D3C 35%, #F03B20 53%, #BD0026 76%, #6E001E 100%); }
+  .ht-echelle { display: flex; justify-content: space-between; width: 520px; font-size: 15px; color: #666; }
+  .ht-m { display: none; }
+  .ht .ht-annee .y1987 { opacity: 1; transform: none; }
+  .ht:has(.m2007.visible) .it > span { background: var(--b); color: var(--tb); }
+  .ht:has(.m2007.visible) .it::after { content: var(--pb); }
+  .ht:has(.m2007.visible) .ht-annee :is(.y1987, .y2015, .y2021) { opacity: 0; transform: translateY(-18px); }
+  .ht:has(.m2007.visible) .ht-annee .y2007 { opacity: 1; transform: none; }
+  .ht:has(.m2015.visible) .it > span { background: var(--c); color: var(--tc); }
+  .ht:has(.m2015.visible) .it::after { content: var(--pc); }
+  .ht:has(.m2015.visible) .ht-annee :is(.y1987, .y2007, .y2021) { opacity: 0; transform: translateY(-18px); }
+  .ht:has(.m2015.visible) .ht-annee .y2015 { opacity: 1; transform: none; }
+  .ht:has(.m2021.visible) .it > span { background: var(--d); color: var(--td); }
+  .ht:has(.m2021.visible) .it::after { content: var(--pd); }
+  .ht:has(.m2021.visible) .ht-annee :is(.y1987, .y2007, .y2015) { opacity: 0; transform: translateY(-18px); }
+  .ht:has(.m2021.visible) .ht-annee .y2021 { opacity: 1; transform: none; }
+</style>
+<div class="ht">
+  <span class="ht-m m2007 fragment" data-fragment-index="1"></span>
+  <span class="ht-m m2015 fragment" data-fragment-index="2"></span>
+  <span class="ht-m m2021 fragment" data-fragment-index="3"></span>
+  <div class="ht-barre">
+    <div class="ht-annee"><span class="y1987">1987</span><span class="y2007">2007</span><span class="y2015">2015</span><span class="y2021">2021</span></div>
+  </div>
+  <div class="ht-texte">
+    <p><span class="it" style="--a:#FFF8D2;--ta:#161616;--pa:'1 %';--b:#FFF9D8;--tb:#161616;--pb:'0 %';--c:#FFF9D8;--tc:#161616;--pc:'0 %';--d:#FFF4BF;--td:#161616;--pd:'2 %'"><span>Le</span></span><span class="it" style="--a:#FFF7CD;--ta:#161616;--pa:'1 %';--b:#FFF1AF;--tb:#161616;--pb:'4 %';--c:#FFEE9E;--tc:#161616;--pc:'5 %';--d:#FFEB99;--td:#161616;--pd:'6 %'"><span>soir</span></span><span class="it" style="--a:#FED871;--ta:#161616;--pa:'13 %';--b:#F7672F;--tb:#161616;--pb:'37 %';--c:#F13F21;--tc:#fff;--pc:'44 %';--d:#F24524;--td:#fff;--pd:'43 %'"><span>tombait</span></span><span class="it p" style="--a:#FFF3BA;--ta:#161616;--pa:'3 %';--b:#FFF4BE;--tb:#161616;--pb:'2 %';--c:#FFF2B4;--tc:#161616;--pc:'3 %';--d:#FFF2B4;--td:#161616;--pd:'3 %'"><span>.</span></span><span class="it" style="--a:#FFF3B6;--ta:#161616;--pa:'3 %';--b:#FFF0A8;--tb:#161616;--pb:'4 %';--c:#FFEC9B;--tc:#161616;--pc:'6 %';--d:#FFE68F;--td:#161616;--pd:'8 %'"><span>Papa</span></span><span class="it" style="--a:#FFF8D1;--ta:#161616;--pa:'1 %';--b:#FFF7D0;--tb:#161616;--pb:'1 %';--c:#FFF6CA;--tc:#161616;--pc:'2 %';--d:#FFF4BF;--td:#161616;--pd:'2 %'"><span>et</span></span><span class="it" style="--a:#FFF9D8;--ta:#161616;--pa:'0 %';--b:#FFF8D5;--tb:#161616;--pb:'1 %';--c:#FFF9D8;--tc:#161616;--pc:'0 %';--d:#FFF7CF;--td:#161616;--pd:'1 %'"><span>maman</span></span><span class="it p" style="--a:#FFEFA3;--ta:#161616;--pa:'5 %';--b:#FFF6C7;--tb:#161616;--pb:'2 %';--c:#FFF4BD;--tc:#161616;--pc:'3 %';--d:#FFF1AF;--td:#161616;--pd:'4 %'"><span>,</span></span><span class="it" style="--a:#DA2123;--ta:#fff;--pa:'54 %';--b:#B30025;--tb:#fff;--pb:'68 %';--c:#970022;--tc:#fff;--pc:'74 %';--d:#970022;--td:#fff;--pd:'75 %'"><span>inquiets</span></span><span class="it p" style="--a:#FFE286;--ta:#161616;--pa:'9 %';--b:#FFEFA6;--tb:#161616;--pb:'4 %';--c:#FFEC9A;--tc:#161616;--pc:'6 %';--d:#FFE286;--td:#161616;--pd:'9 %'"><span>,</span></span><span class="it" style="--a:#FFF1AC;--ta:#161616;--pa:'4 %';--b:#FFE791;--tb:#161616;--pb:'7 %';--c:#FEDC7A;--tc:#161616;--pc:'11 %';--d:#FEDF80;--td:#161616;--pd:'10 %'"><span>se</span></span><span class="it" style="--a:#FD8F3D;--ta:#161616;--pa:'30 %';--b:#E02922;--tb:#fff;--pb:'51 %';--c:#CB1024;--tc:#fff;--pc:'60 %';--d:#D11724;--td:#fff;--pd:'57 %'"><span>demandaient</span></span><span class="it" style="--a:#FFEA95;--ta:#161616;--pa:'7 %';--b:#FFE48B;--tb:#161616;--pb:'8 %';--c:#FEDE7E;--tc:#161616;--pc:'11 %';--d:#FED266;--td:#161616;--pd:'15 %'"><span>pourquoi</span></span><span class="it" style="--a:#FD9E47;--ta:#161616;--pa:'26 %';--b:#F7672F;--tb:#161616;--pb:'37 %';--c:#F45629;--tc:#fff;--pc:'40 %';--d:#F03D21;--td:#fff;--pd:'45 %'"><span>leurs</span></span><span class="it" style="--a:#FD9F47;--ta:#161616;--pa:'26 %';--b:#FDAF51;--tb:#161616;--pb:'23 %';--c:#FD8B3B;--tc:#161616;--pc:'30 %';--d:#FA7A36;--td:#161616;--pd:'33 %'"><span>quatre</span></span><span class="it" style="--a:#FFEA96;--ta:#161616;--pa:'6 %';--b:#FEC961;--tb:#161616;--pb:'17 %';--c:#FEB152;--tc:#161616;--pc:'22 %';--d:#FDA94D;--td:#161616;--pd:'24 %'"><span>garçons</span></span><span class="it e" style="--a:#FFF1AC;--ta:#161616;--pa:'4 %';--b:#FFF0AB;--tb:#161616;--pb:'4 %';--c:#FFE790;--tc:#161616;--pc:'8 %';--d:#FEDA76;--td:#161616;--pd:'12 %'"><span>n'</span></span><span class="it" style="--a:#FEC961;--ta:#161616;--pa:'17 %';--b:#F55A2A;--tb:#161616;--pb:'39 %';--c:#E52F21;--tc:#fff;--pc:'49 %';--d:#E83221;--td:#fff;--pd:'48 %'"><span>étaient</span></span><span class="it" style="--a:#FFF7CD;--ta:#161616;--pa:'1 %';--b:#FFF7CF;--tb:#161616;--pb:'1 %';--c:#FFF4BE;--tc:#161616;--pc:'2 %';--d:#FFF2B4;--td:#161616;--pd:'3 %'"><span>pas</span></span><span class="it" style="--a:#FA7B36;--ta:#161616;--pa:'33 %';--b:#D81F23;--tb:#fff;--pb:'54 %';--c:#BD0026;--tc:#fff;--pc:'65 %';--d:#C00426;--td:#fff;--pd:'64 %'"><span>rentrés</span></span><span class="it p" style="--a:#FFF4BB;--ta:#161616;--pa:'3 %';--b:#FFF5C6;--tb:#161616;--pb:'2 %';--c:#FFEFA6;--tc:#161616;--pc:'4 %';--d:#FFEA95;--td:#161616;--pd:'7 %'"><span>.</span></span></p>
+    <p><span class="it e" style="--a:#FFEB97;--ta:#161616;--pa:'6 %';--b:#FFE48A;--tb:#161616;--pb:'8 %';--c:#FEDF80;--tc:#161616;--pc:'10 %';--d:#FEC65F;--td:#161616;--pd:'18 %'"><span>—</span></span><span class="it" style="--a:#FFF4BD;--ta:#161616;--pa:'3 %';--b:#FFF3B9;--tb:#161616;--pb:'3 %';--c:#FFED9C;--tc:#161616;--pc:'5 %';--d:#FFE285;--td:#161616;--pd:'9 %'"><span>Les</span></span><span class="it" style="--a:#FFE389;--ta:#161616;--pa:'9 %';--b:#FED66E;--tb:#161616;--pb:'14 %';--c:#FED368;--tc:#161616;--pc:'15 %';--d:#FEC35D;--td:#161616;--pd:'18 %'"><span>gamins</span></span><span class="it" style="--a:#FFE892;--ta:#161616;--pa:'7 %';--b:#FED974;--tb:#161616;--pb:'12 %';--c:#FED66D;--tc:#161616;--pc:'14 %';--d:#FED065;--td:#161616;--pd:'16 %'"><span>se</span></span><span class="it" style="--a:#FFF3B9;--ta:#161616;--pa:'3 %';--b:#FFEB98;--tb:#161616;--pb:'6 %';--c:#FFEA97;--tc:#161616;--pc:'6 %';--d:#FFE285;--td:#161616;--pd:'9 %'"><span>sont</span></span><span class="it" style="--a:#F65E2C;--ta:#161616;--pa:'39 %';--b:#E32C22;--tb:#fff;--pb:'50 %';--c:#DE2622;--tc:#fff;--pc:'52 %';--d:#D21824;--td:#fff;--pd:'57 %'"><span>certainement</span></span><span class="it" style="--a:#FD8B3B;--ta:#161616;--pa:'30 %';--b:#DA2223;--tb:#fff;--pb:'54 %';--c:#BE0126;--tc:#fff;--pc:'65 %';--d:#BF0226;--td:#fff;--pd:'64 %'"><span>perdus</span></span><span class="it p" style="--a:#FFE48A;--ta:#161616;--pa:'8 %';--b:#FFEB97;--tb:#161616;--pb:'6 %';--c:#FEE082;--tc:#161616;--pc:'10 %';--d:#FED770;--td:#161616;--pd:'13 %'"><span>,</span></span><span class="it" style="--a:#FFF4C1;--ta:#161616;--pa:'2 %';--b:#FFEE9F;--tb:#161616;--pb:'5 %';--c:#FEDE7E;--tc:#161616;--pc:'11 %';--d:#FED872;--td:#161616;--pd:'13 %'"><span>dit</span></span><span class="it" style="--a:#FFF9D8;--ta:#161616;--pa:'0 %';--b:#FFF8D4;--tb:#161616;--pb:'1 %';--c:#FFF6C8;--tc:#161616;--pc:'2 %';--d:#FFF3BA;--td:#161616;--pd:'3 %'"><span>maman</span></span><span class="it p" style="--a:#FFF3BA;--ta:#161616;--pa:'3 %';--b:#FFF3B8;--tb:#161616;--pb:'3 %';--c:#FFEE9F;--tc:#161616;--pc:'5 %';--d:#FFED9D;--td:#161616;--pd:'5 %'"><span>.</span></span><span class="it e" style="--a:#FEDA76;--ta:#161616;--pa:'12 %';--b:#FD9642;--tb:#161616;--pb:'28 %';--c:#F6622D;--tc:#161616;--pc:'38 %';--d:#F24925;--td:#fff;--pd:'42 %'"><span>S'</span></span><span class="it" style="--a:#FDA64B;--ta:#161616;--pa:'25 %';--b:#F14423;--tb:#fff;--pb:'43 %';--c:#E52E21;--tc:#fff;--pc:'50 %';--d:#EB3621;--td:#fff;--pd:'47 %'"><span>ils</span></span><span class="it e" style="--a:#FFE185;--ta:#161616;--pa:'10 %';--b:#FEC65F;--tb:#161616;--pb:'18 %';--c:#FDAB4E;--tc:#161616;--pc:'24 %';--d:#FDA54B;--td:#161616;--pd:'25 %'"><span>n'</span></span><span class="it" style="--a:#FEDD7D;--ta:#161616;--pa:'11 %';--b:#FEB252;--tb:#161616;--pb:'22 %';--c:#FD9440;--tc:#161616;--pc:'28 %';--d:#FD9641;--td:#161616;--pd:'28 %'"><span>ont</span></span><span class="it" style="--a:#FFF8D5;--ta:#161616;--pa:'1 %';--b:#FFF6C8;--tb:#161616;--pb:'2 %';--c:#FFF6CB;--tc:#161616;--pc:'2 %';--d:#FFF4BD;--td:#161616;--pd:'3 %'"><span>pas</span></span><span class="it" style="--a:#FFE891;--ta:#161616;--pa:'7 %';--b:#FEDB78;--tb:#161616;--pb:'12 %';--c:#FED065;--tc:#161616;--pc:'15 %';--d:#FEC45E;--td:#161616;--pd:'18 %'"><span>encore</span></span><span class="it" style="--a:#DD2522;--ta:#fff;--pa:'52 %';--b:#D41B23;--tb:#fff;--pb:'56 %';--c:#C50925;--tc:#fff;--pc:'62 %';--d:#CA0F24;--td:#fff;--pd:'60 %'"><span>retrouvé</span></span><span class="it" style="--a:#FEDD7D;--ta:#161616;--pa:'11 %';--b:#FEBD59;--tb:#161616;--pb:'20 %';--c:#FDAA4E;--tc:#161616;--pc:'24 %';--d:#FEB957;--td:#161616;--pd:'20 %'"><span>leur</span></span><span class="it" style="--a:#FFE68E;--ta:#161616;--pa:'8 %';--b:#FED469;--tb:#161616;--pb:'14 %';--c:#FEBB58;--tc:#161616;--pc:'20 %';--d:#FEBC59;--td:#161616;--pd:'20 %'"><span>chemin</span></span><span class="it p" style="--a:#FFE58D;--ta:#161616;--pa:'8 %';--b:#FFE58C;--tb:#161616;--pb:'8 %';--c:#FEE081;--tc:#161616;--pc:'10 %';--d:#FEDA77;--td:#161616;--pd:'12 %'"><span>,</span></span><span class="it" style="--a:#FFF7CC;--ta:#161616;--pa:'1 %';--b:#FFF4BE;--tb:#161616;--pb:'2 %';--c:#FFF2B1;--tc:#161616;--pc:'4 %';--d:#FFEFA3;--td:#161616;--pd:'5 %'"><span>nous</span></span><span class="it" style="--a:#FFF7CF;--ta:#161616;--pa:'1 %';--b:#FFF5C2;--tb:#161616;--pb:'2 %';--c:#FFF4BF;--tc:#161616;--pc:'2 %';--d:#FFF1B0;--td:#161616;--pd:'4 %'"><span>les</span></span><span class="it" style="--a:#F55A2A;--ta:#161616;--pa:'39 %';--b:#D41B23;--tb:#fff;--pb:'56 %';--c:#BC0026;--tc:#fff;--pc:'65 %';--d:#C20625;--td:#fff;--pd:'63 %'"><span>verrons</span></span><span class="it" style="--a:#EF3A20;--ta:#fff;--pa:'46 %';--b:#D92023;--tb:#fff;--pb:'54 %';--c:#D21824;--tc:#fff;--pc:'57 %';--d:#DB2322;--td:#fff;--pd:'53 %'"><span>arriver</span></span><span class="it" style="--a:#FFE892;--ta:#161616;--pa:'7 %';--b:#FEDC7B;--tb:#161616;--pb:'11 %';--c:#FEC960;--tc:#161616;--pc:'17 %';--d:#FEB957;--td:#161616;--pd:'20 %'"><span>très</span></span><span class="it" style="--a:#FA7935;--ta:#161616;--pa:'34 %';--b:#D81F23;--tb:#fff;--pb:'54 %';--c:#C60A25;--tc:#fff;--pc:'62 %';--d:#BF0226;--td:#fff;--pd:'64 %'"><span>fatigués</span></span><span class="it" style="--a:#FFEFA6;--ta:#161616;--pa:'4 %';--b:#FFE387;--tb:#161616;--pb:'9 %';--c:#FED770;--tc:#161616;--pc:'13 %';--d:#FED56C;--td:#161616;--pd:'14 %'"><span>à</span></span><span class="it" style="--a:#FFF8D5;--ta:#161616;--pa:'1 %';--b:#FFF7D0;--tb:#161616;--pb:'1 %';--c:#FFF6CA;--tc:#161616;--pc:'2 %';--d:#FFF4C1;--td:#161616;--pd:'2 %'"><span>la</span></span><span class="it" style="--a:#FFF5C3;--ta:#161616;--pa:'2 %';--b:#FFF3BA;--tb:#161616;--pb:'3 %';--c:#FFF0AA;--tc:#161616;--pc:'4 %';--d:#FFED9B;--td:#161616;--pd:'6 %'"><span>maison</span></span><span class="it p" style="--a:#FFF3B6;--ta:#161616;--pa:'3 %';--b:#FFF6C7;--tb:#161616;--pb:'2 %';--c:#FFF2B1;--tc:#161616;--pc:'4 %';--d:#FFF0A7;--td:#161616;--pd:'4 %'"><span>.</span></span></p>
+    <p><span class="it e" style="--a:#FFE994;--ta:#161616;--pa:'7 %';--b:#FFE994;--tb:#161616;--pb:'7 %';--c:#FFE285;--tc:#161616;--pc:'9 %';--d:#FED66E;--td:#161616;--pd:'14 %'"><span>—</span></span><span class="it" style="--a:#FFE68E;--ta:#161616;--pa:'8 %';--b:#FFE183;--tb:#161616;--pb:'10 %';--c:#FED369;--tc:#161616;--pc:'14 %';--d:#FEB856;--td:#161616;--pd:'21 %'"><span>Pourquoi</span></span><span class="it" style="--a:#FFF6CB;--ta:#161616;--pa:'2 %';--b:#FFF6CB;--tb:#161616;--pb:'2 %';--c:#FFF4C1;--tc:#161616;--pc:'2 %';--d:#FFF1AF;--td:#161616;--pd:'4 %'"><span>ne</span></span><span class="it" style="--a:#FFF8D2;--ta:#161616;--pa:'1 %';--b:#FFF8D1;--tb:#161616;--pb:'1 %';--c:#FFF6CB;--tc:#161616;--pc:'2 %';--d:#FFF5C2;--td:#161616;--pd:'2 %'"><span>pas</span></span><span class="it" style="--a:#F97434;--ta:#161616;--pa:'34 %';--b:#F24624;--tb:#fff;--pb:'43 %';--c:#EC3621;--tc:#fff;--pc:'47 %';--d:#EF3A20;--td:#fff;--pd:'45 %'"><span>téléphoner</span></span><span class="it" style="--a:#FFE48A;--ta:#161616;--pa:'8 %';--b:#FED872;--tb:#161616;--pb:'13 %';--c:#FECB62;--tc:#161616;--pc:'17 %';--d:#FEC15B;--td:#161616;--pd:'19 %'"><span>à</span></span><span class="it" style="--a:#FEDA77;--ta:#161616;--pa:'12 %';--b:#FED975;--tb:#161616;--pb:'12 %';--c:#FED266;--tc:#161616;--pc:'15 %';--d:#FEBE5A;--td:#161616;--pd:'19 %'"><span>Martine</span></span><span class="it p" style="--a:#FFE48B;--ta:#161616;--pa:'8 %';--b:#FFEFA2;--tb:#161616;--pb:'5 %';--c:#FFE791;--tc:#161616;--pc:'7 %';--d:#FFE185;--td:#161616;--pd:'10 %'"><span>?</span></span><span class="it" style="--a:#FEC760;--ta:#161616;--pa:'17 %';--b:#FEDA75;--tb:#161616;--pb:'12 %';--c:#FECD63;--tc:#161616;--pc:'16 %';--d:#FEC55E;--td:#161616;--pd:'18 %'"><span>Elle</span></span><span class="it" style="--a:#FFF1B0;--ta:#161616;--pa:'4 %';--b:#FFEB97;--tb:#161616;--pb:'6 %';--c:#FFE68D;--tc:#161616;--pc:'8 %';--d:#FFE388;--td:#161616;--pd:'9 %'"><span>les</span></span><span class="it" style="--a:#FED56B;--ta:#161616;--pa:'14 %';--b:#FED165;--tb:#161616;--pb:'15 %';--c:#FDAD50;--tc:#161616;--pc:'23 %';--d:#FD9F47;--td:#161616;--pd:'26 %'"><span>a</span></span><span class="it" style="--a:#FB8038;--ta:#161616;--pa:'32 %';--b:#F97233;--tb:#161616;--pb:'35 %';--c:#E83221;--tc:#fff;--pc:'48 %';--d:#EA3521;--td:#fff;--pd:'47 %'"><span>peut-être</span></span><span class="it" style="--a:#B20025;--ta:#fff;--pa:'68 %';--b:#A60024;--tb:#fff;--pb:'71 %';--c:#75001F;--tc:#fff;--pc:'83 %';--d:#77001F;--td:#fff;--pd:'83 %'"><span>vus</span></span><span class="it p" style="--a:#FEDD7C;--ta:#161616;--pa:'11 %';--b:#FFEB98;--tb:#161616;--pb:'6 %';--c:#FEDA75;--tc:#161616;--pc:'12 %';--d:#FECF64;--td:#161616;--pd:'16 %'"><span>!</span></span></p>
+    <p><span class="it" style="--a:#FDAA4E;--ta:#161616;--pa:'24 %';--b:#F97734;--tb:#161616;--pb:'34 %';--c:#F5592A;--tc:#161616;--pc:'40 %';--d:#E93221;--td:#fff;--pd:'48 %'"><span>Aussitôt</span></span><span class="it" style="--a:#FFF2B4;--ta:#161616;--pa:'3 %';--b:#FFE993;--tb:#161616;--pb:'7 %';--c:#FEDA76;--tc:#161616;--pc:'12 %';--d:#FEC35D;--td:#161616;--pd:'18 %'"><span>dit</span></span><span class="it p" style="--a:#FEE081;--ta:#161616;--pa:'10 %';--b:#FEDD7D;--tb:#161616;--pb:'11 %';--c:#FECC62;--tc:#161616;--pc:'16 %';--d:#FEC65F;--td:#161616;--pd:'18 %'"><span>,</span></span><span class="it" style="--a:#FEBA57;--ta:#161616;--pa:'20 %';--b:#FA7735;--tb:#161616;--pb:'34 %';--c:#F24A25;--tc:#fff;--pc:'42 %';--d:#E93321;--td:#fff;--pd:'48 %'"><span>aussitôt</span></span><span class="it" style="--a:#FFF2B5;--ta:#161616;--pa:'3 %';--b:#FFE083;--tb:#161616;--pb:'10 %';--c:#FEDB77;--tc:#161616;--pc:'12 %';--d:#FED974;--td:#161616;--pd:'12 %'"><span>fait</span></span><span class="it p" style="--a:#FFE185;--ta:#161616;--pa:'10 %';--b:#FFEEA1;--tb:#161616;--pb:'5 %';--c:#FFE285;--tc:#161616;--pc:'9 %';--d:#FEDD7C;--td:#161616;--pd:'11 %'"><span>!</span></span><span class="it" style="--a:#FFE48B;--ta:#161616;--pa:'8 %';--b:#FFE388;--tb:#161616;--pb:'9 %';--c:#FED469;--tc:#161616;--pc:'14 %';--d:#FEC961;--td:#161616;--pd:'17 %'"><span>À</span></span><span class="it" style="--a:#FD903E;--ta:#161616;--pa:'29 %';--b:#F7672F;--tb:#161616;--pb:'37 %';--c:#F24A25;--tc:#fff;--pc:'42 %';--d:#F24523;--td:#fff;--pd:'43 %'"><span>ce</span></span><span class="it" style="--a:#FFE78F;--ta:#161616;--pa:'8 %';--b:#FFE48A;--tb:#161616;--pb:'8 %';--c:#FEDE7F;--tc:#161616;--pc:'11 %';--d:#FEDC79;--td:#161616;--pd:'12 %'"><span>moment</span></span><span class="it p" style="--a:#FEDE7E;--ta:#161616;--pa:'11 %';--b:#FEDB78;--tb:#161616;--pb:'12 %';--c:#FED46A;--tc:#161616;--pc:'14 %';--d:#FECD63;--td:#161616;--pd:'16 %'"><span>,</span></span><span class="it" style="--a:#FFF7D0;--ta:#161616;--pa:'1 %';--b:#FFF8D1;--tb:#161616;--pb:'1 %';--c:#FFF7CD;--tc:#161616;--pc:'1 %';--d:#FFF7CD;--td:#161616;--pd:'1 %'"><span>le</span></span><span class="it" style="--a:#FFF6C8;--ta:#161616;--pa:'2 %';--b:#FFF4C1;--tb:#161616;--pb:'2 %';--c:#FFF2B5;--tc:#161616;--pc:'3 %';--d:#FFF1AD;--td:#161616;--pd:'4 %'"><span>chien</span></span><span class="it" style="--a:#FFEC9A;--ta:#161616;--pa:'6 %';--b:#FEDC79;--tb:#161616;--pb:'12 %';--c:#FED56B;--tc:#161616;--pc:'14 %';--d:#FED065;--td:#161616;--pd:'15 %'"><span>se</span></span><span class="it" style="--a:#FEDD7D;--ta:#161616;--pa:'11 %';--b:#FEBB58;--tb:#161616;--pb:'20 %';--c:#FDAA4E;--tc:#161616;--pc:'24 %';--d:#FDAD50;--td:#161616;--pd:'23 %'"><span>mit</span></span><span class="it" style="--a:#FEC35D;--ta:#161616;--pa:'18 %';--b:#FEB051;--tb:#161616;--pb:'22 %';--c:#FA7C36;--tc:#161616;--pc:'33 %';--d:#FC873A;--td:#161616;--pd:'31 %'"><span>à</span></span><span class="it" style="--a:#FDA048;--ta:#161616;--pa:'26 %';--b:#F7652E;--tb:#161616;--pb:'37 %';--c:#F5592A;--tc:#161616;--pc:'40 %';--d:#F34E26;--td:#fff;--pd:'42 %'"><span>aboyer</span></span><span class="it p" style="--a:#FFEA97;--ta:#161616;--pa:'6 %';--b:#FFF3B8;--tb:#161616;--pb:'3 %';--c:#FFEA96;--tc:#161616;--pc:'6 %';--d:#FFF9DA;--td:#161616;--pd:'0 %'"><span>.</span></span></p>
+  </div>
+  <div class="ht-legende"><span>Part d'élèves qui se trompent :</span>
+    <div><div class="ht-gradient"></div><div class="ht-echelle"><span>0 %</span><span>25 %</span><span>50 %</span><span>85 %</span></div></div>
+    <span style="margin-left:auto;font-size:15px;color:#666">Source : DEPP, Note d'Information n° 22.37, figure 3. CM2, secteur public, France métropolitaine.</span>
+  </div>
+</div>
+```
+
+::::
+
+::: {.notes}
+Chaque clic fait passer à l'édition suivante :
+1987 → 2007 → 2015 → 2021. Sous chaque mot, la part d'élèves qui l'écrivent mal.
+Les mots qui rougissent sont des accords : tombait, inquiets, demandaient,
+rentrés, perdus, verrons, fatigués, vus. « soir », « maison », « maman » restent
+réussis par plus de 9 élèves sur 10. Entre 2015 et 2021, la baisse ralentit :
+plusieurs mots difficiles remontent légèrement.
+:::
 
 ## Une dictée sur papier, puis numérisée {#contexte_copies .backgroundStandard_bleu}
 
