@@ -247,23 +247,161 @@ Une solution : l'IA
 
 ::::{.rehausserContenuAvecTitre}
 
-```{mermaid}
-flowchart LR
-    A["La copie scannée<br/>l'écriture de l'élève"] --> M["Un modèle d'IA<br/>qui lit une image et un texte"]
-    B["Le texte de la dictée<br/>et la grille de codage"] --> M
-    M --> C["Un code par mot<br/>1, 9 ou 0"]
-```
+```{=html}
+<style>
+  /* Scène animée « l'IA corrige une copie ». Étapes = fragments 1 à 6.
+     La boîte IA reste visible, éteinte, avant son tour (règle .ia-modele.fragment). */
+  .ia-scene { display: grid; grid-template-columns: 30% 7% 20% 7% 36%; grid-template-rows: 1fr 1fr;
+              height: 600px; margin-top: 10px; font-size: 26px; line-height: 1.3; }
+  .ia-carte { background: #fff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,145,.12);
+              padding: 14px 18px; position: relative; overflow: hidden; margin: 8px 0; }
+  .ia-titre { font-weight: 800; color: #000091; font-size: 26px; margin-bottom: 6px; }
+  .ia-titre small { font-weight: 400; color: #555; font-size: 20px; }
 
-:::{.listeSansPuceNiveau1}
-- [**L'objectif** : accélérer la correction, en complément des correcteurs humains, et non à leur place]{.puceListFleche}
-- [**La référence** : 3 469 copies de 2015, déjà corrigées par des experts, servent à juger l'IA]{.puceListFleche}
-- [**Des modèles ouverts** (*open weight*), hébergés sur le SSP Cloud : les copies ne sortent pas de l'infrastructure]{.puceListFleche}
-:::
+  /* 1. La copie scannée (fictive), papier ligné et écriture manuscrite. */
+  .ia-copie { grid-column: 1; grid-row: 1; }
+  .ia-papier { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 28px;
+               line-height: 44px; color: #1d2a6b; padding-left: 26px; height: 176px;
+               background: repeating-linear-gradient(#fff 0 43px, #b9c8f5 43px 44px);
+               border-left: 3px solid #f2a5a5; }
+  .ia-papier .faute { text-decoration: underline wavy #E1000F 2px; text-underline-offset: 6px; }
+  .ia-scan { position: absolute; left: 0; right: 0; height: 36px; top: 40px; opacity: 0;
+             background: linear-gradient(rgba(106,106,244,0), rgba(106,106,244,.45), rgba(106,106,244,0)); }
+  .ia-copie.visible .ia-scan { animation: ia-scan 2.2s ease-in-out .3s 2; }
+  @keyframes ia-scan { 0% { top: 40px; opacity: 1 } 90% { top: 210px; opacity: 1 } 100% { top: 210px; opacity: 0 } }
+
+  /* 2. Le texte de référence, découpé en items numérotés. */
+  .ia-reference { grid-column: 1; grid-row: 2; }
+  .ia-items { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .ia-items span { background: #ECECFE; border-radius: 6px; padding: 2px 10px; position: relative; font-size: 25px; }
+  .ia-items span i { position: absolute; top: -10px; right: -4px; font-size: 14px; font-style: normal;
+                     background: #000091; color: #fff; border-radius: 8px; padding: 0 5px; }
+
+  /* 3. Flèches animées et modèle d'IA. */
+  .ia-fleche { align-self: center; height: 6px; background: #6A6AF4; position: relative; margin: 0 14px 0 6px; border-radius: 3px; }
+  .ia-fleche::after { content: ""; position: absolute; right: -14px; top: -9px;
+                      border-left: 18px solid #6A6AF4; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .ia-fleche b { position: absolute; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #000091; opacity: 0; }
+  .ia-fleche.visible b { animation: ia-particule 1.6s linear infinite; }
+  .ia-fleche.visible b:nth-child(2) { animation-delay: .53s; }
+  .ia-fleche.visible b:nth-child(3) { animation-delay: 1.06s; }
+  @keyframes ia-particule { 0% { left: 0; opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { left: 100%; opacity: 0 } }
+  .ia-f1 { grid-column: 2; grid-row: 1; }
+  .ia-f2 { grid-column: 2; grid-row: 2; }
+  .ia-f3 { grid-column: 4; grid-row: 1 / span 2; }
+
+  .ia-modele { grid-column: 3; grid-row: 1 / span 2; align-self: center; height: 360px; border-radius: 22px;
+               background: #000091; color: #fff; display: flex; flex-direction: column; align-items: center;
+               justify-content: center; text-align: center; padding: 20px; gap: 14px;
+               filter: grayscale(1); transition: opacity .6s, filter .6s; }
+  /* Visible mais éteint avant son tour (reveal.js cacherait un fragment par défaut). */
+  .reveal .ia-modele.fragment { opacity: .25; visibility: visible; transform: none; }
+  .reveal .ia-modele.fragment.visible { opacity: 1; filter: none; animation: ia-pulse 2s ease-in-out infinite; }
+  @keyframes ia-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(106,106,244,.6) } 50% { box-shadow: 0 0 0 22px rgba(106,106,244,0) } }
+  .ia-modele svg { width: 110px; height: 110px; }
+  .ia-modele .nom { font-size: 34px; font-weight: 800; }
+  .ia-modele .sous { font-size: 22px; color: #CACAFB; }
+  .ia-points span { display: inline-block; width: 12px; height: 12px; margin: 0 4px; border-radius: 50%; background: #fff; opacity: .3; }
+  .ia-modele.visible .ia-points span { animation: ia-points 1.2s infinite; }
+  .ia-modele.visible .ia-points span:nth-child(2) { animation-delay: .2s; }
+  .ia-modele.visible .ia-points span:nth-child(3) { animation-delay: .4s; }
+  @keyframes ia-points { 0%, 100% { opacity: .3; transform: translateY(0) } 50% { opacity: 1; transform: translateY(-8px) } }
+
+  /* 4. Les codes sortent, mot par mot, avec leur confiance. */
+  .ia-sortie { grid-column: 5; grid-row: 1 / span 2; margin: 8px 0; }
+  .ia-ligne { display: grid; grid-template-columns: 26% 22% 12% 40%; align-items: center; height: 46px;
+              border-radius: 8px; padding: 0 6px; opacity: 0; transform: translateX(40px); }
+  .ia-sortie.visible .ia-ligne { animation: ia-entree .45s ease-out forwards; animation-delay: calc(var(--i) * .22s); }
+  @keyframes ia-entree { to { opacity: 1; transform: none } }
+  .ia-ligne .ecrit { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #1d2a6b; font-size: 22px; }
+  .ia-ligne .ecrit.faux { color: #E1000F; }
+  .ia-badge { width: 38px; height: 38px; border-radius: 50%; color: #fff; font-weight: 800; display: flex;
+              align-items: center; justify-content: center; font-size: 22px; }
+  .ia-badge.c1 { background: #18753C; } .ia-badge.c9 { background: #E1000F; } .ia-badge.c0 { background: #666; }
+  .ia-barre { height: 14px; background: #ECECFE; border-radius: 7px; overflow: hidden; position: relative; }
+  .ia-barre::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 7px; background: #6A6AF4; }
+  .ia-sortie.visible .ia-barre::after { animation: ia-barre .9s ease-out forwards; animation-delay: calc(var(--i) * .22s + .3s); }
+  .ia-doute .ia-barre::after { background: #FC5D00; }
+  @keyframes ia-barre { to { width: var(--c) } }
+  .ia-entete { display: grid; grid-template-columns: 26% 22% 12% 40%; font-size: 17px; color: #555; padding: 0 6px; }
+
+  /* 5. Le mot le moins sûr part en relecture humaine. */
+  .ia-relire { position: absolute; right: 14px; bottom: 16px; background: #FC5D00; color: #fff; font-weight: 800;
+               font-size: 20px; border-radius: 20px; padding: 4px 16px; }
+  .ia-sortie:has(.ia-relire.visible) .ia-doute { background: #FFE9DC; box-shadow: 0 0 0 3px #FC5D00;
+                                                  animation: ia-entree .45s forwards, ia-alerte 1.4s ease-in-out infinite; }
+  @keyframes ia-alerte { 50% { box-shadow: 0 0 0 7px rgba(252,93,0,.25) } }
+
+  /* 6. Le bandeau du bas. */
+  .ia-bandeau { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 22px; margin-top: 14px; font-size: 22px; }
+  .ia-bandeau > div { background: #ECECFE; border-radius: 12px; padding: 12px 18px; }
+  .ia-bandeau b { color: #000091; }
+  .ia-bandeau .chiffre { background: #000091; color: #fff; }
+  .ia-bandeau .chiffre b { color: #fff; font-size: 40px; display: block; line-height: 1.1; }
+</style>
+
+<div class="ia-scene">
+
+  <div class="ia-carte ia-copie fragment fade-right" data-fragment-index="1">
+    <div class="ia-titre">La copie scannée <small>l'écriture de l'élève</small></div>
+    <div class="ia-papier">Le soir <span class="faute">tombé</span>. Papa et<br>maman <span class="faute">inquié</span>, regardaient<br>par la fenêtre…</div>
+    <div class="ia-scan"></div>
+  </div>
+
+  <div class="ia-carte ia-reference fragment fade-right" data-fragment-index="2">
+    <div class="ia-titre">Le texte de la dictée <small>83 items attendus</small></div>
+    <div class="ia-items">
+      <span>Le<i>1</i></span><span>soir<i>2</i></span><span>tombait<i>3</i></span><span>.<i>4</i></span>
+      <span>Papa<i>5</i></span><span>et<i>6</i></span><span>maman<i>7</i></span><span>,<i>8</i></span>
+      <span>inquiets<i>9</i></span><span>…</span>
+    </div>
+  </div>
+
+  <div class="ia-fleche ia-f1 fragment" data-fragment-index="3"><b></b><b></b><b></b></div>
+  <div class="ia-fleche ia-f2 fragment" data-fragment-index="3"><b></b><b></b><b></b></div>
+
+  <div class="ia-modele fragment" data-fragment-index="3">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+      <rect x="16" y="16" width="32" height="32" rx="5"/><rect x="25" y="25" width="14" height="14" rx="2" fill="#6A6AF4" stroke="none"/>
+      <path d="M24 16V8M32 16V8M40 16V8M24 56v-8M32 56v-8M40 56v-8M16 24H8M16 32H8M16 40H8M56 24h-8M56 32h-8M56 40h-8"/>
+    </svg>
+    <div class="nom">Un modèle d'IA</div>
+    <div class="sous">lit l'image<br>et le texte attendu</div>
+    <div class="ia-points"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="ia-fleche ia-f3 fragment" data-fragment-index="4"><b></b><b></b><b></b></div>
+
+  <div class="ia-carte ia-sortie fragment" data-fragment-index="4">
+    <div class="ia-titre">Un code par mot <small>et une confiance</small></div>
+    <div class="ia-entete"><span>attendu</span><span>écrit</span><span>code</span><span>confiance</span></div>
+    <div class="ia-ligne" style="--i:0;--c:97%"><span>Le</span><span class="ecrit">Le</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:1;--c:96%"><span>soir</span><span class="ecrit">soir</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:2;--c:90%"><span>tombait</span><span class="ecrit faux">tombé</span><span class="ia-badge c9">9</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:3;--c:93%"><span>.</span><span class="ecrit">.</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:4;--c:98%"><span>Papa</span><span class="ecrit">Papa</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:5;--c:97%"><span>et</span><span class="ecrit">et</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:6;--c:95%"><span>maman</span><span class="ecrit">maman</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne ia-doute" style="--i:7;--c:52%"><span>,</span><span class="ecrit">—</span><span class="ia-badge c0">0</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:8;--c:86%"><span>inquiets</span><span class="ecrit faux">inquié</span><span class="ia-badge c9">9</span><span class="ia-barre"></span></div>
+    <div class="ia-relire fragment fade-in" data-fragment-index="5">peu sûr → à relire par un humain</div>
+  </div>
+
+</div>
+
+<div class="ia-bandeau fragment fade-up" data-fragment-index="6">
+  <div><b>L'objectif</b> : accélérer la correction, en complément des correcteurs humains, et non à leur place.</div>
+  <div class="chiffre"><b>3 469</b>copies de 2015 déjà corrigées par des experts servent à juger l'IA</div>
+  <div><b>Des modèles ouverts</b>, hébergés sur le SSP Cloud : les copies ne sortent pas de l'infrastructure.</div>
+</div>
+```
 
 ::::
 
 ::: {.notes}
-Laura.
+Laura. Six clics : la copie, le texte attendu, l'IA s'allume, les codes sortent
+mot par mot, le mot peu sûr part en relecture, le bandeau. Copie et niveaux de
+confiance FICTIFS, pour illustrer le principe.
 :::
 
 ## Où en est le projet ? {#solution_calendrier .backgroundStandard_vert}
