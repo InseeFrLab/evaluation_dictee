@@ -798,17 +798,49 @@ Une solution : l'IA
 
 ::::{.rehausserContenuAvecTitre}
 
-![](../img/overview_pipeline.png){fig-align="center" height="380"}
+<style>
+  .in-flux { display: grid; grid-template-columns: 1fr 52px 1fr 52px 1fr 52px 1fr 52px 1fr; align-items: stretch; margin-top: 18px; }
+  .in-boite { background: #fff; border: 3px solid #000091; border-radius: 16px; padding: 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .in-boite .n { width: 42px; height: 42px; border-radius: 50%; background: #000091; color: #fff; font-weight: 800; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+  .in-boite h4 { margin: 0; font-size: 29px; font-weight: 800; color: #000091; text-transform: none; line-height: 1.15; }
+  .in-boite p { margin: 0; font-size: 21px; line-height: 1.35; color: #161616; }
+  .in-boite .ou { margin-top: auto; font-size: 18px; color: #3a3a3a; background: #ECECFE; border-radius: 8px; padding: 6px 10px; }
+  .in-boite.ia { background: #000091; }
+  .in-boite.ia h4, .in-boite.ia p { color: #fff; }
+  .in-boite.ia .n { background: #fff; color: #000091; }
+  .in-boite.ia .ou { background: #2323a8; color: #fff; }
+  .in-fleche { display: flex; align-items: center; justify-content: center; font-size: 46px; color: #000091; }
+  .in-piste { display: grid; grid-template-columns: 1fr 52px 1fr 52px 1fr 52px 1fr 52px 1fr; margin-top: 0; }
+  .in-piste > div { grid-column: 3; display: flex; flex-direction: column; align-items: center; }
+  .in-piste .tige { font-size: 40px; color: #6A6AF4; line-height: 1.1; }
+  .in-piste .boite { border: 3px dashed #6A6AF4; border-radius: 14px; padding: 10px 16px; font-size: 20px; color: #161616; text-align: center; background: #F5F5FE; }
+  .in-piste .boite b { color: #000091; }
+  .in-socle { margin-top: 22px; border: 3px dashed #18753C; border-radius: 16px; padding: 14px 26px; display: flex; align-items: center; gap: 24px; font-size: 22px; color: #161616; }
+  .in-socle b.t { color: #18753C; font-size: 26px; white-space: nowrap; }
+  .in-socle span.c { background: #DFFEE6; border-radius: 8px; padding: 6px 14px; white-space: nowrap; }
+</style>
 
-:::{.listeSansPuceNiveau1}
-- [**SSP Cloud** (Onyxia) : stockage des copies (S3), calcul, suivi des expériences (Langfuse, MLflow)]{.puceListFleche}
-- [**llm.lab.sspcloud.fr** : modèles servis par **vLLM** sur GPU, appelés comme une API ; rien ne sort de l'infrastructure]{.puceListFleche}
-:::
+<div class="in-flux">
+  <div class="in-boite fragment" data-fragment-index="1"><div class="n">1</div><h4>Les copies</h4><p>Copies scannées, texte de la dictée et grille de codage</p><div class="ou">stockées sur S3</div></div>
+  <div class="in-fleche fragment" data-fragment-index="2">→</div>
+  <div class="in-boite ia fragment" data-fragment-index="2"><div class="n">2</div><h4>Le modèle d'IA</h4><p>Lit chaque copie et code chaque mot, en une ou deux étapes</p><div class="ou">llm.lab · vLLM · GPU</div></div>
+  <div class="in-fleche fragment" data-fragment-index="3">→</div>
+  <div class="in-boite fragment" data-fragment-index="3"><div class="n">3</div><h4>La remise en forme</h4><p>Réponse vérifiée, mots recalés s'ils sont scindés ou collés, codes ramenés à <b>1</b> / <b>erreur</b> / <b>0</b></p><div class="ou">post-traitement</div></div>
+  <div class="in-fleche fragment" data-fragment-index="4">→</div>
+  <div class="in-boite fragment" data-fragment-index="4"><div class="n">4</div><h4>Le fichier de prédictions</h4><p>Une ligne par mot et par copie, avec un score de confiance</p><div class="ou">reprise après une panne</div></div>
+  <div class="in-fleche fragment" data-fragment-index="5">→</div>
+  <div class="in-boite fragment" data-fragment-index="5"><div class="n">5</div><h4>L'évaluation</h4><p>Comparaison avec les correcteurs : kappa, erreurs manquées ou inventées</p><div class="ou">site de résultats</div></div>
+</div>
+
+<div class="in-piste fragment" data-fragment-index="6"><div><span class="tige">↑</span><div class="boite"><b>Piste : fine-tuning</b><br>réentraîner un modèle de lecture (LoRA / QLoRA)</div></div></div>
+
+<div class="in-socle fragment" data-fragment-index="7"><b class="t">SSP Cloud</b><span>Tout se passe sur l'infrastructure : aucune copie n'en sort.</span><span class="c">Calcul GPU</span><span class="c">Stockage S3</span><span class="c">Suivi : Langfuse, MLflow</span></div>
 
 ::::
 
 ::: {.notes}
-Laura. Enchaîner sur vLLM : moteur d'inférence qui sert les modèles sur les GPU
+Laura. Le schéma détaillé du pipeline est sur le site (page Architecture).
+Enchaîner sur vLLM : moteur d'inférence qui sert les modèles sur les GPU
 H100 du SSP Cloud, avec une API compatible OpenAI. Un benchmark complet :
 3 469 copies × ~30 s ≈ 30 h.
 :::
