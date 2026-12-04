@@ -163,33 +163,54 @@ Le contexte
 
 ::::{.rehausserContenuAvecTitre}
 
-Chaque item reçoit un code. Exemple fictif :
+Chaque item reçoit un code. Exemple fictif, à dérouler clic par clic :
 
-| | | | | | | | | | |
-|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| **Texte dicté** | Le | soir | tombait | . | Papa | et | maman | , | inquiets |
-| **Copie de l'élève** | *Le* | *soir* | [*tombé*]{style="color:#E1000F"} | . | *Papa* | *et* | *maman* | ☐ | [*inquié*]{style="color:#E1000F"} |
-| **Code** | 1 | 1 | **9** | 1 | 1 | 1 | 1 | **0** | **9** |
+```{=html}
+<style>
+  .dc-grille { display: flex; align-items: stretch; gap: 0.25em; margin: 0.6em 0 0.4em; font-size: 0.8em; }
+  .dc-entetes, .dc-col { display: flex; flex-direction: column; }
+  .dc-entetes > div, .dc-col > div { height: 1.9em; display: flex; align-items: center; justify-content: center; }
+  .dc-entetes > div { justify-content: flex-start; font-weight: bold; color: #000091; padding-right: 0.6em; white-space: nowrap; }
+  .dc-col { flex: 1; border-radius: 8px; padding: 0.15em 0.1em; transition: background-color 0.3s, box-shadow 0.3s; }
+  .dc-ref { background: #fff; border-radius: 4px; margin: 0.1em 0; }
+  .dc-eleve { background: #fff; border-radius: 4px; margin: 0.1em 0; font-style: italic; }
+  .dc-eleve.faux { color: #E1000F; }
+  .dc-eleve.vide span { width: 1.6em; height: 1.2em; border: 2px dashed #888; border-radius: 4px; }
+  .dc-code span { width: 1.5em; height: 1.5em; border-radius: 50%; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .dc-code.c1 span { background: #18753C; }
+  .dc-code.c9 span { background: #E1000F; }
+  .dc-code.c0 span { background: #666; }
+  /* La colonne du mot en cours d'examen s'éclaire tant que son code est le dernier apparu. */
+  .dc-col:has(.dc-code.current-fragment) { background: #FEECC2; box-shadow: 0 0 0 3px #FCC63A; }
+  .dc-legende { display: flex; gap: 1.2em; font-size: 0.75em; }
+  .dc-legende > div { flex: 1; background: #ECECFE; border-radius: 6px; padding: 0.4em 0.7em; }
+</style>
 
-:::: {.columns}
+<div class="dc-grille">
+  <div class="dc-entetes"><div>Texte dicté</div><div>Copie de l'élève</div><div>Code</div></div>
+  <div class="dc-col"><div class="dc-ref">Le</div><div class="dc-eleve">Le</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="1"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">soir</div><div class="dc-eleve">soir</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="2"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">tombait</div><div class="dc-eleve faux">tombé</div><div class="dc-code c9 fragment zoom-in" data-fragment-index="3"><span>9</span></div></div>
+  <div class="dc-col"><div class="dc-ref">.</div><div class="dc-eleve">.</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="4"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">Papa</div><div class="dc-eleve">Papa</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="5"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">et</div><div class="dc-eleve">et</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="6"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">maman</div><div class="dc-eleve">maman</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="7"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">,</div><div class="dc-eleve vide"><span></span></div><div class="dc-code c0 fragment zoom-in" data-fragment-index="8"><span>0</span></div></div>
+  <div class="dc-col"><div class="dc-ref">inquiets</div><div class="dc-eleve faux">inquié</div><div class="dc-code c9 fragment zoom-in" data-fragment-index="9"><span>9</span></div></div>
+</div>
 
-::: {.column width="32%"}
-**1 — Correct**<br>Le mot est bien écrit.
-:::
+<div class="dc-legende fragment fade-up" data-fragment-index="10">
+  <div><b style="color:#18753C">1 — Correct</b><br>Le mot est bien écrit.</div>
+  <div><b style="color:#E1000F">9 — Erreur</b><br>Faute d'orthographe ou de grammaire.</div>
+  <div><b style="color:#666">0 — Absent</b><br>Le mot a été oublié.</div>
+</div>
+```
 
-::: {.column width="32%"}
-**9 — Erreur**<br>Faute d'orthographe ou de grammaire.
-:::
-
-::: {.column width="32%"}
-**0 — Absent**<br>Le mot a été oublié.
-:::
-
-::::
-
+::: {.fragment fragment-index=11}
 La grille complète distingue erreur lexicale (3), grammaticale (4) ou les deux (5).
 Le projet vise d'abord la grille **simplifiée 1 / 9 / 0**, où les correcteurs
 humains s'accordent le mieux.
+:::
 
 ::::
 
