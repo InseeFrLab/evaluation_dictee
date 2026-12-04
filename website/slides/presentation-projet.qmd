@@ -329,7 +329,7 @@ Le contexte
 
 ::::{.rehausserContenuAvecTitre}
 
-Chaque item reçoit un code. Exemple fictif, à dérouler clic par clic :
+Chaque item reçoit un code. 
 
 ```{=html}
 <style>
