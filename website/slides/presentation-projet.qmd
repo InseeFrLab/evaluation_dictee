@@ -899,29 +899,47 @@ Les résultats
 
 ::::{.rehausserContenuAvecTitre}
 
-Chaque code de l'IA est comparé à celui d'un correcteur expert, mot par mot.
+<style>
+  .me-intro { font-size: 28px; color: #161616; margin: 0 0 14px; }
+  .me-mat { display: grid; grid-template-columns: 250px 1fr 1fr; gap: 10px; font-size: 22px; }
+  .me-mat .tete { font-weight: 800; color: #000091; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 23px; }
+  .me-mat .lig { justify-content: flex-end; text-align: right; padding-right: 10px; }
+  .me-case { border-radius: 14px; padding: 12px 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 4px; line-height: 1.3; }
+  .me-case .t { font-size: 26px; font-weight: 800; }
+  .me-case .s { font-style: italic; color: #3a3a3a; }
+  .me-ok { background: #DFFEE6; border: 3px solid #18753C; }
+  .me-ok .t { color: #18753C; }
+  .me-ko { background: #FFE9E9; border: 3px solid #E1000F; }
+  .me-ko .t { color: #E1000F; }
+  .me-mot { font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 24px; background: #fff; border-radius: 6px; padding: 0 8px; }
+  .me-kappa { margin-top: 26px; }
+  .me-kappa .t { font-size: 26px; color: #161616; margin-bottom: 52px; }
+  .me-kappa .t b { color: #000091; }
+  .me-regle { position: relative; height: 26px; margin: 0 40px; border-radius: 13px;
+              background: linear-gradient(90deg, #ECECFE, #6A6AF4 70%, #000091); }
+  .me-bornes { display: flex; justify-content: space-between; margin: 6px 40px 0; font-size: 20px; color: #3a3a3a; }
+  .me-repere { position: absolute; left: 88%; top: -14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+  .me-repere .pt { width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 6px solid #18753C; }
+  .me-repere .lab { position: absolute; bottom: 60px; right: 0; white-space: nowrap; font-size: 22px; color: #18753C; font-weight: 800; }
+</style>
 
-:::: {.columns}
+<p class="me-intro">Pour chaque mot, on compare le code de l'IA à celui d'un correcteur expert.</p>
 
-::: {.column width="48%"}
-**Laisser passer une faute** : *sur-correction*<br>
-L'enfant a écrit « maisson », l'IA lit « maison » : la faute disparaît.
+<div class="me-mat">
+  <div></div><div class="tete">L'IA dit « correct »</div><div class="tete">L'IA dit « erreur »</div>
+  <div class="tete lig">L'expert dit « correct »</div>
+  <div class="me-case me-ok fragment" data-fragment-index="1"><span class="t">✓ D'accord</span><span>L'élève a écrit <span class="me-mot">maison</span>, tout le monde valide.</span></div>
+  <div class="me-case me-ko fragment" data-fragment-index="3"><span class="t">✗ Sanctionné à tort</span><span>Un mot bien écrit est compté faux. <span class="s">Sur-détection</span></span></div>
+  <div class="tete lig">L'expert dit « erreur »</div>
+  <div class="me-case me-ko fragment" data-fragment-index="2"><span class="t">✗ Faute manquée</span><span>L'élève a écrit <span class="me-mot">maisson</span>, l'IA lit « maison ». <span class="s">Sous-détection, souvent par sur-correction</span></span></div>
+  <div class="me-case me-ok fragment" data-fragment-index="1"><span class="t">✓ D'accord</span><span>L'élève a écrit <span class="me-mot">inquiés</span>, tout le monde sanctionne.</span></div>
+</div>
 
-**Sanctionner à tort** : *sur-détection*<br>
-Un mot bien écrit est compté faux : l'élève est pénalisé injustement.
-:::
-
-::: {.column width="48%"}
-**Le kappa de Cohen**<br>
-L'accord entre deux correcteurs, une fois retiré l'accord dû au hasard.
-
-- 0 = hasard, 1 = accord parfait
-- **Deux correcteurs humains : 0,88**
-
-C'est la barre de référence.
-:::
-
-::::
+<div class="me-kappa fragment" data-fragment-index="4">
+  <div class="t"><b>Le kappa de Cohen</b> : l'accord entre deux correcteurs, une fois retiré celui dû au hasard</div>
+  <div class="me-regle"><div class="me-repere fragment" data-fragment-index="5"><div class="pt"></div><div class="lab">Deux correcteurs humains : 0,88, la barre à atteindre</div></div></div>
+  <div class="me-bornes"><span>0 = hasard</span><span>1 = accord parfait</span></div>
+</div>
 
 ::::
 
