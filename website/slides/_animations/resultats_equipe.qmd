@@ -2,7 +2,7 @@
 
 ```{=html}
 <div class="eq">
-  <div class="eq-carte fragment fade-up" data-fragment-index="1">
+  <div class="eq-carte">
     <div class="eq-titre"><span class="n">1</span>L'accord des IA donne la confiance</div>
     <div class="eq-sous">Trois IA lisent chaque mot. Quand elles sont d'accord…</div>
     <div class="eq-barres">
@@ -14,23 +14,23 @@
   </div>
 
   <div class="eq-carte">
-    <div class="eq-titre fragment fade-in" data-fragment-index="2"><span class="n">2</span>On ne fait relire que les mots douteux</div>
-    <div class="eq-sous fragment fade-in" data-fragment-index="2">Une copie = 83 mots. <i class="eq-m r"></i> relu par un correcteur · <i class="eq-m e"></i> erreur de l'IA qui reste</div>
-    <div class="eq-copie fragment fade-up" data-fragment-index="2">
+    <div class="eq-titre"><span class="n">2</span>On ne fait relire que les mots douteux</div>
+    <div class="eq-sous">Une copie = 83 mots. <i class="eq-m r"></i> relu par un correcteur · <i class="eq-m e"></i> erreur de l'IA qui reste</div>
+    <div class="eq-copie">
       <div class="eq-nom">Vote<small>relire les mots non unanimes</small></div>
       <div class="eq-grille"><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m r"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i></div>
       <div class="eq-chiffres"><b>16 mots</b> relus par copie (19 %)<br>reste <b>3,8 %</b> d'erreur</div>
     </div>
-    <div class="eq-copie eq-mieux fragment fade-up" data-fragment-index="3">
+    <div class="eq-copie eq-mieux">
       <div class="eq-nom">Agrégation apprise<small>relire les mots les moins sûrs</small></div>
       <div class="eq-grille"><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m r"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m e"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i><i class="eq-m"></i></div>
       <div class="eq-chiffres"><b>4 mots</b> relus par copie (5 %)<br>reste <b>3,8 %</b> d'erreur</div>
     </div>
-    <div class="eq-conclu fragment fade-in" data-fragment-index="3">Même qualité pour <b>4 fois moins de relecture</b>. À 19 % de mots relus, il ne reste que <b>1,5 %</b> d'erreur.</div>
+    <div class="eq-conclu">Même qualité pour <b>4 fois moins de relecture</b>. À 19 % de mots relus, il ne reste que <b>1,5 %</b> d'erreur.</div>
   </div>
 </div>
 
-<div class="eq-message fragment fade-up" data-fragment-index="4"><b>L'IA trie, l'humain tranche.</b> La DEPP règle le curseur entre temps de relecture et erreur acceptée.</div>
+<div class="eq-message"><b>L'IA trie, l'humain tranche.</b> La DEPP règle le curseur entre temps de relecture et erreur acceptée.</div>
 <div class="eq-source">Corpus 2015 (~3 400 copies). Hypothèse : sur un mot relu, le correcteur retrouve le code de l'expert. Position des mots sur les grilles : illustrative.</div>
 ```
 
