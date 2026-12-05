@@ -518,35 +518,6 @@ des copies corrigées, évaluée sur des copies jamais vues : kappa 0,72 → 0,8
 ≤ 0,01) : tout se joue à la lecture. Source : docs/rapport_vote_et_diagnostic_items.md.
 :::
 
-## D'où viennent les erreurs ? De la lecture {#resultats_diagnostic .backgroundStandard_jaune}
-
-:::{.enteteAvecTitre}
-Les résultats
-:::
-
-::::{.rehausserContenuAvecTitre}
-
-98 à 100 % des désaccords avec l'expert viennent de la **lecture de l'écriture**,
-ni de l'alignement, ni du codage. Quelques confusions reviennent en masse :
-
-| Ce que l'élève a écrit | Ce que l'IA lit | Effet |
-|---|---|---|
-| « garçons **n'**étaient », « ils **n'**ont » | « **m'** » | ~2 900 lectures erronées : en cursive, un jambage de trop suffit |
-| « **S'ils** » | « **Ils** » | une seule erreur de lecture fait tomber **deux** items |
-| « **A** ce moment » | « **À** ce moment » | l'expert l'accepte, la grille non : **question de règle**, à trancher par la DEPP |
-| « **se** moment » (faute) | « **ce** moment » | **sur-correction** : le contexte pousse le modèle vers le bon mot |
-
-: Corpus 2015 complet, trois lecteurs {.striped}
-
-Ajouter des règles de lecture au prompt (« compte les jambages ») **n'a rien changé** :
-la confusion tient à ce que le modèle voit, pas à ce qu'on lui demande.
-
-::::
-
-::: {.notes}
-Khaled. Lien direct avec la piste des scans en niveaux de gris de l'ouverture.
-:::
-
 ## Apprendre à combiner les lecteurs {#resultats_agregation .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}
@@ -571,7 +542,6 @@ que vaut chaque combinaison de lectures**, à partir des copies déjà corrigée
 
 :::{.listeSansPuceNiveau1}
 - [**Sans aucun nouvel appel aux modèles** : on réutilise les lectures déjà faites]{.puceListFleche}
-- [Probabilités **calibrées** : taux de faute estimé 19,65 %, pour 19,64 % selon l'expert]{.puceListFleche}
 :::
 
 ::::
