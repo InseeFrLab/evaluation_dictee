@@ -561,48 +561,18 @@ le corpus complet.
 Les résultats
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-:::: {.columns}
-
-::: {.column width="48%"}
-**Quand les lecteurs sont d'accord, ils ont raison**
-
-| Lecteurs d'accord | Part des mots | Juste selon l'expert |
-|:--:|--:|--:|
-| 3 sur 3 | 81,1 % | **95,3 %** |
-| 2 sur 3 | 18,4 % | 66,9 % |
-| aucun | 0,6 % | 32,5 % |
-
-: Vote à trois lecteurs, corpus 2015 {.striped}
-:::
-
-::: {.column width="48%"}
-```{mermaid}
-flowchart TD
-    A["Plusieurs IA<br/>lisent la copie"] --> B{"Mot sûr ?"}
-    B -- oui --> C["Validé<br/>automatiquement"]
-    B -- non --> D["Relu par un<br/>correcteur humain"]
-```
-:::
-
-::::
-
-**Un curseur à régler par la DEPP** : plus on relit, moins il reste d'erreurs.
-
-| Pour garder 3,8 % d'erreur | il faut relire |
-|---|--:|
-| Vote : renvoyer les mots non unanimes | 19 % des mots |
-| **Agrégation apprise** : renvoyer les mots les moins sûrs | **5 % des mots** |
-
-: À 19 % de mots relus, l'agrégation apprise laisse 1,5 % d'erreur {.striped}
-
-::::
+{{< include _animations/resultats_equipe.qmd >}}
 
 ::: {.notes}
 Khaled. On renvoie des MOTS, pas des copies entières : c'est ce qui rend le
 renvoi rentable. Hypothèse : le correcteur humain retrouve le code expert sur
 les mots relus.
+Calcul du vote : on relit les 19 % de mots non unanimes ; il reste les erreurs
+des mots unanimes, 81,1 % × 4,7 % ≈ 3,8 %. L'agrégation apprise donne une
+probabilité par mot : on relit les moins sûrs d'abord, 5,3 % suffisent pour le
+même 3,8 %. Limites : l'humain n'est pas parfait (kappa 0,88 entre correcteurs),
+l'agrégation demande des copies déjà corrigées (~50 suffisent pour l'essentiel),
+le temps réel de relecture d'un mot n'est pas mesuré.
 :::
 
 ## Et sur une autre année ? La dictée 2021 {#resultats_2021 .backgroundStandard_jaune}
