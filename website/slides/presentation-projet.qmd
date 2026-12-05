@@ -589,21 +589,19 @@ Le modèle appris sur les copies de **2015** est appliqué tel quel aux copies d
 :::: {.columns}
 
 ::: {.column width="48%"}
-| | Kappa 2021 |
+| Modèle appris sur 2015… | Kappa |
 |---|--:|
-| Vote à trois lecteurs | 0,75 |
-| **Appris sur 2015 seul** | **0,83** |
-| Appris sur 200 copies 2021 seules | 0,80 |
+| … testé sur 2015 (copies jamais vues) | 0,83 |
+| **… appliqué à 2021** | **0,83** |
 
-: Résultats provisoires, ~500 copies 2021 {.striped}
+: Kappa avec l'expert. 2015 : ~3 400 copies, validation croisée. 2021 : résultats provisoires, ~500 copies {.striped}
 :::
 
 ::: {.column width="48%"}
 | Hausse du taux de faute 2015 → 2021 | |
 |---|--:|
 | Selon l'expert | **+2,6 pt** |
-| Vote à trois lecteurs | +1,8 pt |
-| **Appris sur 2015** | **+2,2 pt** |
+| Selon le modèle appris sur 2015 | **+2,2 pt** |
 
 : Évolution, tirage de 200 copies {.striped}
 :::
@@ -611,8 +609,8 @@ Le modèle appris sur les copies de **2015** est appliqué tel quel aux copies d
 ::::
 
 :::{.listeSansPuceNiveau1}
-- [Le modèle **se transpose** : les erreurs de lecture sont stables d'une année à l'autre]{.puceListFleche}
-- [Il restitue mieux l'**évolution** que le vote, qui en manque ~30 %]{.puceListFleche}
+- [Le modèle **se transpose** sans rien perdre : les erreurs de lecture sont stables d'une année à l'autre]{.puceListFleche}
+- [Il restitue l'essentiel de l'**évolution** entre les deux années]{.puceListFleche}
 - [**Limites** : 28 % des virgules ou points oubliés passent inaperçus ; et 6,5 % des fautes sont lues « corrigées » par les trois lecteurs à la fois, aucune combinaison ne peut les retrouver]{.puceListFleche}
 :::
 
