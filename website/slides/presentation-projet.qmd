@@ -294,22 +294,17 @@ Les résultats
 
 | | Accord brut | **Kappa** | Fautes repérées | Fautes laissées passer | Fautes inventées |
 |---|--:|--:|--:|--:|--:|
-| ***Première génération*** | | | | | |
 | Une étape, Gemma 4 | 82,9 % | 0,50 | 58,1 % | 41,9 % | 9,1 % |
-| Une étape, Qwen 3.6 | 87,0 % | 0,56 | 52,0 % | 48,0 % | 2,7 % |
+| Une étape, Qwen 3.6 | **87,0 %** | **0,56** | 52,0 % | 48,0 % | 2,7 % |
 | Une étape, Qwen 3.8 | 85,4 % | 0,49 | 42,8 % | 57,2 % | **2,5 %** |
-| Deux étapes, Gemma 4 | 70,6 % | 0,37 | 75,1 % | 24,9 % | 26,0 % |
+| Deux étapes, Gemma 4 | 70,6 % | 0,37 | **75,1 %** | **24,9 %** | 26,0 % |
 | Deux étapes, Qwen 3.6 | 79,7 % | 0,45 | 62,1 % | 37,9 % | 12,8 % |
-| ***Approche améliorée (deux étapes)*** | | | | | |
-| Un lecteur, Gemma 4 en 4 bandes | 88,3 % | 0,69 | **86,5 %** | **13,5 %** | 10,0 % |
-| Vote à trois lecteurs | 89,8 % | 0,72 | 81,7 % | 18,3 % | 7,1 % |
-| **Agrégation apprise** | **94,1 %** | **0,83** | 83,6 % | 16,4 % | 2,7 % |
 
-: Dictée 2015, ~3 420 copies × 83 items. Fautes inventées : part des mots justes codés en erreur. Référence : deux correcteurs humains, kappa 0,88 {.striped}
+: Dictée 2015, 3 422 copies × 83 items. Fautes inventées : part des mots justes codés en erreur. Référence : deux correcteurs humains, kappa 0,88 {.striped}
 
 :::{.listeSansPuceNiveau1}
-- [Première génération : meilleur kappa **0,56**, loin des **0,88** entre humains]{.puceListFleche}
-- [Approche améliorée : **0,83** avec l'agrégation apprise, qui rate et invente peu de fautes à la fois]{.puceListFleche}
+- [Première génération : meilleur kappa **0,56** (Qwen 3.6, une étape), loin des **0,88** entre humains]{.puceListFleche}
+- [Aucune de ces configurations ne peut se passer d'une relecture humaine : d'où l'approche améliorée présentée plus loin]{.puceListFleche}
 :::
 
 ::::
