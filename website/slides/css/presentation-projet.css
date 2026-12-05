@@ -460,3 +460,36 @@
   .pf-message { margin-top: 22px; text-align: center; font-size: 26px; color: #161616; }
   .pf-message b { color: #000091; }
   .pf-source { font-size: 15px; color: #666; text-align: center; margin-top: 6px; }
+
+/* ---- #resultats_depp ---- */
+  /* Une règle commune (10 à 31 erreurs en moyenne) : années publiées, expert, puis estimations de l'IA. */
+  .dp { position: relative; margin: 0 70px 0 300px; font-size: 22px; }
+  .dp-titre { margin-left: -300px; font-size: 26px; font-weight: 800; color: #161616; margin-bottom: 12px; }
+  .dp-guide { position: absolute; top: 50px; bottom: 0; border-left: 3px dashed #18753C; opacity: .55; }
+  .dp-bande { position: relative; height: 74px; }
+  .dp-rang { position: absolute; right: 100%; margin-right: 26px; top: 50%; transform: translateY(-50%); width: 270px; text-align: right;
+             font-size: 21px; font-weight: 700; color: #3a3a3a; }
+  .dp-pub { height: 108px; }
+  .dp-ligne { position: absolute; top: 62px; height: 6px; background: #000091; border-radius: 3px; }
+  .dp-an { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; cursor: help; }
+  .dp-an b { font-size: 25px; color: #000091; line-height: 1.2; }
+  .dp-an i { width: 26px; height: 26px; border-radius: 50%; background: #000091; border: 5px solid #fff; box-shadow: 0 0 0 2px #000091; margin-top: 8px; }
+  .dp-an em { font-style: normal; font-size: 20px; color: #3a3a3a; margin-top: 4px; }
+  .dp-an.cle b { font-size: 30px; }
+  .dp-pt { position: absolute; top: 50%; transform: translate(-50%, -50%); cursor: help; }
+  .dp-pt.exp { width: 40px; height: 40px; border-radius: 50%; background: #18753C; color: #fff; font-weight: 800; font-size: 24px;
+               display: flex; align-items: center; justify-content: center; }
+  .dp-pt.une, .dp-pt.deux { width: 30px; height: 30px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 4px; }
+  .dp-pt.une { background: #6A6AF4; } .dp-pt.deux { background: #E4794A; }
+  .dp-etiq { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 22px; color: #161616; }
+  .dp-etiq.exp { margin-left: 34px; color: #18753C; font-weight: 700; }
+  .dp-etiq i { font-style: normal; margin-left: 12px; font-size: 19px; font-weight: 800; color: #fff; background: #E1000F; border-radius: 14px; padding: 2px 12px; }
+  .dp-axe { position: relative; height: 34px; border-top: 2px solid #929292; margin-top: 4px; }
+  .dp-axe span { position: absolute; top: 4px; transform: translateX(-50%); font-size: 18px; color: #666; }
+  .dp-sep { margin: 8px 0 0 -300px; font-size: 22px; font-weight: 800; color: #161616; }
+  .dp-ia { height: 64px; }
+  .dp-message { margin-top: 18px; background: #000091; color: #fff; border-radius: 14px; padding: 12px 24px; font-size: 24px; text-align: center; }
+  .dp-message b { color: #fff; }
+  .dp-source { margin-top: 8px; font-size: 15px; color: #666; display: flex; justify-content: space-between; }
+  .dp-leg i { display: inline-block; width: 12px; height: 12px; transform: rotate(45deg); margin: 0 6px 0 14px; border-radius: 2px; }
+  .dp-leg i.une { background: #6A6AF4; } .dp-leg i.deux { background: #E4794A; }

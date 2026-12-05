@@ -435,26 +435,7 @@ C'est la courbe qui sert au pilotage : « combien d'élèves font 15, 25 erreurs
 Les résultats
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-| Source | ≤ 5 erreurs | ≤ 10 erreurs | ≥ 15 erreurs | ≥ 25 erreurs | Moyenne |
-|---|--:|--:|--:|--:|--:|
-| 1987 — publié DEPP | 30,7 % | 58,1 % | 26,2 % | 6,9 % | 10,7 |
-| 2007 — publié DEPP | 15,6 % | 36,6 % | 45,7 % | 13,2 % | 14,7 |
-| **2015 — publié DEPP** | **7,7 %** | **24,4 %** | **59,4 %** | **22,7 %** | **18,0** |
-| 2021 — publié DEPP | 7,0 % | 21,9 % | 63,0 % | 27,5 % | 19,4 |
-| 2015 — expert, nos copies | 7,3 % | 24,5 % | 59,2 % | 22,7 % | 18,0 |
-| 2015 — IA une passe, Gemma 4 | 10,3 % | 26,3 % | 54,7 % | 15,8 % | 16,4 |
-| 2015 — IA une passe, Qwen 3.6 | 23,9 % | 55,1 % | 24,3 % | 5,6 % | 11,1 |
-| 2015 — IA deux étapes, Gemma 4 | 0,7 % | 4,6 % | 88,7 % | 61,7 % | 30,4 |
-| 2015 — IA deux étapes, Qwen 3.6 | 9,6 % | 28,1 % | 56,1 % | 26,9 % | 19,5 |
-
-: Répartition des élèves selon le nombre d'erreurs (Note d'Information 22.37 et corpus 2015) {.striped}
-
-Avec l'IA seule, 2015 pourrait ressembler à 1987 (Qwen 3.6) ou à bien pire que
-2021 (deux étapes, Gemma 4) : **une IA seule ne permet pas de suivre l'évolution**.
-
-::::
+{{< include _animations/resultats_depp.qmd >}}
 
 ::: {.notes}
 Khaled. La ligne « expert, nos copies » retrouve la publication à quelques
