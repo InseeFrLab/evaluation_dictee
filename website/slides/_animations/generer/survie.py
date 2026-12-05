@@ -37,10 +37,37 @@ def pct(v: float) -> str:
 
 
 def chemin(survie: list[float]) -> str:
-    """Courbe en escalier : la part ne change qu'aux entiers."""
-    pts = [f"M{px(0):.1f},{py(100):.1f}"]
-    for s, v in enumerate(survie[: XMAX + 1]):
-        pts.append(f"V{py(v):.1f}H{px(s + 1 if s < XMAX else s):.1f}")
+    """Courbe lissée passant par (k, part des copies avec au moins k erreurs).
+
+    `survie[s]` est la part de copies au-dessus de s, donc avec au moins s + 1 erreurs.
+    Interpolation cubique monotone (Fritsch–Carlson) : la courbe reste décroissante,
+    sans rebond entre les points.
+    """
+    xs = [0.0] + [float(s + 1) for s in range(XMAX)]
+    ys = [100.0] + list(survie[:XMAX])
+    n = len(xs)
+    d = [(ys[k + 1] - ys[k]) / (xs[k + 1] - xs[k]) for k in range(n - 1)]
+    m = (
+        [d[0]]
+        + [0.0 if d[k - 1] * d[k] <= 0 else (d[k - 1] + d[k]) / 2 for k in range(1, n - 1)]
+        + [d[-1]]
+    )
+    for k in range(n - 1):
+        if d[k] == 0:
+            m[k] = m[k + 1] = 0.0
+            continue
+        a, b = m[k] / d[k], m[k + 1] / d[k]
+        if a * a + b * b > 9:
+            t = 3 / (a * a + b * b) ** 0.5
+            m[k], m[k + 1] = t * a * d[k], t * b * d[k]
+    pts = [f"M{px(xs[0]):.1f},{py(ys[0]):.1f}"]
+    for k in range(n - 1):
+        h = xs[k + 1] - xs[k]
+        c1 = (px(xs[k] + h / 3), py(ys[k] + m[k] * h / 3))
+        c2 = (px(xs[k + 1] - h / 3), py(ys[k + 1] - m[k + 1] * h / 3))
+        pts.append(
+            f"C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {px(xs[k + 1]):.1f},{py(ys[k + 1]):.1f}"
+        )
     return "".join(pts)
 
 
@@ -61,7 +88,7 @@ def axes() -> str:
         f'<text x="{(X0 + X1) / 2:.0f}" y="{Y0 + 68}" class="sv-axe" text-anchor="middle">Nombre d’erreurs sur la copie</text>'
     )
     g.append(
-        f'<text transform="translate(24 {(Y0 + Y1) / 2:.0f}) rotate(-90)" class="sv-axe" text-anchor="middle">Part des copies qui en font plus</text>'
+        f'<text transform="translate(24 {(Y0 + Y1) / 2:.0f}) rotate(-90)" class="sv-axe" text-anchor="middle">Part des copies qui en font au moins autant</text>'
     )
     return "".join(g)
 
@@ -72,7 +99,7 @@ def main() -> None:
     exp = d["expert"]
     (_, une), (_, deux) = list(d["approches"].items())
     i = SEUIL - 1
-    x25 = px(i + 0.5)
+    x25 = px(SEUIL)  # la courbe passe par (25, part des copies avec au moins 25 erreurs)
 
     def point(v: float, classe: str, frag: int) -> str:
         return (
