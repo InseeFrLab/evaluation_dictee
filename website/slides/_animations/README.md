@@ -1,0 +1,34 @@
+# Animations de `presentation-projet.qmd`
+
+Chaque fichier `<id>.qmd` est le corps d'une diapo animée, inclus dans la présentation
+par `{{< include _animations/<id>.qmd >}}`. Le titre, l'en-tête et les notes restent
+dans `presentation-projet.qmd` ; les styles sont dans `../css/presentation-projet.css`
+(un préfixe de classe par diapo). Le `_` initial empêche Quarto de rendre ces fichiers
+comme des pages.
+
+## Fichiers générés (ne pas éditer à la main)
+
+| Fichier                      | Générateur                    | Données                                  |
+|------------------------------|-------------------------------|------------------------------------------|
+| `contexte_dictee.qmd`        | `generer/contexte.py`         | `generer/donnees_ni.py` (NI 22.37, public) |
+| `contexte_resultats.qmd`     | `generer/contexte.py`         | idem                                     |
+| `contexte_items.qmd`         | `generer/contexte.py`         | idem                                     |
+| `resultats_prevalence.qmd`   | `generer/prevalence.py`       | `generer/prevalence_gemma4_2015.json`    |
+
+```bash
+# depuis la racine du dépôt
+python3 website/slides/_animations/generer/contexte.py
+python3 website/slides/_animations/generer/prevalence.py
+
+# recalculer les taux par mot (lecture des prédictions sur S3), depuis website/
+cd website && uv run python slides/_animations/generer/prevalence_calcul.py gemma4-26b-moe \
+    > slides/_animations/generer/prevalence_gemma4_2015.json
+```
+
+Le JSON ne contient que des taux agrégés par mot (83 par approche), comme la figure
+publiée sur la page Résultats du site : aucune donnée par copie. Les chiffres de la
+diapo sont figés ; ils ne suivent les nouvelles prédictions que si l'on relance ces
+commandes.
+
+Les autres fichiers (`contexte_codage`, `solution_question`, `solution_approches`,
+`solution_infra`, `resultats_mesure`) sont écrits à la main.

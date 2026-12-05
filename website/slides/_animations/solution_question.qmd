@@ -1,0 +1,60 @@
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<div class="ia-scene">
+
+  <div class="ia-carte ia-copie fragment fade-right" data-fragment-index="1">
+    <div class="ia-titre">La copie scannée <small>l'écriture de l'élève</small></div>
+    <div class="ia-papier">Le soir <span class="faute">tombé</span>. Papa et<br>maman <span class="faute">inquié</span>, regardaient<br>par la fenêtre…</div>
+    <div class="ia-scan"></div>
+  </div>
+
+  <div class="ia-carte ia-reference fragment fade-right" data-fragment-index="2">
+    <div class="ia-titre">Le texte de la dictée <small>83 items attendus</small></div>
+    <div class="ia-items">
+      <span>Le<i>1</i></span><span>soir<i>2</i></span><span>tombait<i>3</i></span><span>.<i>4</i></span>
+      <span>Papa<i>5</i></span><span>et<i>6</i></span><span>maman<i>7</i></span><span>,<i>8</i></span>
+      <span>inquiets<i>9</i></span><span>…</span>
+    </div>
+  </div>
+
+  <div class="ia-fleche ia-f1 fragment" data-fragment-index="3"><b></b><b></b><b></b></div>
+  <div class="ia-fleche ia-f2 fragment" data-fragment-index="3"><b></b><b></b><b></b></div>
+
+  <div class="ia-modele fragment" data-fragment-index="3">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+      <rect x="16" y="16" width="32" height="32" rx="5"/><rect x="25" y="25" width="14" height="14" rx="2" fill="#6A6AF4" stroke="none"/>
+      <path d="M24 16V8M32 16V8M40 16V8M24 56v-8M32 56v-8M40 56v-8M16 24H8M16 32H8M16 40H8M56 24h-8M56 32h-8M56 40h-8"/>
+    </svg>
+    <div class="nom">Un modèle d'IA</div>
+    <div class="sous">lit l'image<br>et le texte attendu</div>
+    <div class="ia-points"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="ia-fleche ia-f3 fragment" data-fragment-index="4"><b></b><b></b><b></b></div>
+
+  <div class="ia-carte ia-sortie fragment" data-fragment-index="4">
+    <div class="ia-titre">Un code par mot <small>et une confiance</small></div>
+    <div class="ia-entete"><span>attendu</span><span>écrit</span><span>code</span><span>confiance</span></div>
+    <div class="ia-ligne" style="--i:0;--c:97%"><span>Le</span><span class="ecrit">Le</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:1;--c:96%"><span>soir</span><span class="ecrit">soir</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:2;--c:90%"><span>tombait</span><span class="ecrit faux">tombé</span><span class="ia-badge c9">9</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:3;--c:93%"><span>.</span><span class="ecrit">.</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:4;--c:98%"><span>Papa</span><span class="ecrit">Papa</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:5;--c:97%"><span>et</span><span class="ecrit">et</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:6;--c:95%"><span>maman</span><span class="ecrit">maman</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne ia-doute" style="--i:7;--c:52%"><span>,</span><span class="ecrit">—</span><span class="ia-badge c0">0</span><span class="ia-barre"></span></div>
+    <div class="ia-ligne" style="--i:8;--c:86%"><span>inquiets</span><span class="ecrit faux">inquié</span><span class="ia-badge c9">9</span><span class="ia-barre"></span></div>
+    <div class="ia-relire fragment fade-in" data-fragment-index="5">peu sûr → à relire par un humain</div>
+  </div>
+
+</div>
+
+<div class="ia-bandeau fragment fade-up" data-fragment-index="6">
+  <div><b>L'objectif</b> : accélérer la correction, en complément des correcteurs humains, et non à leur place.</div>
+  <div class="chiffre"><b>3 469</b>copies de 2015 déjà corrigées par des experts servent à juger l'IA</div>
+  <div><b>Des modèles ouverts</b>, hébergés sur le SSP Cloud : les copies ne sortent pas de l'infrastructure.</div>
+</div>
+```
+
+::::

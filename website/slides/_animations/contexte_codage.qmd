@@ -1,0 +1,32 @@
+::::{.rehausserContenuAvecTitre}
+
+Chaque item reçoit un code. 
+
+```{=html}
+<div class="dc-grille">
+  <div class="dc-entetes"><div>Texte dicté</div><div>Copie de l'élève</div><div>Code</div></div>
+  <div class="dc-col"><div class="dc-ref">Le</div><div class="dc-eleve">Le</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="1"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">soir</div><div class="dc-eleve">soir</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="2"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">tombait</div><div class="dc-eleve faux">tombé</div><div class="dc-code c9 fragment zoom-in" data-fragment-index="3"><span>9</span></div></div>
+  <div class="dc-col"><div class="dc-ref">.</div><div class="dc-eleve">.</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="4"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">Papa</div><div class="dc-eleve">Papa</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="5"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">et</div><div class="dc-eleve">et</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="6"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">maman</div><div class="dc-eleve">maman</div><div class="dc-code c1 fragment zoom-in" data-fragment-index="7"><span>1</span></div></div>
+  <div class="dc-col"><div class="dc-ref">,</div><div class="dc-eleve vide"><span></span></div><div class="dc-code c0 fragment zoom-in" data-fragment-index="8"><span>0</span></div></div>
+  <div class="dc-col"><div class="dc-ref">inquiets</div><div class="dc-eleve faux">inquié</div><div class="dc-code c9 fragment zoom-in" data-fragment-index="9"><span>9</span></div></div>
+</div>
+
+<div class="dc-legende fragment fade-up" data-fragment-index="10">
+  <div><b style="color:#18753C">1 — Correct</b><br>Le mot est bien écrit.</div>
+  <div><b style="color:#E1000F">9 — Erreur</b><br>Faute d'orthographe ou de grammaire.</div>
+  <div><b style="color:#666">0 — Absent</b><br>Le mot a été oublié.</div>
+</div>
+```
+
+::: {.fragment fragment-index=11}
+La grille complète distingue erreur lexicale (3), grammaticale (4) ou les deux (5).
+Le projet vise d'abord la grille **simplifiée 1 / 9 / 0**, où les correcteurs
+humains s'accordent le mieux.
+:::
+
+::::

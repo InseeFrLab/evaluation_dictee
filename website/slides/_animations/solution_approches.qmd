@@ -1,0 +1,80 @@
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<!-- Couloir 1 : une seule passe -->
+<div class="ap-couloir ap-une">
+  <div class="ap-entete fragment fade-in" data-fragment-index="1">① En une seule passe <small>comme un correcteur qui lit et corrige d'un même geste</small></div>
+
+  <div class="ap-carte ap-copie fragment fade-right" data-fragment-index="1" style="grid-column:1;grid-row:2">
+    <div class="t">La copie</div>
+    <div class="papier">Le soir <span class="faute">tombé</span>.<br>maman <span class="faute">inquié</span>,</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="1" style="grid-column:2;grid-row:2"><b></b><b></b></div>
+  <div class="ap-ia ap-grand fragment" data-fragment-index="1" style="grid-column:3 / span 5;grid-row:2">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="16" y="16" width="32" height="32" rx="5"/><rect x="25" y="25" width="14" height="14" rx="2" fill="#6A6AF4" stroke="none"/><path d="M24 16V8M32 16V8M40 16V8M24 56v-8M32 56v-8M40 56v-8M16 24H8M16 32H8M16 40H8M56 24h-8M56 32h-8M56 40h-8"/></svg>
+    <div class="nom">Un seul modèle d'IA</div>
+    <div class="sous">regarde l'image, lit le texte attendu et code chaque mot, en un seul appel</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="2" style="grid-column:8;grid-row:2"><b></b><b></b></div>
+  <div class="ap-carte ap-codes fragment" data-fragment-index="2" style="grid-column:9;grid-row:2">
+    <div class="ap-code" style="--i:0"><span>soir</span><span class="ap-badge c1">1</span></div>
+    <div class="ap-code" style="--i:1"><span class="faux">tombé</span><span class="ap-badge c9">9</span></div>
+    <div class="ap-code" style="--i:2"><span>maman</span><span class="ap-badge c1">1</span></div>
+    <div class="ap-code" style="--i:3"><span>—</span><span class="ap-badge c0">0</span></div>
+    <div class="ap-code" style="--i:4"><span class="faux">inquié</span><span class="ap-badge c9">9</span></div>
+  </div>
+
+  <div class="ap-bilan fragment fade-up" data-fragment-index="3">
+    <div class="plus"><b>✓</b>Elle garde l'image sous les yeux pour trancher un doute de lecture.</div>
+    <div class="moins"><b>✗</b>Boîte noire : en cas d'erreur, impossible de savoir si elle a mal lu ou mal jugé.</div>
+  </div>
+</div>
+
+<!-- Couloir 2 : deux étapes -->
+<div class="ap-couloir ap-deux">
+  <div class="ap-entete fragment fade-in" data-fragment-index="4">② En deux étapes <small>comme un secrétaire qui recopie, puis un correcteur qui corrige sans voir l'original</small></div>
+
+  <div class="ap-carte ap-copie fragment fade-right" data-fragment-index="4" style="grid-column:1;grid-row:2">
+    <div class="t">La copie</div>
+    <div class="papier">Le <span class="ap-ambigu">soir</span> <span class="faute">tombé</span>.<br>maman <span class="faute">inquié</span>,</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="4" style="grid-column:2;grid-row:2"><b></b><b></b></div>
+  <div class="ap-ia fragment" data-fragment-index="4" style="grid-column:3;grid-row:2">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle cx="32" cy="32" r="7" fill="#6A6AF4" stroke="none"/></svg>
+    <div class="nom">1. Recopier</div>
+    <div class="sous">fautes comprises</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="5" style="grid-column:4;grid-row:2"><b></b><b></b></div>
+  <div class="ap-carte ap-transcription fragment fade-in" data-fragment-index="5" style="grid-column:5;grid-row:2">
+    <div class="t">La transcription</div>
+    <div class="texte">Le <span class="ap-mal-lu">soin</span> tombé.<br>maman inquié,</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="6" style="grid-column:6;grid-row:2"><b></b><b></b></div>
+  <div class="ap-ia fragment" data-fragment-index="6" style="grid-column:7;grid-row:2">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="14" y="10" width="36" height="44" rx="4"/><path d="M22 24h20M22 32h20M22 40h12"/><path d="M38 44l4 4 8-10" stroke="#6A6AF4" stroke-width="4"/></svg>
+    <div class="nom">2. Coder</div>
+    <div class="sous">compare à la dictée</div>
+    <div class="tag">ne voit plus l'image</div>
+  </div>
+  <div class="ap-fleche fragment" data-fragment-index="6" style="grid-column:8;grid-row:2"><b></b><b></b></div>
+  <div class="ap-carte ap-codes fragment" data-fragment-index="6" style="grid-column:9;grid-row:2">
+    <div class="ap-code ap-faux-positif" style="--i:0"><span class="faux">soin</span><span class="ap-badge c9">9</span></div>
+    <div class="ap-code" style="--i:1"><span class="faux">tombé</span><span class="ap-badge c9">9</span></div>
+    <div class="ap-code" style="--i:2"><span>maman</span><span class="ap-badge c1">1</span></div>
+    <div class="ap-code" style="--i:3"><span>—</span><span class="ap-badge c0">0</span></div>
+    <div class="ap-code" style="--i:4"><span class="faux">inquié</span><span class="ap-badge c9">9</span></div>
+  </div>
+  <div style="grid-column:5 / -1;grid-row:1;position:relative">
+    <div class="ap-propagation fragment fade-in" data-fragment-index="7">« soir » lu « soin » → une faute inventée</div>
+  </div>
+
+  <div class="ap-bilan fragment fade-up" data-fragment-index="8">
+    <div class="plus"><b>✓</b>La transcription se vérifie : on sait quelle étape s'est trompée.</div>
+    <div class="moins"><b>✗</b>Une erreur de lecture se propage : la deuxième étape ne voit plus l'image.</div>
+  </div>
+</div>
+
+<div class="ap-note fragment fade-in" data-fragment-index="9">Les deux méthodes sont mesurées exactement de la même façon, pour une comparaison équitable.</div>
+```
+
+::::
