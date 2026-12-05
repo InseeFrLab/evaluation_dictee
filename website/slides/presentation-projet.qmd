@@ -575,54 +575,6 @@ l'agrégation demande des copies déjà corrigées (~50 suffisent pour l'essenti
 le temps réel de relecture d'un mot n'est pas mesuré.
 :::
 
-## Et sur une autre année ? La dictée 2021 {#resultats_2021 .backgroundStandard_jaune}
-
-:::{.enteteAvecTitre}
-Les résultats
-:::
-
-::::{.rehausserContenuAvecTitre}
-
-Le modèle appris sur les copies de **2015** est appliqué tel quel aux copies de **2021**
-(même texte dicté).
-
-:::: {.columns}
-
-::: {.column width="48%"}
-| Modèle appris sur 2015… | Kappa |
-|---|--:|
-| … testé sur 2015 (copies jamais vues) | 0,83 |
-| **… appliqué à 2021** | **0,83** |
-
-: Kappa avec l'expert. 2015 : ~3 400 copies, validation croisée. 2021 : résultats provisoires, ~500 copies {.striped}
-:::
-
-::: {.column width="48%"}
-| Hausse du taux de faute 2015 → 2021 | |
-|---|--:|
-| Selon l'expert | **+2,6 pt** |
-| Selon le modèle appris sur 2015 | **+2,2 pt** |
-
-: Évolution, tirage de 200 copies {.striped}
-:::
-
-::::
-
-:::{.listeSansPuceNiveau1}
-- [Le modèle **se transpose** sans rien perdre : les erreurs de lecture sont stables d'une année à l'autre]{.puceListFleche}
-- [Il restitue l'essentiel de l'**évolution** entre les deux années]{.puceListFleche}
-- [**Limites** : 28 % des virgules ou points oubliés passent inaperçus ; et 6,5 % des fautes sont lues « corrigées » par les trois lecteurs à la fois, aucune combinaison ne peut les retrouver]{.puceListFleche}
-:::
-
-::::
-
-::: {.notes}
-Khaled. Résultats intermédiaires : run 2021 de 1 000 copies en cours (485 analysées
-au moment du rapport). C'est le cas d'usage visé pour 2025 : réutiliser le
-modèle appris sur 2015 et 2021, et le contrôler sur un petit échantillon corrigé
-à la main.
-:::
-
 # Ouverture {#chapitre_ouverture .backgroundTitre_violet}
 
 ## Et maintenant ? {#ouverture_pistes .backgroundStandard_violet}
