@@ -570,6 +570,8 @@ def exporter(
     """
     nom_src = Path(source).name.removesuffix("_predictions.jsonl")
     prefixe = f"dictee{annee}_two_stage_vote_"
+    if annee == 2015 and nom_src.startswith("dictee_two_stage_vote_"):
+        prefixe = "dictee_two_stage_vote_"  # ancien nom du run 2015, sans l'année
     if not nom_src.startswith(prefixe):
         raise SystemExit(f"Nom de run du vote inattendu : {nom_src} (attendu : {prefixe}…)")
     modeles_run = nom_src[len(prefixe) :]

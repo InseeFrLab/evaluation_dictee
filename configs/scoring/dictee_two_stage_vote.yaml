@@ -32,7 +32,9 @@
 #            (approach="two_stage" ; suffixe = modèle étape 1, + modèle étape 2 s'il diffère)
 # ═══════════════════════════════════════════════════════════════════════════
 
-name: dictee_two_stage_vote
+# Nom au format D12 (dictee<AAAA>_<approche>_<prompt>) : exigé par le lanceur avec
+# --prompt vote. L'ancien run complet s'appelait dictee_two_stage_vote (sans l'année).
+name: dictee2015_two_stage_vote
 seed: 42
 concurrency: 12
 
@@ -90,6 +92,8 @@ data:
   labels_path: s3://projet-production-ecrits-depp/resultat_dictee_2015.csv
   grid_path: configs/grille_dictee_2015.json
   limit: null
+  # Avec --limit N : N copies tirées au hasard avec cette graine (sans effet si limit null).
+  sample_seed: 2015
 
 grid:
   scheme: simplifiee
