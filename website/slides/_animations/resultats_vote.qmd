@@ -48,7 +48,7 @@
     <div><b>Lecture à l'aveugle</b>pas tenté de corriger l'élève</div>
     <div><b>Alignement sans IA</b>un mot oublié ne décale plus rien</div>
     <div><b>Gemma en 4 bandes</b>4 fois plus de détail sur l'image</div>
-    <div><b>Un modèle appris</b>kappa 0,72 avec le vote → <b class="k">0,83</b></div>
+    <div><b>Un modèle appris</b>kappa 0,72 → 0,83</div>
   </div>
 </div>
 ```

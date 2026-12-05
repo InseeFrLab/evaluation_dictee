@@ -336,7 +336,7 @@
   /* Même langage visuel que #solution_approches (classes ap-) : copie, trois lecteurs,
      alignement + codage, puis tableau des codes, vote et confiance. Fragments 1 à 7. */
   .vo-couloir { display: grid; grid-template-columns: 14% 3.5% 30% 3.5% 13% 3.5% 1fr;
-                grid-template-rows: auto 112px 112px 112px auto; font-size: 22px; line-height: 1.25; position: relative; }
+                grid-template-rows: auto 104px 104px 104px auto; font-size: 22px; line-height: 1.25; position: relative; }
   .vo-lecteur { grid-column: 3; display: flex; align-items: center; gap: 12px; }
   .vo-lecteur .ap-ia { margin: 0; }
   .vo-ia { flex: 0 0 150px; height: 92px; padding: 6px; gap: 2px; }
@@ -368,8 +368,8 @@
                                                  animation: ap-entree .4s forwards, ap-alerte 1.4s ease-in-out infinite; }
   .vo-renvoi { align-self: flex-end; background: #FC5D00; color: #fff; font-weight: 800; font-size: 18px; border-radius: 16px; padding: 3px 14px; }
 
-  .vo-bilan { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; font-size: 20px; }
-  .vo-bilan > div { background: #fff; border-left: 6px solid #18753C; border-radius: 10px; padding: 8px 14px; color: #3a3a3a; }
+  .vo-bilan { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 10px; font-size: 19px; }
+  .vo-bilan > div { background: #fff; border-left: 6px solid #18753C; border-radius: 10px; padding: 6px 14px; color: #3a3a3a; white-space: nowrap; }
   .vo-bilan b { display: block; color: #18753C; font-size: 22px; }
   /* Clic 7 : le vote laisse la place à la régression logistique (marqueur .vo-appris). */
   .vo-v, .vo-c { display: grid; justify-items: center; align-items: center; }
@@ -387,5 +387,4 @@
   .vo-appris b { display: block; font-size: 20px; }
   .vo-entrees { display: flex; gap: 8px; margin-top: 4px; }
   .vo-entrees i { font-style: normal; background: #2323a8; border-radius: 10px; padding: 0 10px; font-size: 15px; }
-  .vo-bilan b.k { display: inline; font-size: 24px; }
   .vo-couloir:has(.vo-appris.visible) .ap-entete small { opacity: 0; transition: opacity .4s; }
