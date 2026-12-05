@@ -184,7 +184,6 @@ Le contexte
 - [Une correction faite **par des correcteurs dédiés** au sein de l'enquête : ce ne sont **pas les enseignants** des élèves]{.puceListFleche}
 - [Une saisie item par item dans l'application **AGATE**, **5 à 10 minutes par copie**]{.puceListFleche}
 - [Des milliers de copies par enquête : **3 469** en 2015, **6 793** en 2021]{.puceListFleche}
-- [Nombre de correcteurs mobilisés : **[à compléter avec la DEPP]**]{.puceListFleche}
 - [Même entre experts, le codage n'est pas parfaitement reproductible : **kappa de 0,88** entre deux correcteurs (test pilote, grille simplifiée)]{.puceListFleche}
 :::
 
@@ -384,38 +383,7 @@ Les résultats
 Les résultats
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-:::: {.columns}
-
-::: {.column width="48%"}
-**Une seule passe : plutôt indulgente**
-
-Elle valide beaucoup de mots et **laisse passer** 42 à 57 % des fautes.
-Mais elle invente peu de fautes (2,5 à 9 %), d'où le meilleur kappa.
-
-Le modèle voit le texte attendu et l'image : il « lit » le bon mot.
-:::
-
-::: {.column width="48%"}
-**Deux étapes : plutôt zélée**
-
-Elle **repère davantage** de fautes (jusqu'à 75 %), mais en signale aussi
-beaucoup qui n'existent pas (jusqu'à 26 % des mots justes).
-
-Une lettre mal lue à l'étape 1 devient une faute à l'étape 2.
-:::
-
-::::
-
-```{mermaid}
-flowchart LR
-    A["Laisse passer<br/>des fautes"] --- B["Une passe"] --- C["L'expert"] --- D["Deux étapes"] --- E["Invente<br/>des fautes"]
-```
-
-Les deux types d'erreur n'ont pas le même coût : **c'est à la DEPP d'arbitrer**.
-
-::::
+{{< include _animations/resultats_profils.qmd >}}
 
 ## Quels mots sont difficiles ? {#resultats_prevalence .backgroundStandard_jaune}
 

@@ -426,3 +426,37 @@
   /* La carte du tableau ne rogne plus rien ; l'étiquette du cas douteux peut passer à la ligne. */
   .vo-couloir .vo-table { overflow: visible; }
   .vo-renvoi { align-self: stretch; text-align: center; line-height: 1.25; }
+
+/* ---- #resultats_profils ---- */
+  /* Bleu = une passe (indulgente), orange = deux étapes (zélée), gris = l'expert au centre. */
+  .pf-spectre { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin: 4px 0 22px; font-size: 22px; }
+  .pf-bout { font-weight: 800; white-space: nowrap; }
+  .pf-bout.g { color: #000091; } .pf-bout.d { color: #B34000; }
+  .pf-axe { position: relative; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #000091, #E5E5E5 50%, #E4794A); }
+  .pf-pt { position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-size: 21px; font-weight: 800;
+           border-radius: 18px; padding: 4px 16px; color: #fff; box-shadow: 0 0 0 4px #fff; }
+  .pf-pt.une { left: 22%; background: #000091; }
+  .pf-pt.expert { left: 50%; background: #3a3a3a; }
+  .pf-pt.deux { left: 78%; background: #B34000; }
+
+  .pf { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .pf-carte { background: #fff; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,145,.12); padding: 20px 28px; display: flex; flex-direction: column; gap: 14px; border-top: 10px solid; }
+  .pf-carte.une { border-top-color: #000091; } .pf-carte.deux { border-top-color: #E4794A; }
+  .pf-tete { display: flex; align-items: baseline; gap: 14px; }
+  .pf-nom { font-size: 36px; font-weight: 800; color: #161616; }
+  .pf-adj { font-size: 26px; font-style: italic; }
+  .une .pf-adj { color: #000091; } .deux .pf-adj { color: #B34000; }
+  .pf-sous { font-size: 22px; color: #3a3a3a; line-height: 1.35; min-height: 2.7em; }
+  .pf-mesure { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 16px; }
+  .pf-lab { font-size: 21px; font-weight: 700; color: #161616; line-height: 1.2; }
+  .pf-lab small { display: block; font-weight: 400; font-size: 16px; color: #666; }
+  .pf-piste { position: relative; height: 30px; border-radius: 15px; background: #F0F0F0; margin-right: 120px; }
+  .pf-plage { position: absolute; top: 0; bottom: 0; border-radius: 15px; }
+  .pf-plage.a { background: #E1000F; } .pf-plage.b { background: #FC5D00; }
+  .pf-val { position: absolute; top: 50%; transform: translateY(-50%); margin-left: 12px; white-space: nowrap; font-size: 22px; font-weight: 800; color: #161616; }
+  .pf-echelle { display: flex; justify-content: space-between; margin: -6px 120px 0 246px; font-size: 15px; color: #666; }
+  .pf-pourquoi { margin-top: 4px; background: #F6F6F6; border-radius: 10px; padding: 10px 16px; font-size: 20px; color: #3a3a3a; line-height: 1.35; }
+  .une .pf-pourquoi b { color: #000091; } .deux .pf-pourquoi b { color: #B34000; }
+  .pf-message { margin-top: 22px; text-align: center; font-size: 26px; color: #161616; }
+  .pf-message b { color: #000091; }
+  .pf-source { font-size: 15px; color: #666; text-align: center; margin-top: 6px; }
