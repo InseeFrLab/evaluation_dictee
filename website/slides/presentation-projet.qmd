@@ -507,10 +507,14 @@ Les résultats
 ::: {.notes}
 Khaled. C'est une version améliorée de l'approche en deux étapes : les deux
 défauts de la première version (décalages d'alignement, lecture trop grossière
-de l'image) sont traités. Sept clics : les lecteurs, leurs transcriptions,
-l'alignement, les codes, le vote, le cas sans majorité, le bilan. Exemple
-fictif : L2 lit « inquiets » (sur-correction), L3 corrige « tombé » en
-« tombait » et oublie « inquié ». Changer de codeur ne change rien (écarts de kappa
+de l'image) sont traités. Huit clics : les lecteurs, leurs transcriptions,
+l'alignement, les codes, le vote, le cas sans majorité, le remplacement du vote
+par la régression logistique, le bilan. Exemple fictif : L2 lit « inquiets »
+(sur-correction), L3 corrige « tombé » en « tombait » et oublie « inquié » ; les
+probabilités affichées sont illustratives. Clic 7 : régression logistique par
+mot (codes des trois lecteurs, formes lues, contexte de la copie), apprise sur
+des copies corrigées, évaluée sur des copies jamais vues : kappa 0,72 → 0,83
+(détail sur la diapo suivante). Changer de codeur ne change rien (écarts de kappa
 ≤ 0,01) : tout se joue à la lecture. Source : docs/rapport_vote_et_diagnostic_items.md.
 :::
 

@@ -36,18 +36,19 @@
 
   <!-- Codes de chaque lecteur, puis vote et confiance -->
   <div class="ap-carte vo-table fragment fade-in" data-fragment-index="4" style="grid-column:7;grid-row:2 / span 3">
-    <div class="vo-ligne vo-tete"><span>Mot attendu</span><span>L1</span><span>L2</span><span>L3</span><span class="vo-v fragment" data-fragment-index="5">Vote</span><span class="vo-c fragment" data-fragment-index="5">Confiance</span></div>
-    <div class="vo-ligne" style="--i:0"><span class="mot">soir</span><span class="ap-badge c1">1</span><span class="ap-badge c1">1</span><span class="ap-badge c1">1</span><span class="vo-v fragment" data-fragment-index="5"><span class="ap-badge c1">1</span></span><span class="vo-c fragment" data-fragment-index="5"><i class="haut">3/3</i></span></div>
-    <div class="vo-ligne" style="--i:1"><span class="mot">tombait</span><span class="ap-badge c9">9</span><span class="ap-badge c9">9</span><span class="ap-badge c1">1</span><span class="vo-v fragment" data-fragment-index="5"><span class="ap-badge c9">9</span></span><span class="vo-c fragment" data-fragment-index="5"><i class="moyen">2/3</i></span></div>
-    <div class="vo-ligne vo-doute" style="--i:2"><span class="mot">inquiets</span><span class="ap-badge c9">9</span><span class="ap-badge c1">1</span><span class="ap-badge c0">0</span><span class="vo-v fragment" data-fragment-index="5"><span class="ap-badge vo-q">?</span></span><span class="vo-c fragment" data-fragment-index="5"><i class="bas">1/3</i></span></div>
-    <div class="vo-renvoi fragment fade-in" data-fragment-index="6">aucune majorité → un humain tranche</div>
+    <div class="vo-ligne vo-tete"><span>Mot attendu</span><span>L1</span><span>L2</span><span>L3</span><span class="vo-v fragment" data-fragment-index="5"><span class="vo-a">Vote</span><span class="vo-b">Modèle</span></span><span class="vo-c fragment" data-fragment-index="5"><span class="vo-a">Confiance</span><span class="vo-b">Probabilité</span></span></div>
+    <div class="vo-ligne" style="--i:0"><span class="mot">soir</span><span class="ap-badge c1">1</span><span class="ap-badge c1">1</span><span class="ap-badge c1">1</span><span class="vo-v fragment" data-fragment-index="5"><span class="vo-a"><span class="ap-badge c1">1</span></span><span class="vo-b"><span class="ap-badge c1">1</span></span></span><span class="vo-c fragment" data-fragment-index="5"><span class="vo-a"><i class="haut">3/3</i></span><span class="vo-b"><i class="proba">0,99</i></span></span></div>
+    <div class="vo-ligne" style="--i:1"><span class="mot">tombait</span><span class="ap-badge c9">9</span><span class="ap-badge c9">9</span><span class="ap-badge c1">1</span><span class="vo-v fragment" data-fragment-index="5"><span class="vo-a"><span class="ap-badge c9">9</span></span><span class="vo-b"><span class="ap-badge c9">9</span></span></span><span class="vo-c fragment" data-fragment-index="5"><span class="vo-a"><i class="moyen">2/3</i></span><span class="vo-b"><i class="proba">0,93</i></span></span></div>
+    <div class="vo-ligne vo-doute" style="--i:2"><span class="mot">inquiets</span><span class="ap-badge c9">9</span><span class="ap-badge c1">1</span><span class="ap-badge c0">0</span><span class="vo-v fragment" data-fragment-index="5"><span class="vo-a"><span class="ap-badge vo-q">?</span></span><span class="vo-b"><span class="ap-badge c9">9</span></span></span><span class="vo-c fragment" data-fragment-index="5"><span class="vo-a"><i class="bas">1/3</i></span><span class="vo-b"><i class="proba">0,86</i></span></span></div>
+    <div class="vo-renvoi fragment fade-in" data-fragment-index="6"><span class="vo-a">aucune majorité → un humain tranche</span><span class="vo-b">appris : le lecteur 2 corrige souvent ce mot</span></div>
+    <div class="vo-appris fragment" data-fragment-index="7"><b>Le vote est remplacé par une régression logistique</b>apprise, mot par mot, sur des copies déjà corrigées par les experts<span class="vo-entrees"><i>codes des 3 lecteurs</i><i>formes lues</i><i>contexte de la copie</i></span></div>
   </div>
 
-  <div class="vo-bilan fragment fade-up" data-fragment-index="7">
+  <div class="vo-bilan fragment fade-up" data-fragment-index="8">
     <div><b>Lecture à l'aveugle</b>pas tenté de corriger l'élève</div>
     <div><b>Alignement sans IA</b>un mot oublié ne décale plus rien</div>
     <div><b>Gemma en 4 bandes</b>4 fois plus de détail sur l'image</div>
-    <div><b>L'accord = la confiance</b>on ne renvoie que les doutes</div>
+    <div><b>Un modèle appris</b>kappa 0,72 avec le vote → <b class="k">0,83</b></div>
   </div>
 </div>
 ```
