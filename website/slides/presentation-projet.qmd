@@ -502,34 +502,15 @@ beaucoup de fautes.
 Les résultats
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-```{mermaid}
-flowchart LR
-    I["Image<br/>de la copie"] --> L1["Lecteur 1<br/>Qwen 3.8"]
-    I --> L2["Lecteur 2<br/>Gemma 4, en 4 bandes"]
-    I --> L3["Lecteur 3<br/>Qwen 3.6"]
-    L1 --> A["Alignement<br/>sur la dictée<br/>(algorithme, sans IA)"]
-    L2 --> A
-    L3 --> A
-    A --> C["Codage<br/>de chaque lecture"]
-    C --> V["Vote<br/>2 sur 3"]
-    V --> R["Code + confiance<br/>3/3, 2/3, 1/3"]
-```
-
-:::{.listeSansPuceNiveau1}
-- [**Lecture à l'aveugle** : le lecteur transcrit sans voir la dictée, pour ne pas être tenté de corriger l'élève]{.puceListFleche}
-- [**Alignement par un algorithme classique** : un mot oublié ou en trop ne décale plus les items suivants]{.puceListFleche}
-- [**Gemma découpé en 4 bandes** : il réduit toute image à ~256 « mots d'image » ; en bandes, il voit 4 fois plus de détail]{.puceListFleche}
-- [**Trois lecteurs, un vote** : le code donné par au moins deux lecteurs l'emporte ; leur accord sert de confiance]{.puceListFleche}
-:::
-
-::::
+{{< include _animations/resultats_vote.qmd >}}
 
 ::: {.notes}
 Khaled. C'est une version améliorée de l'approche en deux étapes : les deux
 défauts de la première version (décalages d'alignement, lecture trop grossière
-de l'image) sont traités. Changer de codeur ne change rien (écarts de kappa
+de l'image) sont traités. Sept clics : les lecteurs, leurs transcriptions,
+l'alignement, les codes, le vote, le cas sans majorité, le bilan. Exemple
+fictif : L2 lit « inquiets » (sur-correction), L3 corrige « tombé » en
+« tombait » et oublie « inquié ». Changer de codeur ne change rien (écarts de kappa
 ≤ 0,01) : tout se joue à la lecture. Source : docs/rapport_vote_et_diagnostic_items.md.
 :::
 

@@ -331,3 +331,43 @@
   .pv-msg.m3 { background: #FEE7DC; border-left-color: #E4794A; } .pv-msg.m3 .t { color: #B34000; }
   .pv-msg b.c { font-size: 30px; }
   .pv-lecture { font-size: 19px; color: #3a3a3a; }
+
+/* ---- #resultats_vote ---- */
+  /* Même langage visuel que #solution_approches (classes ap-) : copie, trois lecteurs,
+     alignement + codage, puis tableau des codes, vote et confiance. Fragments 1 à 7. */
+  .vo-couloir { display: grid; grid-template-columns: 14% 3.5% 30% 3.5% 13% 3.5% 1fr;
+                grid-template-rows: auto 112px 112px 112px auto; font-size: 22px; line-height: 1.25; position: relative; }
+  .vo-lecteur { grid-column: 3; display: flex; align-items: center; gap: 12px; }
+  .vo-lecteur .ap-ia { margin: 0; }
+  .vo-ia { flex: 0 0 150px; height: 92px; padding: 6px; gap: 2px; }
+  .vo-ia .nom { font-size: 21px; } .vo-ia .sous { font-size: 16px; }
+  .vo-lecteur .ap-transcription { flex: 1; padding: 8px 12px; }
+  .vo-lecteur .ap-transcription .texte { font-size: 18px; line-height: 30px; white-space: nowrap; }
+  .vo-lu { background: #FFE9DC; box-shadow: 0 0 0 2px #FC5D00; border-radius: 4px; padding: 0 2px; }
+  .vo-aveugle { grid-column: 3; grid-row: 1; justify-self: end; align-self: end; margin-bottom: 8px;
+                font-size: 16px; background: #E1000F; color: #fff; border-radius: 12px; padding: 1px 10px; }
+  .vo-algo { margin: 14px 0; }
+  .vo-algo svg { width: 54px; height: 54px; }
+  .vo-algo .nom { font-size: 21px; } .vo-algo .sous { font-size: 16px; }
+  .vo-algo .vo-sans-ia { background: #18753C; }
+
+  .vo-table { align-self: stretch; margin: 14px 0; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+  .vo-ligne { display: grid; grid-template-columns: 1.6fr repeat(3, .55fr) .8fr 1fr; align-items: center; justify-items: center;
+              height: 46px; border-radius: 8px; }
+  .vo-tete { height: 30px; font-size: 17px; font-weight: 800; color: #000091; }
+  .vo-ligne .mot { justify-self: start; padding-left: 8px; font-weight: 700; color: #161616; }
+  .vo-ligne:not(.vo-tete) { opacity: 0; transform: translateX(30px); }
+  .vo-table.visible .vo-ligne:not(.vo-tete) { animation: ap-entree .4s ease-out forwards; animation-delay: calc(var(--i) * .25s); }
+  .reveal .vo-v.fragment, .reveal .vo-c.fragment { transform: scale(.4); transition: opacity .4s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .reveal .vo-v.fragment.visible, .reveal .vo-c.fragment.visible { transform: none; }
+  .vo-v .ap-badge { width: 36px; height: 36px; font-size: 21px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000091; }
+  .ap-badge.vo-q { background: #FC5D00; }
+  .vo-c i { font-style: normal; font-weight: 800; font-size: 19px; border-radius: 12px; padding: 2px 12px; color: #fff; }
+  .vo-c .haut { background: #18753C; } .vo-c .moyen { background: #B7A73F; } .vo-c .bas { background: #FC5D00; }
+  .vo-couloir:has(.vo-renvoi.visible) .vo-doute { background: #FFE9DC; box-shadow: 0 0 0 3px #FC5D00;
+                                                 animation: ap-entree .4s forwards, ap-alerte 1.4s ease-in-out infinite; }
+  .vo-renvoi { align-self: flex-end; background: #FC5D00; color: #fff; font-weight: 800; font-size: 18px; border-radius: 16px; padding: 3px 14px; }
+
+  .vo-bilan { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; font-size: 20px; }
+  .vo-bilan > div { background: #fff; border-left: 6px solid #18753C; border-radius: 10px; padding: 8px 14px; color: #3a3a3a; }
+  .vo-bilan b { display: block; color: #18753C; font-size: 22px; }
