@@ -41,9 +41,8 @@ Plan et répartition :
 Chiffres repris du site (pages Résultats et Publications DEPP), corpus 2015,
 prompt de référence, 3 422 copies × 83 items. Les mettre à jour si les runs
 changent : ils sont recopiés ici, pas recalculés au rendu.
-Vote à trois lecteurs, agrégation apprise et dictée 2021 :
-docs/rapport_vote_et_diagnostic_items.md (sections 5, 7 et 9), résultats 2021
-provisoires.
+Vote à trois lecteurs et agrégation apprise :
+docs/rapport_vote_et_diagnostic_items.md (sections 5 et 9).
 
 Organisation : le corps des diapos animées est dans _animations/<id>.qmd (inclus
 par le shortcode include de Quarto), leurs styles dans css/presentation-projet.css. Quatre de ces
