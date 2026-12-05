@@ -84,10 +84,6 @@ Le contexte
 
 {{< include _animations/contexte_dictee.qmd >}}
 
-::: {.notes}
-Texte tel que publié dans la Note d'Information 22.37 (figure 3).
-:::
-
 ## Toujours plus d'erreurs depuis 1987 {#contexte_resultats .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
@@ -96,15 +92,6 @@ Le contexte
 
 {{< include _animations/contexte_resultats.qmd >}}
 
-::: {.notes}
-Cinq clics : 1987 est affiché d'emblée, puis 2007, 2015, 2021, puis le chiffre
-choc. L'histogramme est reconstruit à partir de la figure 1 (tranches exactes),
-et non de la figure 2 (densités lissées, qui demanderaient les données
-individuelles). Survoler une barre donne sa valeur. Message : toute la
-distribution glisse vers la droite, et la hausse ralentit entre 2015 et 2021
-(+1,4 erreur, contre +3,3 entre 2007 et 2015).
-:::
-
 ## Quels mots posent problème ? {#contexte_items .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
@@ -112,15 +99,6 @@ Le contexte
 :::
 
 {{< include _animations/contexte_items.qmd >}}
-
-::: {.notes}
-Chaque clic fait passer à l'édition suivante :
-1987 → 2007 → 2015 → 2021. Sous chaque mot, la part d'élèves qui l'écrivent mal.
-Les mots qui rougissent sont des accords : tombait, inquiets, demandaient,
-rentrés, perdus, verrons, fatigués, vus. « soir », « maison », « maman » restent
-réussis par plus de 9 élèves sur 10. Entre 2015 et 2021, la baisse ralentit :
-plusieurs mots difficiles remontent légèrement.
-:::
 
 ## Une dictée sur papier, puis numérisée {#contexte_copies .backgroundStandard_bleu}
 
@@ -158,12 +136,6 @@ Ratures, mots collés ou coupés, lettres ambiguës : la lecture devient un vrai
 
 ::::
 
-::: {.notes}
-Données d'élèves mineurs : les copies ne quittent pas le SSP Cloud. Ne pas
-insérer de capture dans ce fichier (le site est public) : les montrer en direct,
-ou utiliser une copie fictive écrite pour l'occasion.
-:::
-
 ## Corriger une dictée, mot par mot {#contexte_codage .backgroundStandard_bleu}
 
 :::{.enteteAvecTitre}
@@ -189,11 +161,6 @@ Le contexte
 
 ::::
 
-::: {.notes}
-Ordre de grandeur : 3 469 copies × 5 à 10 min ≈ 300 à 600 heures de correction
-pour la seule dictée 2015.
-:::
-
 # Une solution : l'IA {#chapitre_solution .backgroundTitre_vert}
 
 ## La question : l'IA peut-elle aider à corriger ? {#solution_question .backgroundStandard_vert}
@@ -203,12 +170,6 @@ Une solution : l'IA
 :::
 
 {{< include _animations/solution_question.qmd >}}
-
-::: {.notes}
-Laura. Six clics : la copie, le texte attendu, l'IA s'allume, les codes sortent
-mot par mot, le mot peu sûr part en relecture, le bandeau. Copie et niveaux de
-confiance FICTIFS, pour illustrer le principe.
-:::
 
 ## Où en est le projet ? {#solution_calendrier .backgroundStandard_vert}
 
@@ -230,10 +191,6 @@ Une solution : l'IA
 
 ::::
 
-::: {.notes}
-Laura. Dates reconstituées à partir de l'historique du projet : à ajuster.
-:::
-
 ## Comment fait-on ? En une ou deux étapes {#solution_approches .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
@@ -242,15 +199,7 @@ Une solution : l'IA
 
 {{< include _animations/solution_approches.qmd >}}
 
-::: {.notes}
-Laura. Neuf clics. En haut, une seule boîte fait tout le travail ; en bas, la
-même place est partagée entre lecture, transcription et codage. Clic 7 : le mot
-« soir », mal formé, est lu « soin » ; le codeur, qui ne voit plus l'image, compte
-une faute que l'élève n'a pas faite. Exemple fictif. L'ancien schéma
-(img/call_llm.png) reste dans le dépôt si besoin.
-:::
-
-## Le prompt, en une seule passe {#solution_prompt .backgroundStandard_vert}
+## Le prompt, en une seule étape {#solution_prompt .backgroundStandard_vert}
 
 :::{.enteteAvecTitre}
 Une solution : l'IA
@@ -285,13 +234,6 @@ Une solution : l'IA
 :::
 
 {{< include _animations/solution_infra.qmd >}}
-
-::: {.notes}
-Laura. Le schéma détaillé du pipeline est sur le site (page Architecture).
-Enchaîner sur vLLM : moteur d'inférence qui sert les modèles sur les GPU
-H100 du SSP Cloud, avec une API compatible OpenAI. Un benchmark complet :
-3 469 copies × ~30 s ≈ 30 h.
-:::
 
 ## Comment un modèle « lit » une image {#solution_vlm .backgroundStandard_vert}
 
@@ -332,11 +274,6 @@ MoE : seule une partie du modèle est activée pour chaque mot, ce qui le rend p
 
 ::::
 
-::: {.notes}
-Laura. Le « devine » est le point clé pour la suite : c'est l'origine de la
-sur-correction (le modèle lit « maison » là où l'enfant a écrit « maisson »).
-:::
-
 # Les résultats {#chapitre_resultats .backgroundTitre_jaune}
 
 ## Comment juger le correcteur IA ? {#resultats_mesure .backgroundStandard_jaune}
@@ -347,12 +284,7 @@ Les résultats
 
 {{< include _animations/resultats_mesure.qmd >}}
 
-::: {.notes}
-Khaled. Pourquoi pas l'accord brut : 75 à 80 % des mots sont bien écrits, un
-modèle qui code tout « 1 » aurait déjà un bon accord brut. Le kappa corrige ça.
-:::
-
-## Les principaux résultats {#resultats_synthese .backgroundStandard_jaune}
+## Les principaux résultats : une étape et deux étapes{#resultats_synthese .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}
 Les résultats
@@ -360,19 +292,24 @@ Les résultats
 
 ::::{.rehausserContenuAvecTitre}
 
-| | Une passe<br>Gemma 4 | Une passe<br>Qwen 3.6 | Une passe<br>Qwen 3.8 | Deux étapes<br>Gemma 4 | Deux étapes<br>Qwen 3.6 |
+| | Accord brut | **Kappa** | Fautes repérées | Fautes laissées passer | Fautes inventées |
 |---|--:|--:|--:|--:|--:|
-| Accord brut | 82,9 % | **87,0 %** | 85,4 % | 70,6 % | 79,7 % |
-| **Kappa** | 0,50 | **0,56** | 0,49 | 0,37 | 0,45 |
-| Fautes repérées (rappel) | 58,1 % | 52,0 % | 42,8 % | **75,1 %** | 62,1 % |
-| Sur-correction | 41,9 % | 48,0 % | 57,2 % | **24,9 %** | 37,9 % |
-| Sur-détection | 9,1 % | 2,6 % | **2,5 %** | 26,0 % | 12,8 % |
+| ***Première génération*** | | | | | |
+| Une étape, Gemma 4 | 82,9 % | 0,50 | 58,1 % | 41,9 % | 9,1 % |
+| Une étape, Qwen 3.6 | 87,0 % | 0,56 | 52,0 % | 48,0 % | 2,7 % |
+| Une étape, Qwen 3.8 | 85,4 % | 0,49 | 42,8 % | 57,2 % | **2,5 %** |
+| Deux étapes, Gemma 4 | 70,6 % | 0,37 | 75,1 % | 24,9 % | 26,0 % |
+| Deux étapes, Qwen 3.6 | 79,7 % | 0,45 | 62,1 % | 37,9 % | 12,8 % |
+| ***Approche améliorée (deux étapes)*** | | | | | |
+| Un lecteur, Gemma 4 en 4 bandes | 88,3 % | 0,69 | **86,5 %** | **13,5 %** | 10,0 % |
+| Vote à trois lecteurs | 89,8 % | 0,72 | 81,7 % | 18,3 % | 7,1 % |
+| **Agrégation apprise** | **94,1 %** | **0,83** | 83,6 % | 16,4 % | 2,7 % |
 
-: Dictée 2015, 3 422 copies × 83 items. Référence : deux correcteurs humains, kappa 0,88 {.striped}
+: Dictée 2015, ~3 420 copies × 83 items. Fautes inventées : part des mots justes codés en erreur. Référence : deux correcteurs humains, kappa 0,88 {.striped}
 
 :::{.listeSansPuceNiveau1}
-- [Première génération : meilleur kappa **0,56** (Qwen 3.6, une passe), loin des **0,88** entre humains]{.puceListFleche}
-- [Aucune de ces configurations ne peut se passer d'une relecture humaine : d'où l'approche améliorée présentée plus loin]{.puceListFleche}
+- [Première génération : meilleur kappa **0,56**, loin des **0,88** entre humains]{.puceListFleche}
+- [Approche améliorée : **0,83** avec l'agrégation apprise, qui rate et invente peu de fautes à la fois]{.puceListFleche}
 :::
 
 ::::
@@ -392,14 +329,6 @@ Les résultats
 :::
 
 {{< include _animations/resultats_prevalence.qmd >}}
-
-::: {.notes}
-Khaled. Taux d'erreur par mot (agrégats sur les copies 2015, Gemma 4), recalculés
-comme la figure « prévalence par item » de la page Résultats du site. Survoler un
-point affiche le mot et ses trois taux. Clic 3 : les points glissent de la
-position « une passe » à la position « deux étapes ». Les tirets sont ceux du
-dialogue.
-:::
 
 ## Combien d'élèves en grande difficulté ? {#resultats_survie .backgroundStandard_jaune}
 
@@ -421,7 +350,7 @@ Part de copies qui dépassent chaque seuil d'erreurs, expert contre IA (Gemma 4)
 C'est la courbe qui sert au pilotage : « combien d'élèves font 15, 25 erreurs ou plus ? »
 
 - Expert : **18,0** erreurs en moyenne
-- Une passe : **16,4**, courbe proche de l'expert
+- Une étape : **16,4**, courbe proche de l'expert
 - Deux étapes : **30,4**, presque deux fois trop
 :::
 
@@ -437,13 +366,6 @@ Les résultats
 
 {{< include _animations/resultats_depp.qmd >}}
 
-::: {.notes}
-Khaled. La ligne « expert, nos copies » retrouve la publication à quelques
-dixièmes près : le corpus est bien représentatif. Paradoxe à souligner : le
-meilleur kappa (Qwen 3.6) donne la pire distribution, parce qu'il laisse passer
-beaucoup de fautes.
-:::
-
 ## Aller plus loin : trois lecteurs et un vote {#resultats_vote .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}
@@ -451,20 +373,6 @@ Les résultats
 :::
 
 {{< include _animations/resultats_vote.qmd >}}
-
-::: {.notes}
-Khaled. C'est une version améliorée de l'approche en deux étapes : les deux
-défauts de la première version (décalages d'alignement, lecture trop grossière
-de l'image) sont traités. Huit clics : les lecteurs, leurs transcriptions,
-l'alignement, les codes, le vote, le cas sans majorité, le remplacement du vote
-par la régression logistique, le bilan. Exemple fictif : L2 lit « inquiets »
-(sur-correction), L3 corrige « tombé » en « tombait » et oublie « inquié » ; les
-probabilités affichées sont illustratives. Clic 7 : régression logistique par
-mot (codes des trois lecteurs, formes lues, contexte de la copie), apprise sur
-des copies corrigées, évaluée sur des copies jamais vues : kappa 0,72 → 0,83
-(détail sur la diapo suivante). Changer de codeur ne change rien (écarts de kappa
-≤ 0,01) : tout se joue à la lecture. Source : docs/rapport_vote_et_diagnostic_items.md.
-:::
 
 ## Apprendre à combiner les lecteurs {#resultats_agregation .backgroundStandard_jaune}
 
@@ -480,7 +388,7 @@ que vaut chaque combinaison de lectures**, à partir des copies déjà corrigée
 
 | | Kappa | Fautes ratées | Fautes inventées | Biais |
 |---|--:|--:|--:|--:|
-| Une passe, Qwen 3.6 (1^re^ génération) | 0,56 | 48,0 % | 2,6 % | — |
+| Une étape, Qwen 3.6 (1^re^ génération) | 0,56 | 48,0 % | 2,6 % | — |
 | Un lecteur, Gemma 4 en 4 bandes | 0,69 | 14,4 % | 8,9 % | +2,3 pt |
 | Vote à trois lecteurs | 0,72 | 19,6 % | 6,2 % | −0,3 pt |
 | **Agrégation apprise** | **0,83** | 15,6 % | **2,7 %** | −1,4 pt |
@@ -494,15 +402,6 @@ que vaut chaque combinaison de lectures**, à partir des copies déjà corrigée
 
 ::::
 
-::: {.notes}
-Khaled. Modèle : régression logistique par item, avec les codes des trois
-lecteurs, le contexte de la copie et les formes lues. Validation croisée en 5
-plis par copie. Accord sur « n' » : 79 % → 96 % ; sur « A » : 48 % → 93 %.
-Peu de copies corrigées suffisent : kappa 0,76 avec 50 copies d'apprentissage.
-Le 0,88 humain vient d'un pilote sur 3 copies : pas de double correction sur
-le corpus complet.
-:::
-
 ## L'IA et l'humain, en équipe {#resultats_equipe .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}
@@ -510,18 +409,6 @@ Les résultats
 :::
 
 {{< include _animations/resultats_equipe.qmd >}}
-
-::: {.notes}
-Khaled. On renvoie des MOTS, pas des copies entières : c'est ce qui rend le
-renvoi rentable. Hypothèse : le correcteur humain retrouve le code expert sur
-les mots relus.
-Calcul du vote : on relit les 19 % de mots non unanimes ; il reste les erreurs
-des mots unanimes, 81,1 % × 4,7 % ≈ 3,8 %. L'agrégation apprise donne une
-probabilité par mot : on relit les moins sûrs d'abord, 5,3 % suffisent pour le
-même 3,8 %. Limites : l'humain n'est pas parfait (kappa 0,88 entre correcteurs),
-l'agrégation demande des copies déjà corrigées (~50 suffisent pour l'essentiel),
-le temps réel de relecture d'un mot n'est pas mesuré.
-:::
 
 # Ouverture {#chapitre_ouverture .backgroundTitre_violet}
 
@@ -544,10 +431,6 @@ Ouverture
 :::
 
 ::::
-
-::: {.notes}
-Laura.
-:::
 
 ## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
 
