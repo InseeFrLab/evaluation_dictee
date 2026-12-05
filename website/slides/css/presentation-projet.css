@@ -335,7 +335,7 @@
 /* ---- #resultats_vote ---- */
   /* Même langage visuel que #solution_approches (classes ap-) : copie, trois lecteurs,
      alignement + codage, puis tableau des codes, vote et confiance. Fragments 1 à 7. */
-  .vo-couloir { display: grid; grid-template-columns: 13% 3% 36% 3% 12.5% 3% 1fr;
+  .vo-couloir { display: grid; grid-template-columns: 12% 2.5% 35% 2.5% 11% 2.5% 1fr;
                 grid-template-rows: auto 142px 142px 142px auto; font-size: 26px; line-height: 1.25; position: relative; }
   .vo-lecteur { grid-column: 3; display: flex; align-items: center; gap: 12px; }
   .vo-lecteur .ap-ia { margin: 0; }
@@ -352,11 +352,11 @@
   .vo-algo { margin: 14px 0; }
   .vo-algo svg { width: 70px; height: 70px; }
   .vo-algo .nom { font-size: 27px; } .vo-algo .sous { font-size: 20px; }
-  .vo-algo .tag { font-size: 19px; }
+  .vo-algo .tag { font-size: 17px; }
   .vo-algo .vo-sans-ia { background: #18753C; }
 
   .vo-table { align-self: stretch; margin: 14px 0; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-  .vo-ligne { display: grid; grid-template-columns: 1.6fr repeat(3, .55fr) .8fr 1fr; align-items: center; justify-items: center;
+  .vo-ligne { display: grid; grid-template-columns: 1.4fr repeat(3, .5fr) .8fr 1.2fr; align-items: center; justify-items: center;
               height: 64px; border-radius: 8px; }
   .vo-tete { height: 36px; font-size: 19px; font-weight: 800; color: #000091; }
   .vo-ligne .mot { justify-self: start; padding-left: 8px; font-weight: 700; color: #161616; font-size: 27px; }
@@ -423,3 +423,6 @@
   .eq-message { margin-top: 18px; background: #000091; color: #fff; border-radius: 14px; padding: 14px 24px; font-size: 25px; text-align: center; }
   .eq-message b { color: #fff; }
   .eq-source { font-size: 15px; color: #666; margin-top: 8px; }
+  /* La carte du tableau ne rogne plus rien ; l'étiquette du cas douteux peut passer à la ligne. */
+  .vo-couloir .vo-table { overflow: visible; }
+  .vo-renvoi { align-self: stretch; text-align: center; line-height: 1.25; }
