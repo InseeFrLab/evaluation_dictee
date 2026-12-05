@@ -14,19 +14,23 @@ comme des pages.
 | `contexte_resultats.qmd`     | `generer/contexte.py`         | idem                                     |
 | `contexte_items.qmd`         | `generer/contexte.py`         | idem                                     |
 | `resultats_prevalence.qmd`   | `generer/prevalence.py`       | `generer/prevalence_gemma4_2015.json`    |
+| `resultats_survie.qmd`       | `generer/survie.py`           | `generer/survie_gemma4_2015.json`        |
 
 ```bash
 # depuis la racine du dépôt
 python3 website/slides/_animations/generer/contexte.py
 python3 website/slides/_animations/generer/prevalence.py
+python3 website/slides/_animations/generer/survie.py
 
 # recalculer les taux par mot (lecture des prédictions sur S3), depuis website/
 cd website && uv run python slides/_animations/generer/prevalence_calcul.py gemma4-26b-moe \
     > slides/_animations/generer/prevalence_gemma4_2015.json
+cd website && uv run python slides/_animations/generer/survie_calcul.py gemma4-26b-moe \
+    > slides/_animations/generer/survie_gemma4_2015.json
 ```
 
-Le JSON ne contient que des taux agrégés par mot (83 par approche), comme la figure
-publiée sur la page Résultats du site : aucune donnée par copie. Les chiffres de la
+Les JSON ne contiennent que des agrégats (taux par mot, part de copies par seuil), comme les figures
+publiées sur la page Résultats du site : aucune donnée par copie. Les chiffres de la
 diapo sont figés ; ils ne suivent les nouvelles prédictions que si l'on relance ces
 commandes.
 

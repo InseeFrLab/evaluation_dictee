@@ -493,3 +493,38 @@
   .dp-source { margin-top: 8px; font-size: 15px; color: #666; display: flex; justify-content: space-between; }
   .dp-leg i { display: inline-block; width: 12px; height: 12px; transform: rotate(45deg); margin: 0 6px 0 14px; border-radius: 2px; }
   .dp-leg i.une { background: #6A6AF4; } .dp-leg i.deux { background: #E4794A; }
+
+/* ---- #resultats_survie ---- */
+  /* Courbes de survie qui se dessinent : expert (clic 1), une étape (2), deux étapes (3),
+     puis le seuil de 25 erreurs et ses trois valeurs (4). Couleurs reprises des profils. */
+  .sv { display: grid; grid-template-columns: 1080px 1fr; gap: 30px; align-items: start; margin-top: -10px; }
+  .sv-svg { width: 1080px; height: auto; overflow: visible; }
+  .sv-grille { stroke: #E5E5E5; stroke-width: 1.5; }
+  .sv-base { stroke: #929292; stroke-width: 2; }
+  .sv-gradu { font-size: 21px; fill: #3a3a3a; }
+  .sv-axe { font-size: 24px; fill: #161616; font-weight: 700; }
+  .sv-courbe { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .reveal .sv-courbe.fragment { opacity: 1; visibility: visible; transition: stroke-dashoffset 1.8s ease-in-out; }
+  .reveal .sv-courbe.fragment.visible { stroke-dashoffset: 0; }
+  .sv-courbe.exp { stroke: #161616; stroke-width: 7; }
+  .sv-courbe.une { stroke: #000091; }
+  .sv-courbe.deux { stroke: #E4794A; }
+  .sv-seuil { stroke: #E1000F; stroke-width: 3; stroke-dasharray: 10 8; }
+  .sv-seuil-t { font-size: 22px; font-weight: 800; fill: #E1000F; }
+  .sv-pt circle { stroke: #fff; stroke-width: 4; }
+  .sv-pt text { font-size: 24px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 7px; }
+  .sv-pt.exp circle { fill: #161616; } .sv-pt.exp text { fill: #161616; }
+  .sv-pt.une circle { fill: #000091; } .sv-pt.une text { fill: #000091; }
+  .sv-pt.deux circle { fill: #E4794A; } .sv-pt.deux text { fill: #B34000; }
+  .sv-msgs { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
+  .sv-lecture { font-size: 19px; color: #3a3a3a; margin: 0; }
+  .sv-msg { border-radius: 14px; padding: 14px 18px; font-size: 21px; line-height: 1.35; color: #161616; border-left: 8px solid; background: #F6F6F6; }
+  .sv-msg .t { display: block; font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+  .sv-msg.exp { border-left-color: #161616; }
+  .sv-msg.une { border-left-color: #000091; background: #ECECFE; } .sv-msg.une .t { color: #000091; }
+  .sv-msg.deux { border-left-color: #E4794A; background: #FEE7DC; } .sv-msg.deux .t { color: #B34000; }
+  .sv-msg.cle { border-left-color: #E1000F; background: #fff; box-shadow: 0 4px 16px rgba(0,0,145,.12); }
+  .sv-msg.cle .t { color: #E1000F; }
+  .sv-trio { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; }
+  .sv-trio b { font-size: 32px; text-align: right; }
+  .sv-trio b.exp { color: #161616; } .sv-trio b.une { color: #000091; } .sv-trio b.deux { color: #B34000; }

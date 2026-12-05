@@ -331,27 +331,7 @@ Les résultats
 Les résultats
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-:::: {.columns}
-
-::: {.column width="58%"}
-![](https://inseefrlab.github.io/evaluation_dictee/figures/survie-gemma4-26b-moe.png){height="420"}
-:::
-
-::: {.column width="40%"}
-Part de copies qui dépassent chaque seuil d'erreurs, expert contre IA (Gemma 4).
-
-C'est la courbe qui sert au pilotage : « combien d'élèves font 15, 25 erreurs ou plus ? »
-
-- Expert : **18,0** erreurs en moyenne
-- Une étape : **16,4**, courbe proche de l'expert
-- Deux étapes : **30,4**, presque deux fois trop
-:::
-
-::::
-
-::::
+{{< include _animations/resultats_survie.qmd >}}
 
 ## Un cas d'usage métier : refaire la publication {#resultats_depp .backgroundStandard_jaune}
 
