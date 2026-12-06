@@ -369,7 +369,7 @@ que vaut chaque combinaison de lectures**, à partir des copies déjà corrigée
 | **Agrégation apprise** | **0,83** | 15,6 % | **2,7 %** | −1,4 pt |
 | *Deux correcteurs humains (pilote)* | *0,88* | | | |
 
-: Corpus 2015 complet (~3 400 copies). Agrégation évaluée sur des copies jamais vues à l'apprentissage {.striped}
+: Corpus 2015 complet (3 424 copies). Agrégation apprise : validation croisée en 5 plis par copie, apprise sur ~2 700 copies et évaluée sur les ~700 autres, 5 fois : chaque copie est prédite par un modèle qui ne l'a jamais vue {.striped}
 
 :::{.listeSansPuceNiveau1}
 - [**Sans aucun nouvel appel aux modèles** : on réutilise les lectures déjà faites]{.puceListFleche}
