@@ -106,35 +106,7 @@ Le contexte
 Le contexte
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-:::: {.columns}
-
-::: {.column width="48%"}
-**Une copie « propre »**
-
-*[Exemple à montrer en séance depuis le SSP Cloud]*
-
-Écriture régulière, peu de ratures : la lecture est facile.
-:::
-
-::: {.column width="48%"}
-**Une copie « moins propre »**
-
-*[Exemple à montrer en séance depuis le SSP Cloud]*
-
-Ratures, mots collés ou coupés, lettres ambiguës : la lecture devient un vrai sujet.
-:::
-
-::::
-
-:::{.listeSansPuceNiveau1}
-- [L'élève écrit à la main ; la copie est **scannée** (une image par copie)]{.puceListFleche}
-- [Images **en noir et blanc pur** (1 bit) : aucune nuance de gris, les accents et la ponctuation se confondent parfois avec le bruit]{.puceListFleche}
-- [**Ratures** : on retient l'état final, la version corrigée par l'élève (règle tranchée par la DEPP)]{.puceListFleche}
-:::
-
-::::
+{{< include _animations/contexte_copies.qmd >}}
 
 ## Corriger une dictée, mot par mot {#contexte_codage .backgroundStandard_bleu}
 

@@ -551,3 +551,35 @@
   .sv-msg.agr { border-left-color: #18753C; background: #DFFEE6; } .sv-msg.agr .t { color: #18753C; }
   .sv-trio b.vote { color: #B34000; } .sv-trio b.agr { color: #18753C; }
   .sv-msgs .pv-modele { margin: 0; align-self: flex-start; }
+
+/* ---- #contexte_copies ---- */
+  /* Deux feuilles fictives (aucune vraie copie : données d'élèves mineurs), même phrase. */
+  .cp { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 0; }
+  .cp-col { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .cp-feuille { position: relative; background: #fff; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+                padding: 18px 26px 20px 86px; height: 380px; overflow: hidden;
+                background-image: linear-gradient(90deg, transparent 66px, #f2a5a5 66px 69px, transparent 69px),
+                                  repeating-linear-gradient(#fff 0 63px, #b9c8f5 63px 65px);
+                background-position: 0 0, 0 22px; }
+  .cp-entete { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; font-weight: 800;
+               color: #3a3a3a; letter-spacing: .03em; text-transform: uppercase; height: 66px; }
+  .cp-pointilles { flex: 1; margin: 0 24px; font-weight: 400; text-transform: none; border-bottom: 2px dotted #929292; }
+  .cp-texte { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 33px; color: #1d2a6b; }
+  .cp-texte p { margin: 0; height: 65px; line-height: 58px; white-space: nowrap; }
+  .cp-sale .cp-texte { transform: rotate(-1.2deg); transform-origin: left top; letter-spacing: .02em; }
+  .cp-sale .cp-texte p:nth-child(2) { padding-left: 6px; } .cp-sale .cp-texte p:nth-child(3) { font-size: 31px; }
+  .cp-rature { position: relative; text-decoration: line-through 3px #1d2a6b; }
+  .cp-corr { position: absolute; left: 4px; top: -30px; font-size: 24px; text-decoration: none; display: inline-block; }
+  .cp-amb { display: inline-block; outline: 3px dashed #FC5D00; outline-offset: 2px; border-radius: 6px; }
+  .cp-pale { opacity: .45; }
+  .cp-tache { position: absolute; right: 70px; bottom: 60px; width: 46px; height: 34px; border-radius: 50% 40% 55% 45%; background: #1d2a6b; opacity: .5; }
+  .cp-fictif { position: absolute; right: 14px; bottom: 8px; font-size: 15px; color: #929292; font-style: italic; }
+  .cp-n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%;
+          background: #FC5D00; color: #fff; font: 800 16px/1 Marianne, Arial, sans-serif; font-style: normal; vertical-align: super; margin: 0 2px; }
+  .cp-col figcaption { font-size: 21px; color: #3a3a3a; line-height: 1.35; }
+  .cp-col figcaption b { display: block; font-size: 25px; color: #000091; }
+  .cp-leg { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; row-gap: 4px; font-size: 19px; }
+  .cp-leg .cp-n { vertical-align: middle; margin-left: 10px; } .cp-leg .cp-n:first-child { margin-left: 0; }
+  .cp-infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px; font-size: 20px; color: #3a3a3a; }
+  .cp-infos > div { background: #ECECFE; border-radius: 12px; padding: 10px 16px; line-height: 1.35; }
+  .cp-infos b { color: #000091; }
