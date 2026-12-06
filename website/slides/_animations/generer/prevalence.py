@@ -163,7 +163,8 @@ def main() -> None:
         f"contre {signe(ecart_moyen(mots))} sur les mots.</div>"
     )
     lecture = (
-        '<p class="pv-lecture">Un point = un mot de la dictée (Gemma 4, copies 2015). '
+        '<p class="pv-modele">Modèle : <b>Gemma 4</b> · dictée 2015</p>'
+        '<p class="pv-lecture">Un point = un mot de la dictée. '
         "Au-dessus de la diagonale, l'IA voit plus de fautes que l'expert ; "
         "en dessous, moins.</p>"
     )

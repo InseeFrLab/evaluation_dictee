@@ -317,7 +317,7 @@ Les résultats
 
 {{< include _animations/resultats_profils.qmd >}}
 
-## Quels mots sont difficiles ? {#resultats_prevalence .backgroundStandard_jaune}
+## Quels mots sont difficiles ? L'exemple de Gemma 4 {#resultats_prevalence .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}
 Les résultats
