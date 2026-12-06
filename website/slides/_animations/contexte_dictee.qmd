@@ -1,0 +1,23 @@
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<div class="ex-grille">
+  <div class="ex-texte">
+    <div class="t">Le texte dicté</div>
+    <p>Le soir tombait. Papa et maman, inquiets, se demandaient pourquoi leurs quatre garçons n'étaient pas rentrés.</p>
+    <p>— Les gamins se sont certainement perdus, dit maman. S'ils n'ont pas encore retrouvé leur chemin, nous les verrons arriver très fatigués à la maison.</p>
+    <p>— Pourquoi ne pas téléphoner à Martine ? Elle les a peut-être vus !</p>
+    <p>Aussitôt dit, aussitôt fait ! À ce moment, le chien se mit à aboyer.</p>
+  </div>
+  <div class="ex-cote">
+    <div class="ex-chiffres">
+      <div><b>67</b>mots</div><div><b>16</b>signes de ponctuation</div><div><b>83</b>items codés</div>
+    </div>
+    <div class="fragment fade-up"><b>Le même texte</b>, dicté à l'identique à des élèves de CM2 en <b>1987, 2007, 2015 et 2021</b>.</div>
+    <div class="fragment fade-up"><b>Ce qu'il mesure</b> : l'orthographe des mots usuels et surtout les <b>règles d'accord</b> (sujet-verbe, groupe nominal, participe passé). Pas de difficulté de vocabulaire, mais des chaînes d'accords à tenir tout au long du texte.</div>
+    <div class="fragment fade-up"><b>La finalité</b> : suivre dans le temps le niveau en orthographe des élèves en fin d'école primaire.</div>
+  </div>
+</div>
+```
+
+::::

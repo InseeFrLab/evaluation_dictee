@@ -1,0 +1,33 @@
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<div class="pf-spectre">
+  <span class="pf-bout g">◀ Laisse passer des fautes</span>
+  <div class="pf-axe"><span class="pf-pt une">Une passe</span><span class="pf-pt expert">L'expert</span><span class="pf-pt deux">Deux étapes</span></div>
+  <span class="pf-bout d">Invente des fautes ▶</span>
+</div>
+
+<div class="pf">
+  <div class="pf-carte une">
+    <div class="pf-tete"><span class="pf-nom">Une passe</span><span class="pf-adj">plutôt indulgente</span></div>
+    <div class="pf-sous">Elle valide beaucoup de mots : peu de fautes inventées, d'où le meilleur kappa.</div>
+    <div class="pf-mesure"><span class="pf-lab">Fautes laissées passer</span><div class="pf-piste"><i class="pf-plage a" style="left:69.8%;width:25.5%"></i><span class="pf-val" style="left:95.3%">42 à 57 %</span></div></div>
+    <div class="pf-mesure"><span class="pf-lab">Fautes inventées<small>sur les mots justes</small></span><div class="pf-piste"><i class="pf-plage b" style="left:4.2%;width:11.0%"></i><span class="pf-val" style="left:15.2%">3 à 9 %</span></div></div>
+    <div class="pf-echelle"><span>0 %</span><span>20 %</span><span>40 %</span><span>60 %</span></div>
+    <div class="pf-pourquoi"><b>Pourquoi ?</b> Le modèle voit l'image <u>et</u> le texte attendu : il « lit » le bon mot, même quand l'élève s'est trompé.</div>
+  </div>
+  <div class="pf-carte deux">
+    <div class="pf-tete"><span class="pf-nom">Deux étapes</span><span class="pf-adj">plutôt zélée</span></div>
+    <div class="pf-sous">Elle repère davantage de fautes, mais en signale beaucoup qui n'existent pas.</div>
+    <div class="pf-mesure"><span class="pf-lab">Fautes laissées passer</span><div class="pf-piste"><i class="pf-plage a" style="left:41.5%;width:21.7%"></i><span class="pf-val" style="left:63.2%">25 à 38 %</span></div></div>
+    <div class="pf-mesure"><span class="pf-lab">Fautes inventées<small>sur les mots justes</small></span><div class="pf-piste"><i class="pf-plage b" style="left:21.3%;width:22.0%"></i><span class="pf-val" style="left:43.3%">13 à 26 %</span></div></div>
+    <div class="pf-echelle"><span>0 %</span><span>20 %</span><span>40 %</span><span>60 %</span></div>
+    <div class="pf-pourquoi"><b>Pourquoi ?</b> Une lettre mal lue à l'étape 1 devient une faute à l'étape 2, qui ne voit plus l'image.</div>
+  </div>
+</div>
+
+<div class="pf-message">Les deux erreurs n'ont pas le même coût : <b>c'est à la DEPP d'arbitrer</b>.</div>
+<div class="pf-source">Dictée 2015, 3 422 copies. Plages : de la meilleure à la moins bonne configuration (3 modèles en une passe, 2 en deux étapes), voir le tableau précédent.</div>
+```
+
+::::

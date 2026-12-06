@@ -1,0 +1,21 @@
+::::{.rehausserContenuAvecTitre}
+
+<p class="me-intro">Pour chaque mot, on compare le code de l'IA à celui d'un correcteur expert.</p>
+
+<div class="me-mat">
+  <div></div><div class="tete">L'IA dit « correct »</div><div class="tete">L'IA dit « erreur »</div>
+  <div class="tete lig">L'expert dit « correct »</div>
+  <div class="me-case me-ok fragment" data-fragment-index="1"><span class="t">✓ D'accord</span><span>L'élève a écrit <span class="me-mot">maison</span>, tout le monde valide.</span></div>
+  <div class="me-case me-ko fragment" data-fragment-index="3"><span class="t">✗ Sanctionné à tort</span><span>Un mot bien écrit est compté faux. <span class="s">Sur-détection</span></span></div>
+  <div class="tete lig">L'expert dit « erreur »</div>
+  <div class="me-case me-ko fragment" data-fragment-index="2"><span class="t">✗ Faute manquée</span><span>L'élève a écrit <span class="me-mot">maisson</span>, l'IA lit « maison ». <span class="s">Sous-détection, souvent par sur-correction</span></span></div>
+  <div class="me-case me-ok fragment" data-fragment-index="1"><span class="t">✓ D'accord</span><span>L'élève a écrit <span class="me-mot">inquiés</span>, tout le monde sanctionne.</span></div>
+</div>
+
+<div class="me-kappa fragment" data-fragment-index="4">
+  <div class="t"><b>Le kappa de Cohen</b> : l'accord entre deux correcteurs, une fois retiré celui dû au hasard</div>
+  <div class="me-regle"><div class="me-repere fragment" data-fragment-index="5"><div class="pt"></div><div class="lab">Deux correcteurs humains : 0,88, la barre à atteindre</div></div></div>
+  <div class="me-bornes"><span>0 = hasard</span><span>1 = accord parfait</span></div>
+</div>
+
+::::

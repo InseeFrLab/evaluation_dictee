@@ -1,0 +1,19 @@
+::::{.rehausserContenuAvecTitre}
+
+<div class="in-flux">
+  <div class="in-boite fragment" data-fragment-index="1"><div class="n">1</div><h4>Les copies</h4><p>Copies scannées, texte de la dictée et grille de codage</p><div class="ou">stockées sur S3</div></div>
+  <div class="in-fleche fragment" data-fragment-index="2">→</div>
+  <div class="in-boite ia fragment" data-fragment-index="2"><div class="n">2</div><h4>Le modèle d'IA</h4><p>Lit chaque copie et code chaque mot, en une ou deux étapes</p><div class="ou">llm.lab · vLLM · GPU</div></div>
+  <div class="in-fleche fragment" data-fragment-index="3">→</div>
+  <div class="in-boite fragment" data-fragment-index="3"><div class="n">3</div><h4>La remise en forme</h4><p>Réponse vérifiée, mots recalés s'ils sont scindés ou collés, codes ramenés à <b>1</b> / <b>erreur</b> / <b>0</b></p><div class="ou">post-traitement</div></div>
+  <div class="in-fleche fragment" data-fragment-index="4">→</div>
+  <div class="in-boite fragment" data-fragment-index="4"><div class="n">4</div><h4>Le fichier de prédictions</h4><p>Une ligne par mot et par copie, avec un score de confiance</p><div class="ou">reprise après une panne</div></div>
+  <div class="in-fleche fragment" data-fragment-index="5">→</div>
+  <div class="in-boite fragment" data-fragment-index="5"><div class="n">5</div><h4>L'évaluation</h4><p>Comparaison avec les correcteurs : kappa, erreurs manquées ou inventées</p><div class="ou">site de résultats</div></div>
+</div>
+
+<div class="in-piste fragment" data-fragment-index="6"><div><span class="tige">↑</span><div class="boite"><b>Piste : fine-tuning</b><br>réentraîner un modèle de lecture (LoRA / QLoRA)</div></div></div>
+
+<div class="in-socle fragment" data-fragment-index="7"><b class="t">SSP Cloud</b><span>Tout se passe sur l'infrastructure : aucune copie n'en sort.</span><span class="c">Calcul GPU</span><span class="c">Stockage S3</span><span class="c">Suivi : Langfuse, MLflow</span></div>
+
+::::

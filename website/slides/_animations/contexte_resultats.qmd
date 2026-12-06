@@ -1,0 +1,42 @@
+::::{.rehausserContenuAvecTitre}
+
+```{=html}
+<div class="di-grille">
+  <div class="di-carte">
+    <div class="di-titre">Répartition des élèves selon le nombre d'erreurs</div>
+    <div class="di-sous">en % des élèves, sur 83 items ; chaque clic ajoute une année</div>
+    <div class="di-legende">
+      <span><i style="background:#C3C3FA"></i>1987</span>
+      <span class="fragment" data-fragment-index="1"><i style="background:#8B8BF3"></i>2007</span>
+      <span class="fragment" data-fragment-index="2"><i style="background:#4848D0"></i>2015</span>
+      <span class="fragment" data-fragment-index="3"><i style="background:#000091"></i>2021</span>
+    </div>
+    <div class="di-zone">
+      <div class="di-grid" style="bottom:0.0%"><em>0 %</em></div>
+      <div class="di-grid" style="bottom:25.0%"><em>10 %</em></div>
+      <div class="di-grid" style="bottom:50.0%"><em>20 %</em></div>
+      <div class="di-grid" style="bottom:75.0%"><em>30 %</em></div>
+      <div class="di-grid" style="bottom:100.0%"><em>40 %</em></div>
+      <div class="di-groupes">
+        <div class="di-groupe"><div class="di-barre" style="height:32.2%;background:#C3C3FA" title="1987, 0 à 2 erreurs : 12,9 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:14.5%;background:#8B8BF3" title="2007, 0 à 2 erreurs : 5,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:5.0%;background:#4848D0" title="2015, 0 à 2 erreurs : 2,0 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:4.8%;background:#000091" title="2021, 0 à 2 erreurs : 1,9 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:44.5%;background:#C3C3FA" title="1987, 3 à 5 erreurs : 17,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:24.5%;background:#8B8BF3" title="2007, 3 à 5 erreurs : 9,8 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:14.3%;background:#4848D0" title="2015, 3 à 5 erreurs : 5,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:12.8%;background:#000091" title="2021, 3 à 5 erreurs : 5,1 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:68.5%;background:#C3C3FA" title="1987, 6 à 10 erreurs : 27,4 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:52.5%;background:#8B8BF3" title="2007, 6 à 10 erreurs : 21,0 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:41.8%;background:#4848D0" title="2015, 6 à 10 erreurs : 16,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:37.2%;background:#000091" title="2021, 6 à 10 erreurs : 14,9 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:39.2%;background:#C3C3FA" title="1987, 11 à 14 erreurs : 15,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:44.2%;background:#8B8BF3" title="2007, 11 à 14 erreurs : 17,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:40.5%;background:#4848D0" title="2015, 11 à 14 erreurs : 16,2 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:37.7%;background:#000091" title="2021, 11 à 14 erreurs : 15,1 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:48.2%;background:#C3C3FA" title="1987, 15 à 24 erreurs : 19,3 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:81.2%;background:#8B8BF3" title="2007, 15 à 24 erreurs : 32,5 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:91.8%;background:#4848D0" title="2015, 15 à 24 erreurs : 36,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:88.8%;background:#000091" title="2021, 15 à 24 erreurs : 35,5 % des élèves"></div></div>
+        <div class="di-groupe"><div class="di-barre" style="height:17.2%;background:#C3C3FA" title="1987, 25 et plus erreurs : 6,9 % des élèves"></div><div class="di-barre fragment" data-fragment-index="1" style="height:33.0%;background:#8B8BF3" title="2007, 25 et plus erreurs : 13,2 % des élèves"></div><div class="di-barre fragment" data-fragment-index="2" style="height:56.8%;background:#4848D0" title="2015, 25 et plus erreurs : 22,7 % des élèves"></div><div class="di-barre fragment" data-fragment-index="3" style="height:68.8%;background:#000091" title="2021, 25 et plus erreurs : 27,5 % des élèves"></div></div>
+      </div>
+    </div>
+    <div class="di-axe"><span>0 à 2<small>erreurs</small></span><span>3 à 5<small>erreurs</small></span><span>6 à 10<small>erreurs</small></span><span>11 à 14<small>erreurs</small></span><span>15 à 24<small>erreurs</small></span><span>25 et plus<small>erreurs</small></span></div>
+  </div>
+  <div class="di-tuiles">
+    <div class="di-tuile"><b>10,7</b>erreurs en moyenne en 1987</div>
+    <div class="di-tuile fragment" data-fragment-index="1"><b>14,7</b>erreurs en moyenne en 2007</div>
+    <div class="di-tuile proj fragment" data-fragment-index="2"><b>18,0</b>erreurs en moyenne en 2015 · nos copies</div>
+    <div class="di-tuile fragment" data-fragment-index="3"><b>19,4</b>erreurs en moyenne en 2021</div>
+    <div class="di-choc fragment fade-up" data-fragment-index="4"><b>27,5 %</b>des élèves font 25 erreurs ou plus en 2021, contre 6,9 % en 1987 : quatre fois plus.</div>
+  </div>
+</div>
+<div class="di-source">Source : DEPP, enquête Orthographe 1987, 2007, 2015, 2021, Note d'Information n° 22.37 (décembre 2022), figures 1 et 4. Tranches déduites de la figure 1. Champ : France métropolitaine, élèves de CM2, secteur public.</div>
+```
+
+::::

@@ -1,0 +1,12 @@
+---
+title: "L’IA, un bon correcteur de dictées ? — Présentation du 07/12/2026"
+image: /img/cards/logo_copies_eleves_pile_corrigee.svg
+date: "2026-12-07"
+description: |
+  <b>Description :</b> Contexte de la dictée CM2, approches en une et deux étapes, résultats (kappa, sur/sous-détection, vote et agrégation apprise) et pistes d'ouverture.
+author: Laura Gaimard, Khaled Larbi
+slides:
+  text: Slides
+  url: /slides/presentation-projet.html
+order: 2
+---

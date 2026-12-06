@@ -1,0 +1,420 @@
+---
+title: "L’IA, un bon correcteur de dictées ?"
+subtitle: "Un projet de la DEPP et du SSP Lab de l'Insee, testé sur les dictées d'élèves de CM2"
+author: "Laura Gaimard, Khaled Larbi"
+institute: "SSP Lab (Insee) × DEPP"
+date: today
+date-format: "DD/MM/YYYY"
+description: |
+  Présentation du projet d'évaluation automatique de la dictée : contexte,
+  démarche (une ou deux étapes), infrastructure, premiers résultats et suites.
+
+lang: fr
+
+slide-tone: false
+chalkboard: false
+jump-to-slide: true
+mouse-wheel: false
+transition: slide
+incremental: true      # les puces apparaissent une à une (fragments)
+
+custom-toc: true
+
+format:
+  insee-clair-revealjs:
+    output-file: presentation-projet.html
+    css: css/presentation-projet.css
+
+revealjs-plugins:
+  - pointer
+  - verticator
+  - multimodal
+---
+
+<!--
+Plan et répartition :
+  Introduction, contexte, correction ........ Khaled
+  Solution IA, calendrier, démarche, infra .. Laura
+  Résultats ................................. Khaled
+  Ouverture ................................. Laura
+
+Chiffres repris du site (pages Résultats et Publications DEPP), corpus 2015,
+prompt de référence, 3 422 copies × 83 items. Les mettre à jour si les runs
+changent : ils sont recopiés ici, pas recalculés au rendu.
+Vote à trois lecteurs et agrégation apprise :
+docs/rapport_vote_et_diagnostic_items.md (sections 5 et 9).
+
+Organisation : le corps des diapos animées est dans _animations/<id>.qmd (inclus
+par le shortcode include de Quarto), leurs styles dans css/presentation-projet.css. Quatre de ces
+fichiers sont générés : voir _animations/README.md avant de les modifier.
+
+DONNÉES SENSIBLES : aucune image de copie d'élève dans ce fichier ni dans le
+dépôt (le site est public). Les exemples de copies se montrent depuis le SSP
+Cloud, en séance, ou se remplacent par une copie fictive.
+-->
+
+# Introduction {#chapitre_intro .backgroundTitre_bleu}
+
+## L'IA peut-elle corriger une dictée ? {#intro_question .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Introduction
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+:::{.listeSansPuceNiveau1}
+- [Depuis 1987, la DEPP fait passer **la même dictée** à des élèves de CM2 pour suivre leur niveau en orthographe]{.puceListFleche}
+- [La correction est **entièrement manuelle** : chaque mot est codé par un correcteur]{.puceListFleche}
+- [La question du projet : un modèle d'IA, qui lit l'image de la copie, peut-il **aider** à cette correction ?]{.puceListFleche}
+- [**Aider, pas remplacer** : accélérer le travail des correcteurs, en mesurant rigoureusement la fiabilité avant tout usage]{.puceListFleche}
+:::
+
+
+::::
+
+
+# Le contexte {#chapitre_contexte .backgroundTitre_bleu}
+
+## L'exercice : une même dictée depuis 1987 {#contexte_dictee .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+{{< include _animations/contexte_dictee.qmd >}}
+
+## Toujours plus d'erreurs depuis 1987 {#contexte_resultats .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+{{< include _animations/contexte_resultats.qmd >}}
+
+## Quels mots posent problème ? {#contexte_items .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+{{< include _animations/contexte_items.qmd >}}
+
+## Une dictée sur papier, puis numérisée {#contexte_copies .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+{{< include _animations/contexte_copies.qmd >}}
+
+## Corriger une dictée, mot par mot {#contexte_codage .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+{{< include _animations/contexte_codage.qmd >}}
+
+## La correction aujourd'hui {#contexte_correction .backgroundStandard_bleu}
+
+:::{.enteteAvecTitre}
+Le contexte
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+:::{.listeSansPuceNiveau1}
+- [Une correction faite **par des correcteurs dédiés** au sein de l'enquête : ce ne sont **pas les enseignants** des élèves]{.puceListFleche}
+- [Une saisie item par item dans l'application **AGATE**, **5 à 10 minutes par copie**]{.puceListFleche}
+- [Des milliers de copies par enquête : **3 469** en 2015, **6 793** en 2021]{.puceListFleche}
+- [Même entre experts, le codage n'est pas parfaitement reproductible : **kappa de 0,88** entre deux correcteurs (test pilote, grille simplifiée)]{.puceListFleche}
+:::
+
+::::
+
+# Une solution : l'IA {#chapitre_solution .backgroundTitre_vert}
+
+## La question : l'IA peut-elle aider à corriger ? {#solution_question .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+{{< include _animations/solution_question.qmd >}}
+
+## Où en est le projet ? {#solution_calendrier .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+| Période | Étape | État |
+|---|---|:--:|
+| Juin 2026 | Note de cadrage, premier test automatisé, test pilote manuel (3 copies) | ✅ |
+| Juillet 2026 | Accès aux données, chaîne de traitement, suivi des expériences | ✅ |
+| Août – oct. 2026 | Benchmark du codage sur les 3 469 copies de 2015 : 2 approches, 3 modèles | ✅ |
+| Nov. 2026 | Combinaison de plusieurs modèles, dictée 2021, comparaison aux publications DEPP | ✅ |
+| À venir | Benchmark de la lecture seule (HTR), fine-tuning, production d'écrit | ⏳ |
+
+: Calendrier du projet {.striped}
+
+::::
+
+## Comment fait-on ? En une ou deux étapes {#solution_approches .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+{{< include _animations/solution_approches.qmd >}}
+
+## Le prompt, en une seule étape {#solution_prompt .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+[Envoyé au modèle avec l'image de la copie ; `{{ … }}` est rempli par le programme.]{style="font-size:0.7em"}
+
+::: {style="font-size:0.55em; background:#ECECFE; padding:0.6em 1em; border-radius:6px"}
+Tu fais partie d'un groupe d'expert composé de professeurs et de formateurs pour une évaluation nationale de dictée.<br>
+**Ta tâche :** On te montre l'image manuscrite de la dictée d'un élève de primaire. Tu dois noter chaque item de la dictée à l'aide des éléments définis dans la grille de notation.<br>
+**Règles à respecter impérativement :**<br>
+**1 -** Tu dois noter chaque item de la dictée avec la grille de notation disponible : `{{grille}}`<br>
+**2 -** RÈGLE D'ALIGNEMENT (la plus importante) : tu dois rendre EXACTEMENT un code par item, dans le même ordre, sans en fusionner ni en omettre :<br>
+  **a -** Aligne-toi sur le MOT ATTENDU de chaque item, JAMAIS sur ta propre découpe de l'écriture de l'élève (« re trouver », « nousles »)…<br>
+  **b -** Les apostrophes d'élision sont des items SÉPARÉS du mot qui suit (« n'étaient » = « n' » puis « étaient »)…<br>
+  **c -** AVANT de coder, vérifie pour chaque item que la transcription correspond bien au mot attendu de CE numéro d'item…<br>
+`{{consignes_optionnelles}}` `{{consigne_cot}}`<br>
+Si l'élève a raturé puis réécrit, ignore complètement le texte barré dans ton output.
+:::
+
+L'essentiel du prompt sert à **ne pas se décaler** d'un mot à l'autre : c'était la
+première source d'erreur des premiers essais.
+
+::::
+
+## L'infrastructure {#solution_infra .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+{{< include _animations/solution_infra.qmd >}}
+
+## Comment un modèle « lit » une image {#solution_vlm .backgroundStandard_vert}
+
+:::{.enteteAvecTitre}
+Une solution : l'IA
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+:::: {.columns}
+
+::: {.column width="52%"}
+**Un modèle multimodal (VLM)**
+
+:::{.listeSansPuceNiveau1}
+- [L'image est découpée en petits carrés (*patches*)]{.puceListFleche}
+- [Un encodeur visuel transforme chaque carré en vecteur, comme un « mot » d'image]{.puceListFleche}
+- [Le modèle de langue lit ces « mots d'image » avec le texte du prompt, et écrit sa réponse mot à mot]{.puceListFleche}
+- [Conséquence : il **lit** et **devine** à la fois ; il a tendance à corriger silencieusement ce qu'il lit]{.puceListFleche}
+:::
+:::
+
+::: {.column width="44%"}
+**Les modèles testés**
+
+| Modèle | Taille |
+|---|--:|
+| Gemma 4 (MoE) | 26 Md |
+| Qwen 3.6 (MoE) | 35 Md |
+| Qwen 3.8 | 27 Md |
+
+: Modèles ouverts servis sur llm.lab {.striped}
+
+MoE : seule une partie du modèle est activée pour chaque mot, ce qui le rend plus rapide.
+:::
+
+::::
+
+::::
+
+# Les résultats {#chapitre_resultats .backgroundTitre_jaune}
+
+## Comment juger le correcteur IA ? {#resultats_mesure .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_mesure.qmd >}}
+
+## Les principaux résultats : une étape et deux étapes{#resultats_synthese .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+| | Accord brut | **Kappa** | Fautes repérées | Fautes laissées passer | Fautes inventées |
+|---|--:|--:|--:|--:|--:|
+| Une étape, Gemma 4 | 82,9 % | 0,50 | 58,1 % | 41,9 % | 9,1 % |
+| Une étape, Qwen 3.6 | **87,0 %** | **0,56** | 52,0 % | 48,0 % | 2,7 % |
+| Une étape, Qwen 3.8 | 85,4 % | 0,49 | 42,8 % | 57,2 % | **2,5 %** |
+| Deux étapes, Gemma 4 | 70,6 % | 0,37 | **75,1 %** | **24,9 %** | 26,0 % |
+| Deux étapes, Qwen 3.6 | 79,7 % | 0,45 | 62,1 % | 37,9 % | 12,8 % |
+
+: Dictée 2015, 3 422 copies × 83 items. Fautes inventées : part des mots justes codés en erreur. Référence : deux correcteurs humains, kappa 0,88 {.striped}
+
+:::{.listeSansPuceNiveau1}
+- [Première génération : meilleur kappa **0,56** (Qwen 3.6, une étape), loin des **0,88** entre humains]{.puceListFleche}
+- [Aucune de ces configurations ne peut se passer d'une relecture humaine : d'où l'approche améliorée présentée plus loin]{.puceListFleche}
+:::
+
+::::
+
+## Deux profils d'erreur {#resultats_profils .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_profils.qmd >}}
+
+## Quels mots sont difficiles ? L'exemple de Gemma 4 {#resultats_prevalence .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_prevalence.qmd >}}
+
+## Combien d'élèves en grande difficulté ? {#resultats_survie .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_survie.qmd >}}
+
+## Un cas d'usage métier : refaire la publication {#resultats_depp .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_depp.qmd >}}
+
+## Aller plus loin : trois lecteurs et un vote {#resultats_vote .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_vote.qmd >}}
+
+## Apprendre à combiner les lecteurs {#resultats_agregation .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+Le vote traite tous les mots pareil. Or un « 9 » venu d'une lecture « m' » sur
+« n' » est presque toujours faux. **Un modèle statistique apprend, mot par mot, ce
+que vaut chaque combinaison de lectures**, à partir des copies déjà corrigées.
+
+| | Kappa | Fautes ratées | Fautes inventées | Biais |
+|---|--:|--:|--:|--:|
+| Une étape, Qwen 3.6 (1^re^ génération) | 0,56 | 48,0 % | 2,6 % | — |
+| Un lecteur, Gemma 4 en 4 bandes | 0,69 | 14,4 % | 8,9 % | +2,3 pt |
+| Vote à trois lecteurs | 0,72 | 19,6 % | 6,2 % | −0,3 pt |
+| **Agrégation apprise** | **0,83** | 15,6 % | **2,7 %** | −1,4 pt |
+| *Deux correcteurs humains (pilote)* | *0,88* | | | |
+
+: Corpus 2015 complet (3 424 copies). Agrégation apprise : validation croisée en 5 plis par copie, apprise sur ~2 700 copies et évaluée sur les ~700 autres, 5 fois : chaque copie est prédite par un modèle qui ne l'a jamais vue {.striped}
+
+:::{.listeSansPuceNiveau1}
+- [**Sans aucun nouvel appel aux modèles** : on réutilise les lectures déjà faites]{.puceListFleche}
+:::
+
+::::
+
+## Quels mots sont difficiles ? Avec plusieurs modèles combinés {#resultats_prevalence_combinaison .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_prevalence_combinaison.qmd >}}
+
+## Combien d'élèves en grande difficulté ? Avec plusieurs modèles combinés {#resultats_survie_combinaison .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_survie_combinaison.qmd >}}
+
+## L'IA et l'humain, en équipe {#resultats_equipe .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_equipe.qmd >}}
+
+# Ouverture {#chapitre_ouverture .backgroundTitre_violet}
+
+## Et maintenant ? {#ouverture_pistes .backgroundStandard_violet}
+
+:::{.enteteAvecTitre}
+Ouverture
+:::
+
+::::{.rehausserContenuAvecTitre}
+
+:::{.listeSansPuceNiveau1}
+- [**Dictée 2025** : réutiliser le modèle appris sur 2015 et 2021, contrôlé sur un petit échantillon corrigé à la main]{.puceListFleche}
+- [**Une règle à trancher** : accepter « À » pour « A ce moment » (l'expert l'accepte déjà, la grille non)]{.puceListFleche}
+- [**Spécialiser un modèle** (*fine-tuning*) sur les copies déjà corrigées, avec l'expertise de **TEKLIA** en lecture d'écriture manuscrite]{.puceListFleche}
+- [**D'autres modèles**, et de plus grande taille (Qwen2.5-VL 72B…)]{.puceListFleche}
+- [**Distinguer les types d'erreur** : lexicale ou grammaticale (grille complète)]{.puceListFleche}
+- [**De meilleures images** : les scans actuels sont en noir et blanc pur (1 bit), sans nuance de gris ; accents et ponctuation en souffrent. Existe-t-il des scans en niveaux de gris en amont ?]{.puceListFleche}
+- [**Et la production d'écrit ?** 15 027 élèves en 2024, sans texte de référence, 5 à 13 critères selon le niveau]{.puceListFleche}
+:::
+
+::::
+
+## {#pageDeFin data-menu-title="Page finale" .unnumbered .backgroundPageFinale}
+
+:::: {.columns .coordonneesFinales}
+
+::: {.column .gauche .coordonnees .nonincremental width=30%}
+- Khaled Larbi
+- [SSP Lab]{.ligneBlancheApres}
+- [Insee]{.ligneBlancheApres}
+:::
+
+::: {.column .coordonnees .milieu .nonincremental width=30%}
+- Laura Gaimard
+- [SSP Lab]{.ligneBlancheApres}
+- [Insee]{.ligneBlancheApres}
+- laura.gaimard@insee.fr
+:::
+
+::: {.column .coordonnees .droite .nonincremental width=30%}
+- [Le site du projet]{.ligneBlancheApres}
+- [inseefrlab.github.io/evaluation_dictee](https://inseefrlab.github.io/evaluation_dictee)
+:::
+
+::::
