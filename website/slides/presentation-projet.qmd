@@ -377,6 +377,22 @@ que vaut chaque combinaison de lectures**, à partir des copies déjà corrigée
 
 ::::
 
+## Quels mots sont difficiles ? Avec plusieurs modèles combinés {#resultats_prevalence_combinaison .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_prevalence_combinaison.qmd >}}
+
+## Combien d'élèves en grande difficulté ? Avec plusieurs modèles combinés {#resultats_survie_combinaison .backgroundStandard_jaune}
+
+:::{.enteteAvecTitre}
+Les résultats
+:::
+
+{{< include _animations/resultats_survie_combinaison.qmd >}}
+
 ## L'IA et l'humain, en équipe {#resultats_equipe .backgroundStandard_jaune}
 
 :::{.enteteAvecTitre}

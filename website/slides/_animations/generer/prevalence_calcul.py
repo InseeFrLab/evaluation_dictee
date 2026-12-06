@@ -20,13 +20,19 @@ from scipy import stats as scistats  # noqa: E402
 modele = sys.argv[1] if len(sys.argv) > 1 else A.MODELE_REFERENCE
 _, MOTS, RANGS = A.charger_grille()
 vues = {v.cle: v for v in A.vues_possibles()}
-cle = next(
-    c
-    for c, v in vues.items()
-    if v.mode == "annees" and v.modele == modele and v.configs[0][1] == A.PROMPT_REFERENCE
+# Argument : un modèle (vue « années », prompt de référence) ou une clé de vue complète,
+# par exemple « prompts|qwen3-8-27b|2015|vote|vote-logit-formes » (vote et agrégation).
+cle = (
+    modele
+    if "|" in modele
+    else next(
+        c
+        for c, v in vues.items()
+        if v.mode == "annees" and v.modele == modele and v.configs[0][1] == A.PROMPT_REFERENCE
+    )
 )
 sortie = {}
-for r in A.runs_de_vue(vues[cle]).values():
+for r in [r for r in A.runs_de_vue(vues[cle]).values() if "2015" in r.label]:
     prev = A.prevalence_par_item(r.df, MOTS, RANGS)
     x, y = prev["pct_expert"].values, prev["pct_modele"].values
     sortie[r.label] = {

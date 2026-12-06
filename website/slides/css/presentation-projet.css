@@ -530,3 +530,24 @@
   .sv-trio b.exp { color: #161616; } .sv-trio b.une { color: #000091; } .sv-trio b.deux { color: #B34000; }
   .pv-modele { margin: 0; align-self: flex-start; background: #000091; color: #fff; border-radius: 18px; padding: 4px 16px; font-size: 21px; }
   .pv-modele b { color: #fff; }
+
+/* ---- #resultats_prevalence_combinaison ---- */
+  /* Même nuage que #resultats_prevalence ; clic 2 : fautes inventées (orange) et manquées
+     (rouge) du vote ; clic 3 : les points glissent vers l'agrégation apprise et ces mots
+     passent en vert, étiquettes conservées. */
+  .l-invente { fill: #B34000; }
+  .pv:has(.pv-m2.visible) .pv-pt.invente circle { fill: #E4794A; fill-opacity: 1; }
+  .pv:has(.pv-m2.visible) .pv-pt.invente .l-invente { opacity: 1; }
+  .pv.pv-suivi:has(.pv-m3.visible) .pv-pt:is(.manque, .invente) circle { fill: #18753C; fill-opacity: 1; }
+  .pv.pv-suivi:has(.pv-m3.visible) .pv-pt:is(.manque, .invente) .pv-lab { opacity: 1; fill: #18753C; }
+  .pv-msg.pv-ok { background: #DFFEE6; border-left-color: #18753C; } .pv-msg.pv-ok .t { color: #18753C; }
+
+/* ---- #resultats_survie_combinaison ---- */
+  .sv-courbe.vote { stroke: #E4794A; }
+  .sv-courbe.agr { stroke: #18753C; }
+  .sv-pt.vote circle { fill: #E4794A; } .sv-pt.vote text { fill: #B34000; }
+  .sv-pt.agr circle { fill: #18753C; } .sv-pt.agr text { fill: #18753C; }
+  .sv-msg.vote { border-left-color: #E4794A; background: #FEE7DC; } .sv-msg.vote .t { color: #B34000; }
+  .sv-msg.agr { border-left-color: #18753C; background: #DFFEE6; } .sv-msg.agr .t { color: #18753C; }
+  .sv-trio b.vote { color: #B34000; } .sv-trio b.agr { color: #18753C; }
+  .sv-msgs .pv-modele { margin: 0; align-self: flex-start; }

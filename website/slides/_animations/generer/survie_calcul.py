@@ -19,10 +19,16 @@ import _analyse as A  # noqa: E402, N812
 
 modele = sys.argv[1] if len(sys.argv) > 1 else A.MODELE_REFERENCE
 vues = {v.cle: v for v in A.vues_possibles()}
-cle = next(
-    c
-    for c, v in vues.items()
-    if v.mode == "annees" and v.modele == modele and v.configs[0][1] == A.PROMPT_REFERENCE
+# Argument : un modèle (vue « années », prompt de référence) ou une clé de vue complète,
+# par exemple « prompts|qwen3-8-27b|2015|vote|vote-logit-formes » (vote et agrégation).
+cle = (
+    modele
+    if "|" in modele
+    else next(
+        c
+        for c, v in vues.items()
+        if v.mode == "annees" and v.modele == modele and v.configs[0][1] == A.PROMPT_REFERENCE
+    )
 )
 runs = [r for r in A.runs_de_vue(vues[cle]).values() if "2015" in r.label]
 SEUILS = range(0, 61)

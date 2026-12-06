@@ -15,18 +15,27 @@ comme des pages.
 | `contexte_items.qmd`         | `generer/contexte.py`         | idem                                     |
 | `resultats_prevalence.qmd`   | `generer/prevalence.py`       | `generer/prevalence_gemma4_2015.json`    |
 | `resultats_survie.qmd`       | `generer/survie.py`           | `generer/survie_gemma4_2015.json`        |
+| `resultats_prevalence_combinaison.qmd` | `generer/prevalence_combinaison.py` | `generer/prevalence_vote_2015.json` |
+| `resultats_survie_combinaison.qmd`     | `generer/survie_combinaison.py`     | `generer/survie_vote_2015.json`     |
 
 ```bash
 # depuis la racine du dépôt
 python3 website/slides/_animations/generer/contexte.py
 python3 website/slides/_animations/generer/prevalence.py
 python3 website/slides/_animations/generer/survie.py
+python3 website/slides/_animations/generer/prevalence_combinaison.py
+python3 website/slides/_animations/generer/survie_combinaison.py
 
 # recalculer les taux par mot (lecture des prédictions sur S3), depuis website/
 cd website && uv run python slides/_animations/generer/prevalence_calcul.py gemma4-26b-moe \
     > slides/_animations/generer/prevalence_gemma4_2015.json
 cd website && uv run python slides/_animations/generer/survie_calcul.py gemma4-26b-moe \
     > slides/_animations/generer/survie_gemma4_2015.json
+# plusieurs modèles combinés (vote, agrégation apprise) : une clé de vue au lieu du modèle
+cd website && uv run python slides/_animations/generer/prevalence_calcul.py \
+    "prompts|qwen3-8-27b|2015|vote|vote-logit-formes" > slides/_animations/generer/prevalence_vote_2015.json
+cd website && uv run python slides/_animations/generer/survie_calcul.py \
+    "prompts|qwen3-8-27b|2015|vote|vote-logit-formes" > slides/_animations/generer/survie_vote_2015.json
 ```
 
 Les JSON ne contiennent que des agrégats (taux par mot, part de copies par seuil), comme les figures
