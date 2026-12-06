@@ -22,6 +22,7 @@
       <div class="cp-texte">
         <p>Le soi<span class="cp-amb">r</span><i class="cp-n">1</i> <span class="cp-rature">tombé<span class="cp-corr">tombait</span></span><i class="cp-n">2</i>. Papaet<i class="cp-n">3</i> maman,</p>
         <p>in quiets, se deman-<i class="cp-n">4</i></p>
+        <p class="cp-saut"><i class="cp-n">7</i></p>
         <p>daient pourquoi leurs quatre garçons</p>
         <p><span class="cp-amb">m'</span><i class="cp-n">5</i>étaient pas rentr<span class="cp-pale">é</span>s<i class="cp-n">6</i>.</p>
       </div>
@@ -29,7 +30,7 @@
       <span class="cp-fictif">copie fictive</span>
     </div>
     <figcaption><b>Une copie « moins propre »</b>
-      <span class="cp-leg"><i class="cp-n">1</i>soir ou soin ?<i class="cp-n">2</i>rature : on lit l'état final<i class="cp-n">3</i>mots collés<i class="cp-n">4</i>mot coupé en fin de ligne<i class="cp-n">5</i>n' ou m' ?<i class="cp-n">6</i>accent à peine visible</span>
+      <span class="cp-leg"><i class="cp-n">1</i>soir ou soin ?<i class="cp-n">2</i>rature : on lit l'état final<i class="cp-n">3</i>mots collés<i class="cp-n">4</i>mot coupé en fin de ligne<i class="cp-n">5</i>n' ou m' ?<i class="cp-n">6</i>accent à peine visible<i class="cp-n">7</i>ligne sautée</span>
     </figcaption>
   </figure>
 </div>
