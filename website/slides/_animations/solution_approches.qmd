@@ -13,7 +13,7 @@
   <div class="ap-ia ap-grand fragment" data-fragment-index="1" style="grid-column:3 / span 5;grid-row:2">
     <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="16" y="16" width="32" height="32" rx="5"/><rect x="25" y="25" width="14" height="14" rx="2" fill="#6A6AF4" stroke="none"/><path d="M24 16V8M32 16V8M40 16V8M24 56v-8M32 56v-8M40 56v-8M16 24H8M16 32H8M16 40H8M56 24h-8M56 32h-8M56 40h-8"/></svg>
     <div class="nom">Un seul modèle d'IA</div>
-    <div class="sous">regarde l'image, lit le texte attendu et code chaque mot, en un seul appel</div>
+    <div class="sous">regarde l'image, lit le texte attendu et code chaque item, en un seul appel</div>
   </div>
   <div class="ap-fleche fragment" data-fragment-index="2" style="grid-column:8;grid-row:2"><b></b><b></b></div>
   <div class="ap-carte ap-codes fragment" data-fragment-index="2" style="grid-column:9;grid-row:2">

@@ -186,6 +186,12 @@
   .ia-bandeau .chiffre { background: #000091; color: #fff; }
   .ia-bandeau .chiffre b { color: #fff; font-size: 40px; display: block; line-height: 1.1; }
 
+/* ---- #solution_calendrier ---- */
+  /* largeurs fixées dans le .qmd (tbl-colwidths) : la colonne Étape prend la place, le tableau tient sur la diapo */
+  #solution_calendrier table { font-size: 0.82em; width: 100%; }
+  #solution_calendrier table td, #solution_calendrier table th { padding: 0.45em 0.6em; vertical-align: middle; }
+  #solution_calendrier table td:first-child { font-weight: 700; color: #000091; white-space: nowrap; }
+
 /* ---- #solution_approches ---- */
   /* Deux couloirs alignés sur la même grille : en haut une passe (une seule grande boîte IA),
      en bas deux étapes (lecture, transcription, codage). Étapes = fragments 1 à 9. */
@@ -282,21 +288,32 @@
   .in-piste .tige { font-size: 40px; color: #6A6AF4; line-height: 1.1; }
   .in-piste .boite { border: 3px dashed #6A6AF4; border-radius: 14px; padding: 10px 16px; font-size: 20px; color: #161616; text-align: center; background: #F5F5FE; }
   .in-piste .boite b { color: #000091; }
-  /* suivi des expériences, sous les étapes 3 à 5 */
-  .in-piste > .in-suivi { grid-column: 5 / 10; display: flex; flex-direction: column; align-items: center; }
-  .in-suivi .tige { font-size: 40px; color: #FC5D00; line-height: 1.1; }
+  /* suivi des modèles d'IA : relié aux seules étapes 2 (appels au modèle) et 5 (métriques des runs) */
+  .in-piste > .in-suivi { grid-column: 5 / 10; display: flex; flex-direction: column; align-items: stretch; margin-top: 10px; }
   .in-suivi .boite { text-align: left; border: 3px dashed #FC5D00; border-radius: 14px; padding: 10px 18px; background: #FFF4EC; font-size: 19px; color: #161616; }
-  .in-suivi .t { font-weight: 800; color: #161616; font-size: 20px; margin-bottom: 6px; text-align: center; }
+  .in-suivi .t { font-weight: 800; color: #161616; font-size: 20px; margin-bottom: 4px; }
+  .in-suivi .bench { margin-left: 10px; font-size: 15px; font-weight: 700; color: #FC5D00; background: #fff;
+                     border: 2px solid #FC5D00; border-radius: 12px; padding: 1px 10px; vertical-align: middle; }
   .in-suivi .outil { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
   .in-suivi .outil img { height: 32px; width: 32px; margin: 0; flex: none; }
   .in-suivi .outil b { color: #000091; }
+  .in-suivi .hors { margin-top: 8px; font-size: 16px; font-style: italic; color: #555; }
+  .in-suivi .pastille { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+                        background: #FC5D00; color: #fff; font-style: normal; font-weight: 800; font-size: 15px; vertical-align: middle; }
+  .in-suivi .pastille.gris { background: #929292; }
+  /* étiquette « tracé » sur les étapes 2 et 5, qui apparaît avec l'encadré de suivi */
+  .in-boite.trace { position: relative; }
+  .in-trace { position: absolute; top: -17px; right: 12px; display: flex; align-items: center; gap: 6px;
+              background: #FC5D00; color: #fff; font-size: 16px; font-weight: 800; border-radius: 14px; padding: 2px 12px 2px 6px; }
+  .in-trace img { height: 20px; width: 20px; margin: 0; background: #fff; border-radius: 50%; padding: 2px; }
+  .reveal .in-boite.trace:has(.in-trace.visible) { box-shadow: 0 0 0 4px #FC5D00; }
   .in-socle { margin-top: 22px; border: 3px dashed #18753C; border-radius: 16px; padding: 14px 26px; display: flex; align-items: center; gap: 24px; font-size: 22px; color: #161616; }
   .in-socle b.t { color: #18753C; font-size: 26px; white-space: nowrap; }
   .in-socle span.c { background: #DFFEE6; border-radius: 8px; padding: 6px 14px; white-space: nowrap; }
 
 /* ---- #solution_vlm ---- */
   /* Chaîne de cinq briques (fragments 1 à 5), le prompt qui entre dans le LLM (4),
-     puis la mise en garde et les modèles testés (6, 7). Orange = mot d'image, blanc/gris = mot du prompt. */
+     puis la mise en garde et les modèles testés (6, 7). Orange = token visuel, blanc/gris = token de texte. */
   .vl-titre { font-size: 30px; font-weight: 800; color: #000091; margin: 4px 0 12px; }
   .vl-titre small { font-weight: 400; font-style: italic; color: #3a3a9a; font-size: 23px; margin-left: 14px; }
   .vl-flux { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1.12fr 50px 1fr; align-items: stretch; }
@@ -337,11 +354,12 @@
   .vl-jetons i { width: 24px; height: 24px; }
   i.img { background: #FC5D00; }
   i.txt { background: #fff; border-radius: 5px !important; box-shadow: inset 0 0 0 2px #929292; }
-  .vl-sortie { flex-direction: column; gap: 6px; }
-  .vl-sortie > div { display: flex; align-items: center; gap: 10px; font-size: 19px; }
+  .vl-sortie { flex-direction: column; gap: 3px; }
+  .vl-sortie > div { display: flex; align-items: center; gap: 10px; font-size: 18px; line-height: 1; }
   .vl-sortie span { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #1d2a6b; min-width: 64px; }
   .vl-sortie span.faux { color: #E1000F; }
-  .vl-sortie b { width: 28px; height: 28px; border-radius: 50%; background: #18753C; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .vl-sortie span.ponct { font-weight: 800; font-size: 22px; }
+  .vl-sortie b { width: 22px; height: 22px; border-radius: 50%; background: #18753C; color: #fff; font-size: 14px; display: flex; align-items: center; justify-content: center; }
   .vl-sortie b.x { background: #E1000F; }
 
   /* le prompt, sous le bloc LLM */
@@ -359,9 +377,11 @@
                        font-size: 23px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,145,.10); }
   .vl-legende .moins > b { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: #E1000F; color: #fff;
                            align-items: center; justify-content: center; margin-right: 10px; font-size: 20px; }
-  .vl-legende .cle { display: flex; gap: 26px; font-size: 18px; color: #3a3a3a; padding-left: 6px; }
+  .vl-legende .cle { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 18px; color: #3a3a3a; padding-left: 6px; }
   .vl-legende .cle span { display: inline-flex; align-items: center; gap: 8px; }
   .vl-legende .cle i { width: 18px; height: 18px; }
+  .vl-legende .cle .def { font-style: italic; color: #555; }
+  .vl-boite p b { color: inherit; }
   .vl-modeles { background: #ECECFE; border-radius: 12px; padding: 12px 18px; }
   .vl-modeles .t { font-size: 23px; font-weight: 800; color: #000091; margin-bottom: 10px; }
   .vl-modeles .t small { font-weight: 400; font-size: 17px; color: #3a3a3a; margin-left: 8px; }

@@ -34,7 +34,7 @@
   <div class="ia-fleche ia-f3 fragment" data-fragment-index="4"><b></b><b></b><b></b></div>
 
   <div class="ia-carte ia-sortie fragment" data-fragment-index="4">
-    <div class="ia-titre">Un code par mot <small>et une confiance</small></div>
+    <div class="ia-titre">Un code par item <small>et une confiance</small></div>
     <div class="ia-entete"><span>attendu</span><span>écrit</span><span>code</span><span>confiance</span></div>
     <div class="ia-ligne" style="--i:0;--c:97%"><span>Le</span><span class="ecrit">Le</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>
     <div class="ia-ligne" style="--i:1;--c:96%"><span>soir</span><span class="ecrit">soir</span><span class="ia-badge c1">1</span><span class="ia-barre"></span></div>

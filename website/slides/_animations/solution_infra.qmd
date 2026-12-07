@@ -3,13 +3,13 @@
 <div class="in-flux">
   <div class="in-boite fragment" data-fragment-index="1"><div class="n">1</div><h4>Les copies</h4><p>Copies scannées, texte de la dictée et grille de codage</p><div class="ou">stockées sur S3</div></div>
   <div class="in-fleche fragment" data-fragment-index="2">→</div>
-  <div class="in-boite ia fragment" data-fragment-index="2"><div class="n">2</div><h4>Le modèle d'IA</h4><p>Lit chaque copie et code chaque mot, en une ou deux étapes</p><div class="ou">llm.lab · vLLM · GPU</div></div>
+  <div class="in-boite ia trace fragment" data-fragment-index="2"><div class="in-trace fragment" data-fragment-index="7"><img src="img/logos/langfuse.svg" alt="">tracé</div><div class="n">2</div><h4>Le modèle d'IA</h4><p>Lit chaque copie et code chaque item, en une ou deux étapes</p><div class="ou">llm.lab · vLLM · GPU</div></div>
   <div class="in-fleche fragment" data-fragment-index="3">→</div>
-  <div class="in-boite fragment" data-fragment-index="3"><div class="n">3</div><h4>La remise en forme</h4><p>Réponse vérifiée, mots recalés s'ils sont scindés ou collés, codes ramenés à <b>1</b> / <b>erreur</b> / <b>0</b></p><div class="ou">post-traitement</div></div>
+  <div class="in-boite fragment" data-fragment-index="3"><div class="n">3</div><h4>La remise en forme</h4><p>Réponse vérifiée, items recalés s'ils sont scindés ou collés, codes ramenés à <b>1</b> / <b>erreur</b> / <b>0</b></p><div class="ou">post-traitement</div></div>
   <div class="in-fleche fragment" data-fragment-index="4">→</div>
-  <div class="in-boite fragment" data-fragment-index="4"><div class="n">4</div><h4>Le fichier de prédictions</h4><p>Une ligne par mot et par copie, avec un score de confiance</p><div class="ou">reprise après une panne</div></div>
+  <div class="in-boite fragment" data-fragment-index="4"><div class="n">4</div><h4>Le fichier de prédictions</h4><p>Une ligne par item et par copie, avec un score de confiance</p><div class="ou">reprise après une panne</div></div>
   <div class="in-fleche fragment" data-fragment-index="5">→</div>
-  <div class="in-boite fragment" data-fragment-index="5"><div class="n">5</div><h4>L'évaluation</h4><p>Comparaison avec les correcteurs : kappa, erreurs manquées ou inventées</p><div class="ou">site de résultats</div></div>
+  <div class="in-boite trace fragment" data-fragment-index="5"><div class="in-trace fragment" data-fragment-index="7"><img src="img/logos/langfuse.svg" alt="">tracé</div><div class="n">5</div><h4>L'évaluation</h4><p>Comparaison avec les correcteurs : kappa, erreurs manquées ou inventées</p><div class="ou">site de résultats</div></div>
 </div>
 
 <div class="in-lieux">
@@ -21,9 +21,10 @@
 </div>
 
 <div class="in-piste"><div class="fragment" data-fragment-index="6"><span class="tige">↑</span><div class="boite"><b>Piste : fine-tuning</b><br>réentraîner un modèle de lecture (LoRA / QLoRA)<div class="lieu"><img src="img/logos/vscode.svg" alt="Logo VS Code"><span>un <b>VS Code avec GPU</b>, sur le <b>SSP Cloud</b></span></div></div></div>
-<div class="in-suivi fragment" data-fragment-index="7"><span class="tige">↑</span><div class="boite"><div class="t">Suivi et traçabilité</div>
-<div class="outil"><img src="img/logos/langfuse.svg" alt="Logo Langfuse"><span><b>Langfuse</b> : versions des prompts, une trace par copie (entrée, sortie, score)</span></div>
-<div class="outil"><img src="img/logos/mlflow.svg" alt="Logo MLflow"><span><b>MLflow</b> : courbes d'entraînement du fine-tuning</span></div>
+<div class="in-suivi fragment" data-fragment-index="7"><div class="boite"><div class="t">Suivi et traçabilité des modèles d'IA <span class="bench">benchmark en cours</span></div>
+<div class="outil"><img src="img/logos/langfuse.svg" alt="Logo Langfuse"><span><b>Langfuse</b> : versions des prompts, entrées et sorties de chaque appel au modèle <i class="pastille">2</i>, métriques des runs <i class="pastille">5</i></span></div>
+<div class="outil"><img src="img/logos/mlflow.svg" alt="Logo MLflow"><span><b>MLflow</b> : métriques des runs de fine-tuning</span></div>
+<div class="hors">Pour le moment, les deux outils sont comparés entre eux. Les étapes sans IA (<i class="pastille gris">3</i> <i class="pastille gris">4</i>) ne sont pas tracées.</div>
 </div></div></div>
 
 <div class="in-socle fragment" data-fragment-index="8"><b class="t">SSP Cloud</b><span>Tout se passe sur l'infrastructure : aucune copie n'en sort.</span><span class="c">Calcul GPU</span><span class="c">Stockage S3</span></div>

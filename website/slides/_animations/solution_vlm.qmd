@@ -1,7 +1,7 @@
 ::::{.rehausserContenuAvecTitre}
 
 ```{=html}
-<div class="vl-titre">Un modèle multimodal (VLM) <small>de l'image de la copie au code de chaque mot, en cinq briques</small></div>
+<div class="vl-titre">Un modèle multimodal (VLM) <small>de l'image de la copie au code de chaque item (mot ou signe de ponctuation), en cinq briques</small></div>
 
 <div class="vl-flux">
   <div class="vl-boite fragment" data-fragment-index="1">
@@ -21,15 +21,15 @@
   <div class="vl-boite fragment" data-fragment-index="3">
     <div class="vl-haut"><div class="n">3</div><h4>Projection</h4></div>
     <div class="vl-visuel vl-jetons"><i class="img"></i><i class="img"></i><i class="img"></i><i class="img"></i><i class="img"></i></div>
-    <p>Ces vecteurs sont traduits dans la langue du LLM : des « mots d'image »</p>
+    <p>Projette ces vecteurs dans l'espace du LLM : ils deviennent des <b>tokens visuels</b></p>
     <div class="ou">petit réseau adaptateur</div>
   </div>
   <div class="vl-fleche fragment" data-fragment-index="4"><b></b><b></b></div>
   <div class="vl-boite ia fragment" data-fragment-index="4">
-    <div class="vl-haut"><div class="n">4</div><h4>Modèle de langue</h4></div>
+    <div class="vl-haut"><div class="n">4</div><h4>LLM</h4></div>
     <div class="vl-visuel vl-jetons"><i class="img"></i><i class="img"></i><i class="img"></i><i class="txt"></i><i class="txt"></i><i class="txt"></i></div>
-    <p>Lit ensemble « mots d'image » et prompt, puis écrit sa réponse mot à mot</p>
-    <div class="ou">LLM : Gemma, Qwen…</div>
+    <p>Traite à la suite tokens visuels et tokens du prompt, puis génère sa réponse token par token</p>
+    <div class="ou">grand modèle de langage : Gemma, Qwen…</div>
   </div>
   <div class="vl-fleche fragment" data-fragment-index="5"><b></b><b></b></div>
   <div class="vl-boite fragment" data-fragment-index="5">
@@ -37,8 +37,9 @@
     <div class="vl-visuel vl-sortie">
       <div><span>soir</span><b>1</b></div>
       <div><span class="faux">tombé</span><b class="x">9</b></div>
+      <div><span class="ponct">.</span><b>1</b></div>
     </div>
-    <p>Du texte : ici, un code pour chaque mot de la dictée</p>
+    <p>Du texte : ici, un code pour chaque item de la dictée, ponctuation comprise</p>
     <div class="ou">remis en forme ensuite</div>
   </div>
 </div>
@@ -50,7 +51,7 @@
 <div class="vl-bas">
   <div class="vl-legende fragment" data-fragment-index="6">
     <div class="moins"><b>!</b>Le même modèle <strong>lit</strong> et <strong>devine</strong> à la fois : comme il connaît la langue, il a tendance à corriger en silence ce qu'il lit… y compris les fautes de l'élève.</div>
-    <div class="cle"><span><i class="img"></i>mot d'image</span><span><i class="txt"></i>mot du prompt</span></div>
+    <div class="cle"><span><i class="img"></i>token visuel</span><span><i class="txt"></i>token de texte (prompt)</span><span class="def">token : l'unité que manipule le LLM, souvent un morceau de mot</span></div>
   </div>
   <div class="vl-modeles fragment" data-fragment-index="7">
     <div class="t">Les modèles testés <small>modèles ouverts, servis sur llm.lab</small></div>
@@ -59,7 +60,7 @@
       <div><b>Qwen 3.6</b><span>35 Md · MoE</span></div>
       <div><b>Qwen 3.8</b><span>27 Md</span></div>
     </div>
-    <div class="note">Md : milliards de paramètres. MoE : seule une partie du modèle est activée pour chaque mot, ce qui le rend plus rapide.</div>
+    <div class="note">Md : milliards de paramètres. MoE : seule une partie du modèle est activée pour chaque token, ce qui le rend plus rapide.</div>
   </div>
 </div>
 ```

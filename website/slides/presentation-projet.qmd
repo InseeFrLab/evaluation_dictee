@@ -159,7 +159,7 @@ Une solution : l'IA
 | Nov. 2026 | Combinaison de plusieurs modèles, dictée 2021, comparaison aux publications DEPP | ✅ |
 | À venir | Benchmark de la lecture seule (HTR), fine-tuning, production d'écrit | ⏳ |
 
-: Calendrier du projet {.striped}
+: Calendrier du projet {.striped tbl-colwidths="[18,72,10]"}
 
 ::::
 
@@ -194,7 +194,7 @@ Tu fais partie d'un groupe d'expert composé de professeurs et de formateurs pou
 Si l'élève a raturé puis réécrit, ignore complètement le texte barré dans ton output.
 :::
 
-L'essentiel du prompt sert à **ne pas se décaler** d'un mot à l'autre : c'était la
+L'essentiel du prompt sert à **ne pas se décaler** d'un item à l'autre : c'était la
 première source d'erreur des premiers essais.
 
 ::::
