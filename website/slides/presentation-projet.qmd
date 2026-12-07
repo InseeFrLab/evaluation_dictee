@@ -372,6 +372,7 @@ Ouverture
 - Khaled Larbi
 - [SSP Lab]{.ligneBlancheApres}
 - [Insee]{.ligneBlancheApres}
+- khaled.larbi@education.gouv.fr
 :::
 
 ::: {.column .coordonnees .milieu .nonincremental width=30%}

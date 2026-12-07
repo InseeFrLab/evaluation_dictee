@@ -12,8 +12,20 @@
   <div class="in-boite fragment" data-fragment-index="5"><div class="n">5</div><h4>L'évaluation</h4><p>Comparaison avec les correcteurs : kappa, erreurs manquées ou inventées</p><div class="ou">site de résultats</div></div>
 </div>
 
-<div class="in-piste fragment" data-fragment-index="6"><div><span class="tige">↑</span><div class="boite"><b>Piste : fine-tuning</b><br>réentraîner un modèle de lecture (LoRA / QLoRA)</div></div></div>
+<div class="in-lieux">
+  <div class="fragment" data-fragment-index="1" style="grid-column:1"><img src="img/logos/sspcloud.svg" alt="Logo du SSP Cloud"><span>Stockage S3<br><b>SSP Cloud</b></span></div>
+  <div class="fragment" data-fragment-index="2" style="grid-column:3"><img src="img/logos/llmlab-openwebui.png" alt="Logo Open WebUI (llm.lab)"><span><b>llm.lab</b><br>SSP Cloud</span></div>
+  <div class="fragment" data-fragment-index="3" style="grid-column:5"><img src="img/logos/sspcloud.svg" alt="Logo du SSP Cloud"><span><b>SSP Cloud</b></span></div>
+  <div class="fragment" data-fragment-index="4" style="grid-column:7"><img src="img/logos/sspcloud.svg" alt="Logo du SSP Cloud"><span><b>SSP Cloud</b></span></div>
+  <div class="fragment" data-fragment-index="5" style="grid-column:9"><img src="img/logos/sspcloud.svg" alt="Logo du SSP Cloud"><span><b>SSP Cloud</b></span></div>
+</div>
 
-<div class="in-socle fragment" data-fragment-index="7"><b class="t">SSP Cloud</b><span>Tout se passe sur l'infrastructure : aucune copie n'en sort.</span><span class="c">Calcul GPU</span><span class="c">Stockage S3</span><span class="c">Suivi : Langfuse, MLflow</span></div>
+<div class="in-piste"><div class="fragment" data-fragment-index="6"><span class="tige">↑</span><div class="boite"><b>Piste : fine-tuning</b><br>réentraîner un modèle de lecture (LoRA / QLoRA)<div class="lieu"><img src="img/logos/vscode.svg" alt="Logo VS Code"><span>un <b>VS Code avec GPU</b>, sur le <b>SSP Cloud</b></span></div></div></div>
+<div class="in-suivi fragment" data-fragment-index="7"><span class="tige">↑</span><div class="boite"><div class="t">Suivi et traçabilité</div>
+<div class="outil"><img src="img/logos/langfuse.svg" alt="Logo Langfuse"><span><b>Langfuse</b> : versions des prompts, une trace par copie (entrée, sortie, score)</span></div>
+<div class="outil"><img src="img/logos/mlflow.svg" alt="Logo MLflow"><span><b>MLflow</b> : courbes d'entraînement du fine-tuning</span></div>
+</div></div></div>
+
+<div class="in-socle fragment" data-fragment-index="8"><b class="t">SSP Cloud</b><span>Tout se passe sur l'infrastructure : aucune copie n'en sort.</span><span class="c">Calcul GPU</span><span class="c">Stockage S3</span></div>
 
 ::::

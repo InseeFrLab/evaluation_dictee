@@ -32,7 +32,7 @@
 
 <!-- Couloir 2 : deux étapes -->
 <div class="ap-couloir ap-deux">
-  <div class="ap-entete fragment fade-in" data-fragment-index="4">② En deux étapes <small>comme un secrétaire qui recopie, puis un correcteur qui corrige sans voir l'original</small></div>
+  <div class="ap-entete fragment fade-in" data-fragment-index="4">② En deux étapes <small>comme un secrétaire qui transcrit, puis un correcteur qui corrige sans voir l'original</small></div>
 
   <div class="ap-carte ap-copie fragment fade-right" data-fragment-index="4" style="grid-column:1;grid-row:2">
     <div class="t">La copie</div>
@@ -41,7 +41,7 @@
   <div class="ap-fleche fragment" data-fragment-index="4" style="grid-column:2;grid-row:2"><b></b><b></b></div>
   <div class="ap-ia fragment" data-fragment-index="4" style="grid-column:3;grid-row:2">
     <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle cx="32" cy="32" r="7" fill="#6A6AF4" stroke="none"/></svg>
-    <div class="nom">1. Recopier</div>
+    <div class="nom">1. Transcrire</div>
     <div class="sous">fautes comprises</div>
   </div>
   <div class="ap-fleche fragment" data-fragment-index="5" style="grid-column:4;grid-row:2"><b></b><b></b></div>
