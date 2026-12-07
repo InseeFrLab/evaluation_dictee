@@ -1,5 +1,5 @@
 /* Styles des animations de presentation-projet.qmd, une section par diapo.
-   Préfixes : un préfixe de classe par diapo (ex-, di-, ht-, dc-, ia-, ap-, in-, me-, pv-). */
+   Préfixes : un préfixe de classe par diapo (ex-, di-, ht-, dc-, ia-, ap-, in-, vl-, me-, pv-). */
 
 /* ---- #contexte_dictee ---- */
   .ex-grille { display: grid; grid-template-columns: 60% 37%; gap: 3%; margin-top: 10px; }
@@ -278,6 +278,83 @@
   .in-socle { margin-top: 22px; border: 3px dashed #18753C; border-radius: 16px; padding: 14px 26px; display: flex; align-items: center; gap: 24px; font-size: 22px; color: #161616; }
   .in-socle b.t { color: #18753C; font-size: 26px; white-space: nowrap; }
   .in-socle span.c { background: #DFFEE6; border-radius: 8px; padding: 6px 14px; white-space: nowrap; }
+
+/* ---- #solution_vlm ---- */
+  /* Chaîne de cinq briques (fragments 1 à 5), le prompt qui entre dans le LLM (4),
+     puis la mise en garde et les modèles testés (6, 7). Orange = mot d'image, blanc/gris = mot du prompt. */
+  .vl-titre { font-size: 30px; font-weight: 800; color: #000091; margin: 4px 0 12px; }
+  .vl-titre small { font-weight: 400; font-style: italic; color: #3a3a9a; font-size: 23px; margin-left: 14px; }
+  .vl-flux { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1.12fr 50px 1fr; align-items: stretch; }
+  .vl-boite { background: #fff; border: 3px solid #000091; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .vl-haut { display: flex; align-items: center; gap: 10px; }
+  .vl-boite .n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #000091; color: #fff; font-weight: 800; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+  .vl-boite h4 { margin: 0; font-size: 25px; font-weight: 800; color: #000091; text-transform: none; line-height: 1.1; }
+  .vl-boite p { margin: 0; font-size: 19px; line-height: 1.3; color: #161616; }
+  .vl-boite .ou { margin-top: auto; font-size: 16px; color: #3a3a3a; background: #ECECFE; border-radius: 8px; padding: 4px 10px; }
+  .vl-boite.ia { background: #000091; }
+  .vl-boite.ia h4, .vl-boite.ia p { color: #fff; }
+  .vl-boite.ia .n { background: #fff; color: #000091; }
+  .vl-boite.ia .ou { background: #2323a8; color: #fff; }
+  .reveal .vl-boite.ia.fragment.visible { animation: ap-pulse 2s ease-in-out infinite; }
+
+  /* flèches animées : mêmes particules que #solution_approches */
+  .vl-fleche { align-self: center; height: 5px; background: #6A6AF4; position: relative; margin: 0 14px 0 6px; border-radius: 3px; }
+  .vl-fleche::after { content: ""; position: absolute; right: -12px; top: -8px;
+                      border-left: 14px solid #6A6AF4; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .vl-fleche b { position: absolute; top: -5px; width: 14px; height: 14px; border-radius: 50%; background: #FC5D00; opacity: 0; }
+  .vl-fleche.visible b { animation: ap-particule 1.5s linear infinite; }
+  .vl-fleche.visible b:nth-child(2) { animation-delay: .75s; }
+
+  /* petits visuels, un par brique */
+  .vl-visuel { height: 78px; display: flex; align-items: center; justify-content: center; gap: 7px; background: #F5F5FE; border-radius: 10px; }
+  .vl-boite.ia .vl-visuel { background: #2323a8; }
+  .vl-papier { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-size: 21px; line-height: 1.15; color: #1d2a6b;
+               background: #fff; padding: 4px 10px; border: 1px solid #CACAFB; }
+  .vl-taille { font-size: 30px; color: #6A6AF4; font-weight: 800; }
+  .vl-mini { font-size: 24px; color: #6A6AF4; font-weight: 800; }
+  /* patches : découpés par l'encodeur (ViT), pas au prétraitement */
+  .vl-patchs { display: grid; grid-template-columns: repeat(3, 18px); grid-auto-rows: 18px; gap: 2px; }
+  .vl-patchs i { background: #CACAFB; border-radius: 3px; }
+  .vl-patchs i:nth-child(2n+1) { background: #6A6AF4; }
+  .vl-vecteurs { display: flex; gap: 5px; align-items: flex-end; height: 56px; }
+  .vl-vecteurs i { width: 10px; height: var(--h); background: #6A6AF4; border-radius: 3px 3px 0 0; }
+  .vl-jetons i, .vl-legende .cle i, .vl-prompt i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; flex: none; }
+  .vl-jetons i { width: 24px; height: 24px; }
+  i.img { background: #FC5D00; }
+  i.txt { background: #fff; border-radius: 5px !important; box-shadow: inset 0 0 0 2px #929292; }
+  .vl-sortie { flex-direction: column; gap: 6px; }
+  .vl-sortie > div { display: flex; align-items: center; gap: 10px; font-size: 19px; }
+  .vl-sortie span { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #1d2a6b; min-width: 64px; }
+  .vl-sortie span.faux { color: #E1000F; }
+  .vl-sortie b { width: 28px; height: 28px; border-radius: 50%; background: #18753C; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .vl-sortie b.x { background: #E1000F; }
+
+  /* le prompt, sous le bloc LLM */
+  .vl-prompt { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1.12fr 50px 1fr; margin-top: 6px; }
+  .vl-prompt .boite { grid-column: 5 / 10; justify-self: center; display: flex; align-items: center; gap: 8px;
+                      border: 3px dashed #6A6AF4; border-radius: 14px; padding: 4px 16px; font-size: 19px; color: #161616; background: #F5F5FE; }
+  .vl-prompt .tige { font-size: 30px; font-weight: 800; color: #6A6AF4; margin-right: 4px; }
+  .vl-prompt b { color: #000091; }
+  .vl-prompt i { width: 18px; height: 18px; }
+
+  /* bas de la diapo : mise en garde + modèles testés */
+  .vl-bas { display: grid; grid-template-columns: 54% 1fr; gap: 3%; margin-top: 20px; }
+  .vl-legende { display: flex; flex-direction: column; gap: 12px; }
+  .vl-legende .moins { background: #fff; border-left: 7px solid #E1000F; border-radius: 10px; padding: 12px 18px;
+                       font-size: 23px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,145,.10); }
+  .vl-legende .moins > b { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: #E1000F; color: #fff;
+                           align-items: center; justify-content: center; margin-right: 10px; font-size: 20px; }
+  .vl-legende .cle { display: flex; gap: 26px; font-size: 18px; color: #3a3a3a; padding-left: 6px; }
+  .vl-legende .cle span { display: inline-flex; align-items: center; gap: 8px; }
+  .vl-legende .cle i { width: 18px; height: 18px; }
+  .vl-modeles { background: #ECECFE; border-radius: 12px; padding: 12px 18px; }
+  .vl-modeles .t { font-size: 23px; font-weight: 800; color: #000091; margin-bottom: 10px; }
+  .vl-modeles .t small { font-weight: 400; font-size: 17px; color: #3a3a3a; margin-left: 8px; }
+  .vl-puces { display: flex; gap: 12px; }
+  .vl-puces > div { flex: 1; background: #fff; border-radius: 10px; padding: 8px 10px; text-align: center; }
+  .vl-puces b { display: block; font-size: 23px; color: #161616; }
+  .vl-puces span { font-size: 18px; color: #3a3a3a; }
+  .vl-modeles .note { font-size: 15px; color: #555; margin-top: 10px; line-height: 1.3; }
 
 /* ---- #resultats_mesure ---- */
   .me-intro { font-size: 28px; color: #161616; margin: 0 0 14px; }

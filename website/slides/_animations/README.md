@@ -44,4 +44,4 @@ diapo sont figés ; ils ne suivent les nouvelles prédictions que si l'on relanc
 commandes.
 
 Les autres fichiers (`contexte_codage`, `solution_question`, `solution_approches`,
-`solution_infra`, `resultats_mesure`) sont écrits à la main.
+`solution_infra`, `solution_vlm`, `resultats_mesure`) sont écrits à la main.

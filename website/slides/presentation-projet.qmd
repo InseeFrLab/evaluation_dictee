@@ -213,38 +213,7 @@ Une solution : l'IA
 Une solution : l'IA
 :::
 
-::::{.rehausserContenuAvecTitre}
-
-:::: {.columns}
-
-::: {.column width="52%"}
-**Un modèle multimodal (VLM)**
-
-:::{.listeSansPuceNiveau1}
-- [L'image est découpée en petits carrés (*patches*)]{.puceListFleche}
-- [Un encodeur visuel transforme chaque carré en vecteur, comme un « mot » d'image]{.puceListFleche}
-- [Le modèle de langue lit ces « mots d'image » avec le texte du prompt, et écrit sa réponse mot à mot]{.puceListFleche}
-- [Conséquence : il **lit** et **devine** à la fois ; il a tendance à corriger silencieusement ce qu'il lit]{.puceListFleche}
-:::
-:::
-
-::: {.column width="44%"}
-**Les modèles testés**
-
-| Modèle | Taille |
-|---|--:|
-| Gemma 4 (MoE) | 26 Md |
-| Qwen 3.6 (MoE) | 35 Md |
-| Qwen 3.8 | 27 Md |
-
-: Modèles ouverts servis sur llm.lab {.striped}
-
-MoE : seule une partie du modèle est activée pour chaque mot, ce qui le rend plus rapide.
-:::
-
-::::
-
-::::
+{{< include _animations/solution_vlm.qmd >}}
 
 # Les résultats {#chapitre_resultats .backgroundTitre_jaune}
 
